@@ -108,11 +108,20 @@ CSRF_COOKIE_HTTPONLY = True
 # cannot present a CSRF token. The residual risk is a cross-site page adding an
 # item to a visitor's cart, which moves no money (orders are placed from the
 # checkout form and priced server-side).
+# In the section where you set SECURE_SSL_REDIRECT, add:
 if not DEBUG:
-    SESSION_COOKIE_SAMESITE = 'None'
+    SECURE_SSL_REDIRECT = True
+    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SESSION_COOKIE_SAMESITE = 'None'  # ✅ Move this here
 else:
-    SESSION_COOKIE_SAMESITE = 'Lax'
-CSRF_COOKIE_SAMESITE = 'Lax'
+    SECURE_SSL_REDIRECT = False
+    CSRF_COOKIE_SECURE = False
+    SESSION_COOKIE_SECURE = False
+    SESSION_COOKIE_SAMESITE = 'Lax'  # ✅ Move this here
 
 # Needed for the Django admin behind Render's TLS proxy.
 CSRF_TRUSTED_ORIGINS = [
