@@ -1,123 +1,166 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
+from django.db.models import Sum
 from django.shortcuts import get_object_or_404
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
 from products.models import Product
+
 from .models import Cart, CartItem
-from .serializers import CartSerializer, AddToCartSerializer, UpdateCartItemSerializer
-from products.stock_service import StockService
+from .serializers import AddToCartSerializer, CartSerializer, UpdateCartItemSerializer
+
+# Upper bound per cart line, so a single line cannot be inflated absurdly even
+# when a product has a huge stock figure. Mirrors orders.views.MAX_ITEM_QUANTITY.
+MAX_ITEM_QUANTITY = 100
+
+
 def get_or_create_cart(request):
-    """Get or create cart using Django session"""
-    
-    # Get or create session key
+    """Get or create the cart for the current session.
+
+    Creating the session here is what makes the guest cart persist: it forces
+    Django to issue a sessionid cookie on the response.
+    """
     if not request.session.session_key:
         request.session.create()
-    
-    session_key = request.session.session_key
-    
-    # Get or create cart for this session
-    cart, created = Cart.objects.get_or_create(session_key=session_key)
-    
+
+    cart, _created = Cart.objects.get_or_create(session_key=request.session.session_key)
     return cart
+
+
+def quantity_in_cart(cart, product, exclude_item_id=None):
+    """Units of `product` already in this cart.
+
+    CartItem is unique per (cart, product, size, color), so the same product
+    can sit on several lines; stock has to be checked against their sum, not
+    against a single line.
+    """
+    items = cart.items.filter(product=product)
+    if exclude_item_id is not None:
+        items = items.exclude(id=exclude_item_id)
+    return items.aggregate(total=Sum('quantity'))['total'] or 0
+
+
+def stock_error(product, available):
+    """400 response explaining how many units the shopper may still take."""
+    if available <= 0:
+        message = f'"{product.name}" is out of stock.'
+    else:
+        message = f'Only {available} more in stock for "{product.name}".'
+    return Response(
+        {'error': message, 'available': available},
+        status=status.HTTP_400_BAD_REQUEST,
+    )
+
 
 class CartView(APIView):
     """Get current cart"""
-    
+
     def get(self, request):
         cart = get_or_create_cart(request)
-        serializer = CartSerializer(cart)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(CartSerializer(cart).data, status=status.HTTP_200_OK)
+
 
 class AddToCartView(APIView):
-    """Add product to cart with stock reservation"""
-    
+    """Add a product to the cart, bounded by the stock on record."""
+
     def post(self, request):
         serializer = AddToCartSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        
+
         cart = get_or_create_cart(request)
         product = get_object_or_404(Product, id=serializer.validated_data['product_id'])
-        
+
         if not product.is_active:
-            return Response({'error': 'Product is not available'}, status=status.HTTP_400_BAD_REQUEST)
-        
-        # Check if enough stock available
+            return Response(
+                {'error': 'Product is not available'}, status=status.HTTP_400_BAD_REQUEST
+            )
+
         quantity = serializer.validated_data['quantity']
-        session_key = request.session.session_key
-        
-        # Reserve stock in Redis
-        reserved, available = StockService.reserve_stock(product.id, quantity, session_key)
-        
-        if not reserved:
-            return Response({
-                'error': f'Only {available} units available in stock'
-            }, status=status.HTTP_400_BAD_REQUEST)
-        
-        # Get or create cart item
-        cart_item, created = CartItem.objects.get_or_create(
-            cart=cart,
-            product=product,
-            size=serializer.validated_data.get('size', ''),
-            color=serializer.validated_data.get('color', ''),
-            defaults={'quantity': quantity}
+        size = serializer.validated_data.get('size') or ''
+        color = serializer.validated_data.get('color') or ''
+
+        cart_item = CartItem.objects.filter(
+            cart=cart, product=product, size=size, color=color
+        ).first()
+        on_this_line = cart_item.quantity if cart_item else 0
+        on_other_lines = quantity_in_cart(
+            cart, product, exclude_item_id=cart_item.id if cart_item else None
         )
-        
-        if not created:
-            cart_item.quantity += quantity
-            cart_item.save()
-        
-        cart_serializer = CartSerializer(cart)
-        return Response(cart_serializer.data, status=status.HTTP_200_OK)
-    
+        wanted = on_this_line + quantity
+
+        if wanted + on_other_lines > product.stock:
+            return stock_error(product, max(product.stock - on_other_lines - on_this_line, 0))
+
+        if wanted > MAX_ITEM_QUANTITY:
+            return Response(
+                {'error': f'You can order at most {MAX_ITEM_QUANTITY} of the same item.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if cart_item is None:
+            CartItem.objects.create(
+                cart=cart, product=product, size=size, color=color, quantity=quantity
+            )
+        else:
+            cart_item.quantity = wanted
+            cart_item.save(update_fields=['quantity'])
+
+        return Response(CartSerializer(cart).data, status=status.HTTP_200_OK)
+
+
 class UpdateCartItemView(APIView):
-    """Update cart item quantity"""
-    
+    """Set the quantity of one cart line."""
+
     def put(self, request, item_id):
         serializer = UpdateCartItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        
+
         cart = get_or_create_cart(request)
-        cart_item = get_object_or_404(CartItem, id=item_id, cart=cart)
-        
-        if serializer.validated_data['quantity'] <= 0:
+        cart_item = CartItem.objects.filter(id=item_id, cart=cart).select_related('product').first()
+        if cart_item is None:
+            # Friendlier than DRF's bare {"detail": "Not found."}: the usual
+            # cause is a stale tab whose item was already removed.
+            return Response(
+                {'error': 'That item is no longer in your cart.'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        quantity = serializer.validated_data['quantity']
+
+        if quantity <= 0:
             cart_item.delete()
-        else:
-            cart_item.quantity = serializer.validated_data['quantity']
-            cart_item.save()
-        
-        cart_serializer = CartSerializer(cart)
-        return Response(cart_serializer.data, status=status.HTTP_200_OK)
+            return Response(CartSerializer(cart).data, status=status.HTTP_200_OK)
+
+        product = cart_item.product
+        on_other_lines = quantity_in_cart(cart, product, exclude_item_id=cart_item.id)
+        if quantity + on_other_lines > product.stock:
+            return stock_error(product, max(product.stock - on_other_lines, 0))
+
+        cart_item.quantity = quantity
+        cart_item.save(update_fields=['quantity'])
+
+        return Response(CartSerializer(cart).data, status=status.HTTP_200_OK)
+
 
 class RemoveFromCartView(APIView):
-    """Remove item from cart and release stock"""
-    
+    """Remove one line from the cart."""
+
     def delete(self, request, item_id):
         cart = get_or_create_cart(request)
-        cart_item = get_object_or_404(CartItem, id=item_id, cart=cart)
-        
-        # Release reserved stock
-        session_key = request.session.session_key
-        StockService.release_stock(cart_item.product.id, session_key)
-        
+        cart_item = CartItem.objects.filter(id=item_id, cart=cart).first()
+        if cart_item is None:
+            # Already gone: report the current cart so the UI can settle
+            # instead of showing an error for something the shopper wanted.
+            return Response(CartSerializer(cart).data, status=status.HTTP_200_OK)
+
         cart_item.delete()
-        
-        cart_serializer = CartSerializer(cart)
-        return Response(cart_serializer.data, status=status.HTTP_200_OK)
+        return Response(CartSerializer(cart).data, status=status.HTTP_200_OK)
+
 
 class ClearCartView(APIView):
-    """Clear entire cart and release all stock"""
-    
+    """Empty the cart."""
+
     def delete(self, request):
         cart = get_or_create_cart(request)
-        
-        # Release all stock for this session
-        session_key = request.session.session_key
-        for item in cart.items.all():
-            StockService.release_stock(item.product.id, session_key)
-        
         cart.items.all().delete()
         return Response({'message': 'Cart cleared'}, status=status.HTTP_200_OK)
-    
-
-
-

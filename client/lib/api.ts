@@ -10,27 +10,38 @@ import {
 } from './types';
 
 export const productsApi = {
-  getAll: async (params?: {
-    page?: number;
-    page_size?: number;
-    search?: string;
-    size?: string;
-    ordering?: string;
-  }): Promise<ProductsResponse> => {
-    // Add timestamp to prevent browser caching
+  getAll: async (
+    params?: {
+      page?: number;
+      page_size?: number;
+      search?: string;
+      /** Category slug, e.g. `t-shirts`. */
+      category__slug?: string;
+      /** One entry of Product.sizes, e.g. `M`. */
+      size?: string;
+      /** One entry of Product.colors. */
+      color?: string;
+      min_price?: number;
+      max_price?: number;
+      in_stock?: boolean;
+      ordering?: string;
+    },
+    options?: { noCache?: boolean }
+  ): Promise<ProductsResponse> => {
     const response = await axiosInstance.get('/products/', {
       params: {
         ...params,
-        _t: Date.now(),
+        // The endpoint is cached server-side for 3 minutes. The admin list has
+        // to show a create/edit/delete straight away, so it bypasses the cache;
+        // the storefront benefits from it (writes call CacheManager anyway).
+        ...(options?.noCache ? { _t: Date.now() } : {}),
       },
     });
     return response.data;
   },
 
   getBySlug: async (slug: string): Promise<Product> => {
-    console.log('API call: getBySlug with slug:', slug);
     const response = await axiosInstance.get(`/products/${slug}/`);
-    console.log('API response:', response.data);
     return response.data;
   },
 
@@ -141,28 +152,22 @@ export const cartApi = {
     size?: string,
     color?: string
   ): Promise<Cart> => {
-    console.log('Adding to cart:', { productId, quantity, size, color });
     const response = await axiosInstance.post('/cart/add/', {
       product_id: productId,
       quantity,
       size: size || '',
       color: color || '',
     });
-    console.log('Add to cart response:', response.data);
     return response.data;
   },
 
   update: async (itemId: number, quantity: number): Promise<Cart> => {
-    console.log(`[cartApi.update] Sending PUT to /cart/update/${itemId}/ with quantity:`, quantity);
     const response = await axiosInstance.put(`/cart/update/${itemId}/`, { quantity });
-    console.log('[cartApi.update] Response:', response.data);
     return response.data;
   },
 
   remove: async (itemId: number): Promise<Cart> => {
-    console.log(`[cartApi.remove] Sending DELETE to /cart/remove/${itemId}/`);
     const response = await axiosInstance.delete(`/cart/remove/${itemId}/`);
-    console.log('[cartApi.remove] Response:', response.data);
     return response.data;
   },
 

@@ -94,8 +94,33 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = 'Lax'
+
+# The storefront (Vercel) and this API (Render) are different sites, so every
+# cart request is cross-site. A 'Lax' session cookie is NOT sent on cross-site
+# XHR, which meant the guest cart was recreated empty on every call and
+# updating or deleting a cart item answered 404. 'None' requires Secure, which
+# is set above whenever DEBUG is off.
+#
+# The session cookie only identifies a guest cart; the API authenticates staff
+# with JWT bearer tokens (brain.authentication.CustomJWTAuthentication), never
+# with the session. The Django admin does use session auth, and it stays
+# protected because CSRF_COOKIE_SAMESITE remains 'Lax' -- a cross-site POST
+# cannot present a CSRF token. The residual risk is a cross-site page adding an
+# item to a visitor's cart, which moves no money (orders are placed from the
+# checkout form and priced server-side).
+if not DEBUG:
+    SESSION_COOKIE_SAMESITE = 'None'
+else:
+    SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'
+
+# Needed for the Django admin behind Render's TLS proxy.
+CSRF_TRUSTED_ORIGINS = [
+    origin for origin in (
+        os.getenv('BACKEND_URL', '').rstrip('/'),
+        os.getenv('FRONTEND_URL', '').rstrip('/'),
+    ) if origin.startswith('https://')
+]
 
 # Content Security Policy (django-csp 4.x). Applies to responses the Django
 # backend serves (notably the admin); the Next.js storefront sets its own headers.

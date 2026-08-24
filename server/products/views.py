@@ -10,9 +10,10 @@ from django.core.cache import cache
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
+from .filters import ProductFilter
 from .models import Product, Category, ProductImage
 from .serializers import (
-    CategoryDetailSerializer, ProductSerializer, CategorySerializer, 
+    CategoryDetailSerializer, ProductSerializer, CategorySerializer,
     ProductImageSerializer, CategoryCreateUpdateSerializer
 )
 
@@ -55,7 +56,10 @@ class ProductListView(generics.ListAPIView):
     permission_classes = [AllowAny]
     pagination_class = ProductPagination
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    filterset_fields = ['category__slug', 'is_active']
+    # ProductFilter (products/filters.py) also handles size, color, price range
+    # and in_stock; declaring them here is what makes the storefront sidebar
+    # actually filter instead of being silently ignored.
+    filterset_class = ProductFilter
     search_fields = ['name', 'description']
     ordering_fields = ['price', 'created_at', 'name']
     ordering = ['-created_at']

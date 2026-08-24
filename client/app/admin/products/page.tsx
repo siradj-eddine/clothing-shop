@@ -17,7 +17,7 @@ export default function AdminProductsPage() {
   const fetchProducts = useCallback(() => {
     setLoading(true);
     productsApi
-      .getAll({ page_size: 50 })
+      .getAll({ page_size: 50 }, { noCache: true })
       .then((response) => {
         setProducts(response.results);
         setLoading(false);

@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Cart } from '@/lib/types';
 import { cartApi } from '@/lib/api';
+import { getErrorMessage } from '@/lib/errors';
 import toast from 'react-hot-toast';
 
 interface CartContextType {
@@ -12,6 +13,7 @@ interface CartContextType {
   updateQuantity: (itemId: number, quantity: number) => Promise<void>;
   removeItem: (itemId: number) => Promise<void>;
   clearCart: () => Promise<void>;
+  refreshCart: () => Promise<void>;
   totalItems: number;
   subtotal: string;
 }
@@ -30,10 +32,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [cart, setCart] = useState<Cart | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchCart = async () => {
+  const refreshCart = async () => {
     try {
-      const data = await cartApi.get();
-      setCart(data);
+      setCart(await cartApi.get());
     } catch (error) {
       console.error('Failed to fetch cart:', error);
     } finally {
@@ -41,50 +42,38 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  /**
+   * `addToCart` is called from product cards that do not await it, so it
+   * reports its own outcome and never rejects. `updateQuantity`, `removeItem`
+   * and `clearCart` are awaited by the cart page, so they let the error through
+   * for the caller to report -- swallowing it here is what previously produced
+   * a "Quantity updated" toast on top of a failure, with the old quantity still
+   * on screen.
+   */
   const addToCart = async (productId: number, quantity: number, size?: string, color?: string) => {
-    console.log('CartContext.addToCart called:', { productId, quantity, size, color });
     try {
-      const updatedCart = await cartApi.add(productId, quantity, size, color);
-      console.log('Cart updated:', updatedCart);
-      setCart(updatedCart);
+      setCart(await cartApi.add(productId, quantity, size, color));
       toast.success('Added to cart!');
-    } catch (error: any) {
-      console.error('Add to cart error:', error);
-      toast.error(error.response?.data?.error || 'Failed to add to cart');
+    } catch (error) {
+      toast.error(getErrorMessage(error, 'Failed to add to cart'));
     }
   };
 
   const updateQuantity = async (itemId: number, quantity: number) => {
-    try {
-      const updatedCart = await cartApi.update(itemId, quantity);
-      setCart(updatedCart);
-    } catch (error) {
-      toast.error('Failed to update quantity');
-    }
+    setCart(await cartApi.update(itemId, quantity));
   };
 
   const removeItem = async (itemId: number) => {
-    try {
-      const updatedCart = await cartApi.remove(itemId);
-      setCart(updatedCart);
-      toast.success('Item removed');
-    } catch (error) {
-      toast.error('Failed to remove item');
-    }
+    setCart(await cartApi.remove(itemId));
   };
 
   const clearCart = async () => {
-    try {
-      await cartApi.clear();
-      await fetchCart();
-      toast.success('Cart cleared');
-    } catch (error) {
-      toast.error('Failed to clear cart');
-    }
+    await cartApi.clear();
+    await refreshCart();
   };
 
   useEffect(() => {
-    fetchCart();
+    refreshCart();
   }, []);
 
   const totalItems = cart?.total_items || 0;
@@ -99,6 +88,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateQuantity,
         removeItem,
         clearCart,
+        refreshCart,
         totalItems,
         subtotal,
       }}

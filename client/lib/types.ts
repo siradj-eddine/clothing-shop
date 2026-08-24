@@ -33,8 +33,12 @@ export interface CartItem {
   id: number;
   product: number;
   product_name: string;
+  product_slug: string;
   product_price: string;
   product_image: string;
+  product_stock: number;
+  /** Highest quantity the server will accept for this line. */
+  max_quantity: number;
   quantity: number;
   size: string;
   color: string;

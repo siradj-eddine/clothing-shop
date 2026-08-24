@@ -50,7 +50,27 @@
     "errorLoading": "Error loading products. Please try again.",
     "loadMore": "Load More",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "color": "Color",
+    "nameAZ": "Name: A to Z",
+    "inStockOnly": "In stock only",
+    "minPrice": "Min price",
+    "maxPrice": "Max price",
+    "showingCount": "Showing {{shown}} of {{total}} products",
+    "activeFilters": "Active filters",
+    "clearAll": "Clear all",
+    "removeFilter": "Remove this filter",
+    "openFilters": "Open filters",
+    "closeFilters": "Close filters",
+    "showResults": "Show results",
+    "loading": "Loading products",
+    "noProductsHint": "Try removing a filter or widening the price range.",
+    "pageOf": "Page {{page}} of {{total}}",
+    "goToPage": "Go to page {{page}}",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "viewProduct": "View {{name}}",
+    "addToCartAria": "Add {{name}} to cart"
   },
   "productDetail": {
     "selectSize": "Select Size",
@@ -88,7 +108,27 @@
     "tax": "Tax (8%)",
     "total": "Total",
     "proceedToCheckout": "Proceed to Checkout",
-    "secureCheckout": "Secure Checkout"
+    "secureCheckout": "Secure Checkout",
+    "size": "Size",
+    "color": "Color",
+    "quantity": "Quantity",
+    "increaseQuantity": "Increase quantity",
+    "decreaseQuantity": "Decrease quantity",
+    "removeItem": "Remove item",
+    "itemCount": "{{count}} items",
+    "updateSuccess": "Quantity updated",
+    "updateFailed": "Could not update the quantity",
+    "removeSuccess": "Item removed",
+    "removeFailed": "Could not remove the item",
+    "cleared": "Cart cleared",
+    "clearFailed": "Could not clear the cart",
+    "confirmRemove": "Remove \"{{name}}\" from your cart?",
+    "confirmClear": "Remove every item from your cart?",
+    "cancel": "Cancel",
+    "confirm": "Remove",
+    "onlyLeft": "Only {{count}} left in stock",
+    "maxQuantity": "That is all we have in stock",
+    "outOfStock": "Out of stock"
   },
   "checkout": {
     "title": "Checkout",
@@ -168,7 +208,6 @@
     "followUs": "Follow Us",
     "rightsReserved": "All rights reserved."
   },
-
   "admin": {
     "dashboard": "Dashboard",
     "welcomeBack": "Welcome back! Here's what's happening with your store today.",
@@ -313,7 +352,6 @@
     "brothersAdmin": "Brothers Admin",
     "logout": "Logout"
   },
-
   "errors": {
     "404": "Page Not Found",
     "404Message": "Oops! The page you're looking for doesn't exist or has been moved.",
@@ -321,7 +359,6 @@
     "serverError": "Server Error",
     "serverErrorMessage": "Something went wrong. Please try again later."
   },
-
   "faq": {
     "title": "Frequently Asked Questions",
     "q1": "How do I track my order?",
