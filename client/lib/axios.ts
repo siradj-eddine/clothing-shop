@@ -1,4 +1,4 @@
-import axios from 'axios';
+﻿import axios from 'axios';
 
 // IMPORTANT: This must be a hardcoded URL for production
 // Vercel's build process embeds this at build time
@@ -43,6 +43,8 @@ axiosInstance.interceptors.response.use(
           });
 
           localStorage.setItem('access_token', response.data.access);
+          // Update the failed request with the new token and retry
+          originalRequest.headers = originalRequest.headers || {};
           originalRequest.headers.Authorization = `Bearer ${response.data.access}`;
           return axiosInstance(originalRequest);
         } catch (refreshError) {

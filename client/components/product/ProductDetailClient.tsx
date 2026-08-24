@@ -89,7 +89,7 @@ export default function ProductDetailClient({
 
               <div className="flex items-baseline gap-2 mb-6">
                 <span className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-600">
-                  {Math.round(parseFloat(product.price))} DZD
+                  {parseFloat(product.price).toLocaleString()} DZD
                 </span>
                 {product.stock > 0 && (
                   <span className="text-xs sm:text-sm text-green-600 bg-green-50 px-2 py-1 rounded-full">
