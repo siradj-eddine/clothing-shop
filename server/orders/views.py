@@ -1,5 +1,5 @@
 import logging
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 from rest_framework import generics, status
 from rest_framework.response import Response
@@ -8,15 +8,14 @@ from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from .models import Order, OrderItem
 from .serializers import OrderSerializer, OrderCreateSerializer
 from .email_service import send_order_confirmation_email, send_order_status_email
+from .shipping import FREE_SHIPPING_THRESHOLD, resolve_shipping_cost
 from products.models import Product
 from products.stock_service import StockService
 
 logger = logging.getLogger(__name__)
 
 # Guard rails for order creation.
-MAX_ITEM_QUANTITY = 100                       # per line item
-MAX_SHIPPING_COST = Decimal('2000')           # DZD; highest wilaya rate is 1500
-FREE_SHIPPING_THRESHOLD = Decimal('10000')    # DZD; mirrors the storefront rule
+MAX_ITEM_QUANTITY = 100  # per line item
 
 
 class OrderListView(generics.ListAPIView):
@@ -110,16 +109,18 @@ class OrderCreateView(generics.CreateAPIView):
                 'color': item.get('color', ''),
             })
 
-        # Shipping rates live in the storefront, so the client still sends the
-        # amount, but we bound it and re-apply the free-shipping rule here so it
-        # can't be inflated or used to skew the recorded total.
-        try:
-            shipping_cost = Decimal(str(data.get('shipping_cost') or 0))
-        except (InvalidOperation, TypeError, ValueError):
-            shipping_cost = Decimal('0')
-        shipping_cost = max(Decimal('0'), min(shipping_cost, MAX_SHIPPING_COST))
-        if subtotal >= FREE_SHIPPING_THRESHOLD:
-            shipping_cost = Decimal('0')
+        # Shipping is priced from the server-side wilaya table. Any
+        # shipping_cost in the request body is ignored outright.
+        shipping_cost, resolved_wilaya_id = resolve_shipping_cost(
+            subtotal,
+            wilaya_id=data.get('wilaya_id'),
+            shipping_address=data['shipping_address'],
+        )
+        if resolved_wilaya_id is None and subtotal < FREE_SHIPPING_THRESHOLD:
+            logger.warning(
+                "Could not resolve wilaya for an order; charged default shipping %s",
+                shipping_cost,
+            )
 
         total = subtotal + shipping_cost
 

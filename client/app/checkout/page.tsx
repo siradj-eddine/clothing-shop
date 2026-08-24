@@ -58,9 +58,9 @@ export default function CheckoutPage() {
         customer_email: formData.customer_email,
         customer_phone: formData.customer_phone,
         shipping_address: fullAddress,
-        subtotal: subtotal,
-        shipping_cost: finalShippingCost,
-        total: total,
+        // The server prices shipping from its own wilaya table; this only tells
+        // it which wilaya was chosen.
+        wilaya_id: selectedWilaya,
         items: cart.items.map((item) => ({
           product_id: item.product,
           product_name: item.product_name,

@@ -177,9 +177,12 @@ export const ordersApi = {
     customer_email: string;
     customer_phone: string;
     shipping_address: string;
-    subtotal?: number;
-    shipping_cost?: number;
-    total?: number;
+    /**
+     * Which wilaya to ship to. The server prices shipping from its own table
+     * (server/orders/shipping.py) and recomputes subtotal/total from the
+     * database, so the client never sends money amounts.
+     */
+    wilaya_id: number;
     items: {
       product_id: number;
       product_name: string;
