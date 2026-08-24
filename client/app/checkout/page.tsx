@@ -73,6 +73,10 @@ export default function CheckoutPage() {
 
       await clearCart();
       toast.success(t('checkout.success') || 'Order placed successfully!');
+      // Remember the email so the confirmation page can prove ownership of this order.
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem(`order_email_${order.id}`, formData.customer_email);
+      }
       router.push(`/order-confirmation/${order.id}`);
     } catch (error: any) {
       console.error('Checkout error:', error);

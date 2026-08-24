@@ -16,8 +16,12 @@ export default function OrderConfirmationPage() {
 
   useEffect(() => {
     if (id) {
+      const email =
+        typeof window !== 'undefined'
+          ? sessionStorage.getItem(`order_email_${id}`) || undefined
+          : undefined;
       ordersApi
-        .getById(parseInt(id as string))
+        .getById(parseInt(id as string), email)
         .then(setOrder)
         .catch(() => router.push('/'))
         .finally(() => setLoading(false));

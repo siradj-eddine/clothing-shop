@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'django_filters',
     'django_extensions',
     'anymail',
+    'csp',
+    'axes',
     # my apps
     'products',
     'orders',
@@ -58,6 +60,7 @@ DEFAULT_FROM_EMAIL = "onboarding@resend.dev"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'csp.middleware.CSPMiddleware',
     'django.middleware.gzip.GZipMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
@@ -66,6 +69,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # AxesMiddleware must come after AuthenticationMiddleware.
+    'axes.middleware.AxesMiddleware',
 ]
 GZIP_COMPRESSION_LEVEL = 6
 
@@ -92,17 +97,22 @@ CSRF_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'
 
-# Content Security Policy (CSP)
-CSP_DEFAULT_SRC = ("'self'",)
-CSP_SCRIPT_SRC = ("'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdn.jsdelivr.net")
-CSP_STYLE_SRC = ("'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net")
-CSP_IMG_SRC = ("'self'", "data:", "https://*.r2.dev", "https://imagedelivery.net")
-CSP_FONT_SRC = ("'self'", "https://cdn.jsdelivr.net")
-CSP_CONNECT_SRC = ("'self'",)
-CSP_FRAME_SRC = ("'none'",)
-CSP_OBJECT_SRC = ("'none'",)
-CSP_BASE_URI = ("'self'",)
-CSP_FORM_ACTION = ("'self'",)
+# Content Security Policy (django-csp 4.x). Applies to responses the Django
+# backend serves (notably the admin); the Next.js storefront sets its own headers.
+CONTENT_SECURITY_POLICY = {
+    "DIRECTIVES": {
+        "default-src": ["'self'"],
+        "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdn.jsdelivr.net"],
+        "style-src": ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],
+        "img-src": ["'self'", "data:", "https://*.r2.dev", "https://imagedelivery.net"],
+        "font-src": ["'self'", "https://cdn.jsdelivr.net"],
+        "connect-src": ["'self'"],
+        "frame-src": ["'none'"],
+        "object-src": ["'none'"],
+        "base-uri": ["'self'"],
+        "form-action": ["'self'"],
+    },
+}
 
 ROOT_URLCONF = 'brain.urls'
 
@@ -179,6 +189,9 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "onboarding@resend.dev")
 
 BREVO_API_KEY = os.getenv('BREVO_API_KEY')
 
+# Where contact-form messages are sent (and the verified Brevo sender).
+CONTACT_EMAIL = os.getenv('CONTACT_EMAIL', 'siradjboulemaiz@gmail.com')
+
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -186,6 +199,23 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
+
+# Authentication backends. AxesStandaloneBackend must come first so it can
+# block brute-force attempts before credentials are checked.
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
+# django-axes: lock out repeated failed logins (Django admin + API token) as
+# defense-in-depth on top of DRF's per-IP login throttle. Uses the database
+# handler, so it needs no Redis.
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=30)
+AXES_RESET_ON_SUCCESS = True
+AXES_LOCKOUT_PARAMETERS = ['ip_address']
+# Behind Render's proxy the real client IP is in X-Forwarded-For.
+AXES_IPWARE_META_PRECEDENCE_ORDER = ('HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR')
 
 # Redis Configuration
 # Redis Configuration - Make it optional
@@ -205,6 +235,10 @@ if REDIS_HOST:
                     'max_connections': 50,
                     'timeout': 20,
                 },
+                # Never let a cache outage take the site down: throttling hits
+                # the cache on every request, so a Redis blip would otherwise
+                # turn into a 500 for all traffic.
+                'IGNORE_EXCEPTIONS': True,
             },
             'KEY_PREFIX': 'brother_clothing',
             'TIMEOUT': 300,
@@ -219,6 +253,9 @@ else:
             'LOCATION': 'unique-snowflake',
         }
     }
+
+# Log ignored cache errors instead of failing the request (see IGNORE_EXCEPTIONS).
+DJANGO_REDIS_LOG_IGNORED_EXCEPTIONS = True
 
 
 # JWT Blacklist
@@ -239,6 +276,22 @@ REST_FRAMEWORK = {
     'DEFAULT_PARSER_CLASSES': (
         'rest_framework.parsers.JSONParser',
     ),
+    # Rate limiting. Anon/user are generous global backstops; sensitive
+    # endpoints tighten this further via `throttle_scope` on the view.
+    # NOTE: without Redis the cache is per-process (LocMemCache), so with
+    # multiple gunicorn workers the effective limit is roughly rate x workers.
+    'DEFAULT_THROTTLE_CLASSES': (
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle',
+        'rest_framework.throttling.ScopedRateThrottle',
+    ),
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '300/min',
+        'user': '600/min',
+        'orders': '10/hour',
+        'contact': '5/hour',
+        'login': '10/min',
+    },
 }
 
 # JWT Settings

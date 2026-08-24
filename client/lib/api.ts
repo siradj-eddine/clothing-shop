@@ -181,6 +181,7 @@ export const ordersApi = {
     shipping_cost?: number;
     total?: number;
     items: {
+      product_id: number;
       product_name: string;
       product_price: string;
       quantity: number;
@@ -196,7 +197,7 @@ export const ordersApi = {
     return response.data;
   },
   getById: async (id: number, email?: string): Promise<Order> => {
-    const url = email ? `/orders/${id}/?email=${email}` : `/orders/${id}/`;
+    const url = email ? `/orders/${id}/?email=${encodeURIComponent(email)}` : `/orders/${id}/`;
     const response = await axiosInstance.get(url);
     return response.data;
   },

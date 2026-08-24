@@ -1,5 +1,4 @@
 from rest_framework import serializers
-from decimal import Decimal
 from .models import Order, OrderItem
 
 class OrderItemSerializer(serializers.ModelSerializer):
@@ -29,24 +28,19 @@ class OrderCreateSerializer(serializers.Serializer):
     items = serializers.ListField(child=serializers.DictField())
     
     def validate_items(self, value):
+        if not value:
+            raise serializers.ValidationError("Order must contain at least one item.")
         for item in value:
-            if 'product_name' not in item:
-                raise serializers.ValidationError("Each item must have a product_name")
-            if 'product_price' not in item:
-                raise serializers.ValidationError("Each item must have a product_price")
+            if 'product_id' not in item:
+                raise serializers.ValidationError("Each item must have a product_id")
             if 'quantity' not in item:
                 raise serializers.ValidationError("Each item must have a quantity")
-            
-            try:
-                Decimal(str(item['product_price']))
-            except:
-                raise serializers.ValidationError(f"Invalid price: {item['product_price']}")
-            
+
             try:
                 qty = int(item['quantity'])
-                if qty <= 0:
-                    raise serializers.ValidationError("Quantity must be greater than 0")
-            except:
-                raise serializers.ValidationError(f"Invalid quantity: {item['quantity']}")
-        
+            except (TypeError, ValueError):
+                raise serializers.ValidationError(f"Invalid quantity: {item.get('quantity')}")
+            if qty <= 0:
+                raise serializers.ValidationError("Quantity must be greater than 0")
+
         return value

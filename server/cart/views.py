@@ -73,8 +73,6 @@ class UpdateCartItemView(APIView):
     """Update cart item quantity"""
     
     def put(self, request, item_id):
-        print(f"=== UPDATE VIEW CALLED with item_id: {item_id} ===")
-        
         serializer = UpdateCartItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         

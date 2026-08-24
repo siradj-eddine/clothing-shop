@@ -1,7 +1,10 @@
 from django.db.models.signals import post_save, post_delete
 from django.dispatch import receiver
 from django.core.cache import cache
+import logging
 from .models import Product, Category
+
+logger = logging.getLogger(__name__)
 
 # Redis import - COMMENTED for Render free tier
 # Uncomment when you upgrade to a paid plan with Redis
@@ -11,10 +14,10 @@ from .models import Product, Category
 @receiver([post_save, post_delete], sender=Category)
 def clear_all_cache(sender, instance, **kwargs):
     """Clear ALL cache when products or categories change"""
-    
+
     # Clear default cache (always works)
     cache.clear()
-    
+
     # ==========================================================
     # REDIS CACHE CLEARING - COMMENTED FOR FREE TIER
     # ==========================================================
@@ -24,9 +27,9 @@ def clear_all_cache(sender, instance, **kwargs):
     # try:
     #     redis_conn = get_redis_connection("default")
     #     redis_conn.flushall()
-    #     print(f"✅ Redis cache cleared due to {sender.__name__} change")
+    #     logger.info("Redis cache cleared due to %s change", sender.__name__)
     # except Exception as e:
-    #     print(f"Redis not available: {e}")
+    #     logger.warning("Redis not available: %s", e)
     # ==========================================================
-    
-    print(f"✅ Cache cleared due to {sender.__name__} change")
+
+    logger.debug("Cache cleared due to %s change", sender.__name__)
