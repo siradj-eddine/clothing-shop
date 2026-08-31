@@ -74,18 +74,18 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="font-headline-md text-headline-md text-on-surface">
+    <div className="p-4 sm:p-6 md:p-8">
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-3xl font-extrabold text-on-surface">
           {t('admin.dashboard')}
         </h1>
-        <p className="font-body-md text-body-md text-on-surface-variant mt-1">
+        <p className="text-sm md:text-base text-on-surface-variant mt-1">
           {t('admin.welcomeBack')}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div className="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 hover:shadow-md transition-all">
+      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
+        <div className="bg-surface-container-lowest p-4 md:p-6 rounded-xl border border-outline-variant/30 hover:shadow-md transition-all">
           <div className="flex justify-between items-start mb-4">
             <div className="p-3 bg-primary-container/20 rounded-lg">
               <span
@@ -100,13 +100,13 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <p className="text-secondary text-sm mb-1">{t('admin.totalRevenue')}</p>
-          <h3 className="text-3xl font-bold text-on-surface">
+          <h3 className="text-2xl md:text-3xl font-bold text-on-surface">
             {data.revenue.total.toFixed(2)} DZD
           </h3>
           <p className="text-xs text-secondary mt-2">{t('admin.vsLastMonth')} +8.2%</p>
         </div>
 
-        <div className="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 hover:shadow-md transition-all">
+        <div className="bg-surface-container-lowest p-4 md:p-6 rounded-xl border border-outline-variant/30 hover:shadow-md transition-all">
           <div className="flex justify-between items-start mb-4">
             <div className="p-3 bg-secondary-container rounded-lg">
               <span
@@ -121,7 +121,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <p className="text-secondary text-sm mb-1">{t('admin.totalOrders')}</p>
-          <h3 className="text-3xl font-bold text-on-surface">{data.orders.total}</h3>
+          <h3 className="text-2xl md:text-3xl font-bold text-on-surface">{data.orders.total}</h3>
           <p className="text-xs text-secondary mt-2">
             {t('admin.pending')}: {data.orders.pending}
           </p>
@@ -134,13 +134,13 @@ export default function AdminDashboardPage() {
             </div>
           </div>
           <p className="text-secondary text-sm mb-1">{t('admin.activeProducts')}</p>
-          <h3 className="text-3xl font-bold text-on-surface">{data.products.active}</h3>
+          <h3 className="text-2xl md:text-3xl font-bold text-on-surface">{data.products.active}</h3>
           <p className="text-xs text-secondary mt-2">
             {t('admin.totalProducts')}: {data.products.total}
           </p>
         </div>
 
-        <div className="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 relative overflow-hidden hover:shadow-md transition-all">
+        <div className="bg-surface-container-lowest p-4 md:p-6 rounded-xl border border-outline-variant/30 relative overflow-hidden hover:shadow-md transition-all">
           <div className="absolute right-0 top-0 w-32 h-32 bg-error/5 rounded-bl-full"></div>
           <div className="flex justify-between items-start mb-4 relative">
             <div className="p-3 bg-error-container rounded-lg">
@@ -153,19 +153,21 @@ export default function AdminDashboardPage() {
             )}
           </div>
           <p className="text-secondary text-sm mb-1">{t('admin.lowStockItems')}</p>
-          <h3 className="text-3xl font-bold text-on-surface">{data.products.low_stock}</h3>
+          <h3 className="text-2xl md:text-3xl font-bold text-on-surface">
+            {data.products.low_stock}
+          </h3>
           <p className="text-xs text-secondary mt-2">
             {t('admin.outOfStock')}: {data.products.out_of_stock}
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6">
-          <h2 className="font-title-lg text-title-lg text-on-surface mb-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+        <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-4 md:p-6">
+          <h2 className="text-base md:text-lg font-bold text-on-surface mb-4">
             {t('admin.ordersLast7Days')}
           </h2>
-          <div className="h-64 flex items-end justify-between gap-2 pt-4">
+          <div className="h-48 md:h-64 flex items-end justify-between gap-2 pt-4">
             {data.charts.last_7_days.map((day, idx) => (
               <div key={idx} className="flex-1 text-center">
                 <div
@@ -181,11 +183,11 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6">
-          <h2 className="font-title-lg text-title-lg text-on-surface mb-4">
+        <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-4 md:p-6">
+          <h2 className="text-base md:text-lg font-bold text-on-surface mb-4">
             {t('admin.revenueLast7Days')}
           </h2>
-          <div className="h-64 flex items-end justify-between gap-2 pt-4">
+          <div className="h-48 md:h-64 flex items-end justify-between gap-2 pt-4">
             {data.charts.last_7_days.map((day, idx) => (
               <div key={idx} className="flex-1 text-center">
                 <div
@@ -202,10 +204,10 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden">
-          <div className="p-6 border-b border-outline-variant/30">
-            <h2 className="font-title-lg text-title-lg text-on-surface">
+          <div className="p-4 md:p-6 border-b border-outline-variant/30">
+            <h2 className="text-base md:text-lg font-bold text-on-surface">
               {t('admin.topSellingProducts')}
             </h2>
           </div>
@@ -233,8 +235,8 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden">
-          <div className="p-6 border-b border-outline-variant/30 flex justify-between items-center">
-            <h2 className="font-title-lg text-title-lg text-on-surface">
+          <div className="p-4 md:p-6 border-b border-outline-variant/30 flex justify-between items-center">
+            <h2 className="text-base md:text-lg font-bold text-on-surface">
               {t('admin.recentOrders')}
             </h2>
             <Link href="/admin/orders" className="text-primary text-sm hover:underline">

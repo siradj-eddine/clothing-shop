@@ -158,22 +158,25 @@ export default function AddProductPage() {
 
   if (createdProductId) {
     return (
-      <div className="p-8 max-w-4xl mx-auto">
-        <div className="flex items-center gap-4 mb-8">
-          <Link href="/admin/products" className="text-primary hover:underline">
+      <div className="p-4 sm:p-6 md:p-8 max-w-4xl mx-auto">
+        <div className="flex items-center gap-3 mb-6 md:mb-8">
+          <Link
+            href="/admin/products"
+            className="text-primary hover:underline text-sm md:text-base"
+          >
             ← {t('admin.backToProducts')}
           </Link>
-          <h1 className="text-2xl font-bold">{t('admin.addProductImages')}</h1>
+          <h1 className="text-xl md:text-2xl font-bold">{t('admin.addProductImages')}</h1>
         </div>
 
-        <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+        <div className="bg-green-50 border border-green-200 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
           <p className="text-green-700">
             ✅ {t('admin.productCreatedSuccessMessage', { name: formData.name })}
           </p>
         </div>
 
-        <div className="bg-white rounded-lg border p-6 mb-6">
-          <h2 className="text-lg font-semibold mb-4">{t('admin.productImages')}</h2>
+        <div className="bg-white rounded-lg border p-4 md:p-6 mb-4 md:mb-6">
+          <h2 className="text-base md:text-lg font-semibold mb-4">{t('admin.productImages')}</h2>
 
           <div className="mb-4">
             <input
@@ -267,19 +270,19 @@ export default function AddProductPage() {
   }
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <div className="flex items-center gap-4 mb-8">
-        <Link href="/admin/products" className="text-primary hover:underline">
+    <div className="p-4 sm:p-6 md:p-8 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6 md:mb-8">
+        <Link href="/admin/products" className="text-primary hover:underline text-sm md:text-base">
           ← {t('admin.backToProducts')}
         </Link>
-        <h1 className="text-2xl font-bold">{t('admin.addNewProduct')}</h1>
+        <h1 className="text-xl md:text-2xl font-bold">{t('admin.addNewProduct')}</h1>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white rounded-lg border p-6">
-          <h2 className="text-lg font-semibold mb-4">{t('admin.basicInformation')}</h2>
+      <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
+        <div className="bg-white rounded-lg border p-4 md:p-6">
+          <h2 className="text-base md:text-lg font-semibold mb-4">{t('admin.basicInformation')}</h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
             <div>
               <label className="block text-sm font-medium mb-1">{t('admin.productName')} *</label>
               <input
@@ -314,10 +317,12 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg border p-6">
-          <h2 className="text-lg font-semibold mb-4">{t('admin.pricingAndInventory')}</h2>
+        <div className="bg-white rounded-lg border p-4 md:p-6">
+          <h2 className="text-base md:text-lg font-semibold mb-4">
+            {t('admin.pricingAndInventory')}
+          </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
             <div>
               <label className="block text-sm font-medium mb-1">{t('admin.priceDZD')} *</label>
               <input
@@ -359,8 +364,8 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg border p-6">
-          <h2 className="text-lg font-semibold mb-4">{t('admin.sizesMultiple')}</h2>
+        <div className="bg-white rounded-lg border p-4 md:p-6">
+          <h2 className="text-base md:text-lg font-semibold mb-4">{t('admin.sizesMultiple')}</h2>
 
           <div className="mb-4">
             <div className="flex flex-wrap gap-2">
@@ -387,8 +392,8 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg border p-6">
-          <h2 className="text-lg font-semibold mb-4">{t('admin.colorsMultiple')}</h2>
+        <div className="bg-white rounded-lg border p-4 md:p-6">
+          <h2 className="text-base md:text-lg font-semibold mb-4">{t('admin.colorsMultiple')}</h2>
 
           <div>
             <div className="flex flex-wrap gap-2">
@@ -415,7 +420,7 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg border p-6">
+        <div className="bg-white rounded-lg border p-4 md:p-6">
           <label className="flex items-center gap-3 cursor-pointer">
             <input
               type="checkbox"
@@ -427,17 +432,17 @@ export default function AddProductPage() {
           </label>
         </div>
 
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col sm:flex-row justify-end gap-3">
           <Link
             href="/admin/products"
-            className="px-6 py-2 border rounded-lg hover:bg-gray-50 transition-colors"
+            className="px-5 py-2.5 md:px-6 md:py-2 border rounded-lg hover:bg-gray-50 transition-colors text-center text-sm md:text-base"
           >
             {t('admin.cancel')}
           </Link>
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-50"
+            className="px-5 py-2.5 md:px-6 md:py-2 bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-50 text-sm md:text-base"
           >
             {loading ? t('admin.creating') : t('admin.createProduct')}
           </button>

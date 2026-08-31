@@ -105,30 +105,30 @@ export default function AdminCategoriesPage() {
   }
 
   return (
-    <div className="p-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+    <div className="p-4 sm:p-6 md:p-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6 md:mb-8">
         <div>
-          <h1 className="font-headline-md text-headline-md text-on-surface">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-on-surface">
             {t('admin.categories')}
           </h1>
-          <p className="font-body-md text-body-md text-on-surface-variant mt-1">
+          <p className="text-sm md:text-base text-on-surface-variant mt-1">
             {t('admin.categoriesDescription')}
           </p>
         </div>
         <button
           onClick={openCreateModal}
-          className="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all flex items-center gap-2"
+          className="bg-primary text-on-primary px-5 py-2.5 md:px-6 md:py-3 rounded-lg text-sm md:text-base font-medium hover:bg-primary-container transition-all flex items-center gap-2 whitespace-nowrap"
         >
           <span className="material-symbols-outlined text-[18px]">add</span>
           {t('admin.addCategory')}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {categories.map((category) => (
           <div
             key={category.id}
-            className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 hover:shadow-md transition-all group"
+            className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-4 md:p-6 hover:shadow-md transition-all group"
           >
             <div className="flex justify-between items-start mb-4">
               <div>
@@ -139,18 +139,20 @@ export default function AdminCategoriesPage() {
                   {t('admin.slug')}: {category.slug}
                 </p>
               </div>
-              <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="flex gap-1 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                 <button
                   onClick={() => handleEdit(category)}
-                  className="p-2 text-secondary hover:text-primary rounded-lg hover:bg-surface-container transition-colors"
+                  className="min-w-[36px] min-h-[36px] md:min-w-0 md:min-h-0 p-2 text-secondary hover:text-primary rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center"
                   title={t('admin.edit')}
+                  aria-label={t('admin.edit')}
                 >
                   <span className="material-symbols-outlined text-[20px]">edit</span>
                 </button>
                 <button
                   onClick={() => handleDelete(category)}
-                  className="p-2 text-secondary hover:text-error rounded-lg hover:bg-error-container transition-colors"
+                  className="min-w-[36px] min-h-[36px] md:min-w-0 md:min-h-0 p-2 text-secondary hover:text-error rounded-lg hover:bg-error-container transition-colors flex items-center justify-center"
                   title={t('admin.delete')}
+                  aria-label={t('admin.delete')}
                 >
                   <span className="material-symbols-outlined text-[20px]">delete</span>
                 </button>
@@ -179,7 +181,7 @@ export default function AdminCategoriesPage() {
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-surface-container-lowest rounded-xl max-w-md w-full p-6">
+          <div className="bg-surface-container-lowest rounded-xl max-w-md w-full p-5 md:p-6">
             <h2 className="text-xl font-bold mb-4">
               {editingCategory ? t('admin.editCategory') : t('admin.addNewCategory')}
             </h2>

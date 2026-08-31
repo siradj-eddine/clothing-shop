@@ -187,17 +187,19 @@ export default function AdminOrdersPage() {
   }
 
   return (
-    <div className="p-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+    <div className="p-4 sm:p-6 md:p-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6 md:mb-8">
         <div>
-          <h1 className="font-headline-md text-headline-md text-on-surface">{t('admin.orders')}</h1>
-          <p className="font-body-md text-body-md text-on-surface-variant mt-1">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-on-surface">
+            {t('admin.orders')}
+          </h1>
+          <p className="text-sm md:text-base text-on-surface-variant mt-1">
             {t('admin.ordersDescription')}
           </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-4 md:mb-6">
         <button
           onClick={() => setFilterStatus('all')}
           className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${filterStatus === 'all' ? 'bg-primary text-white' : 'bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low'}`}
@@ -230,7 +232,62 @@ export default function AdminOrdersPage() {
         </button>
       </div>
 
-      <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden">
+      {/* Mobile: Card Layout */}
+      <div className="md:hidden space-y-3">
+        {filteredOrders.map((order) => (
+          <div key={order.id} className="bg-white rounded-xl border border-gray-200 p-4">
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-bold text-gray-900">#{order.id}</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(order.status)}`}
+              >
+                {t(`admin.${order.status}`).toUpperCase()}
+              </span>
+            </div>
+            <p className="text-sm text-gray-600 mb-1">{order.customer_name}</p>
+            <p className="text-xs text-gray-400 mb-3">
+              {new Date(order.created_at).toLocaleDateString()}
+            </p>
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-bold text-gray-900">
+                {formatDA(parseFloat(order.total))}
+              </span>
+              <div className="flex gap-1">
+                <button
+                  onClick={() => fetchOrderDetails(order.id)}
+                  className="min-w-[36px] min-h-[36px] p-1.5 text-blue-600 bg-blue-50 rounded-md hover:bg-blue-100 transition-colors flex items-center justify-center"
+                >
+                  <span className="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+                <button
+                  onClick={() => handleExportPDF(order)}
+                  disabled={exportingOrder === order.id}
+                  className="min-w-[36px] min-h-[36px] p-1.5 text-green-600 bg-green-50 rounded-md hover:bg-green-100 transition-colors disabled:opacity-50 flex items-center justify-center"
+                >
+                  <span className="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                </button>
+                <button
+                  onClick={() => deleteOrder(order.id)}
+                  disabled={deletingOrder === order.id}
+                  className="min-w-[36px] min-h-[36px] p-1.5 text-red-600 bg-red-50 rounded-md hover:bg-red-100 transition-colors disabled:opacity-50 flex items-center justify-center"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    {deletingOrder === order.id ? 'hourglass_top' : 'delete'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+        {filteredOrders.length === 0 && (
+          <div className="text-center py-12 text-gray-500 bg-white rounded-xl border border-gray-200">
+            {t('admin.noOrdersFound')}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop: Table Layout */}
+      <div className="hidden md:block bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-surface-bright border-b border-outline-variant/50">
