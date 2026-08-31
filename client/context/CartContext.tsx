@@ -42,14 +42,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  /**
-   * `addToCart` is called from product cards that do not await it, so it
-   * reports its own outcome and never rejects. `updateQuantity`, `removeItem`
-   * and `clearCart` are awaited by the cart page, so they let the error through
-   * for the caller to report -- swallowing it here is what previously produced
-   * a "Quantity updated" toast on top of a failure, with the old quantity still
-   * on screen.
-   */
   const addToCart = async (productId: number, quantity: number, size?: string, color?: string) => {
     try {
       setCart(await cartApi.add(productId, quantity, size, color));
@@ -60,16 +52,32 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateQuantity = async (itemId: number, quantity: number) => {
-    setCart(await cartApi.update(itemId, quantity));
+    try {
+      setCart(await cartApi.update(itemId, quantity));
+    } catch (error) {
+      // Re-sync cart on failure to revert any UI mismatch
+      await refreshCart();
+      throw error;
+    }
   };
 
   const removeItem = async (itemId: number) => {
-    setCart(await cartApi.remove(itemId));
+    try {
+      setCart(await cartApi.remove(itemId));
+    } catch (error) {
+      await refreshCart();
+      throw error;
+    }
   };
 
   const clearCart = async () => {
-    await cartApi.clear();
-    await refreshCart();
+    try {
+      await cartApi.clear();
+      await refreshCart();
+    } catch (error) {
+      await refreshCart();
+      throw error;
+    }
   };
 
   useEffect(() => {

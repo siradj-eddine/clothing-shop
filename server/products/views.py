@@ -56,26 +56,6 @@ class ProductListView(generics.ListAPIView):
     permission_classes = [AllowAny]
     pagination_class = ProductPagination
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    # Use a FilterSet to support price range and size filtering (sizes stored as JSONField)
-    # Client may send price__lte and size as query params
-    import django_filters
-
-    class ProductFilter(django_filters.FilterSet):
-        # allow client to send price__lte to filter max price
-        price__lte = django_filters.NumberFilter(field_name='price', lookup_expr='lte')
-        # filter for size contained in the product.sizes JSONField
-        size = django_filters.CharFilter(method='filter_size')
-
-        class Meta:
-            model = Product
-            fields = ['category__slug', 'is_active']
-
-        def filter_size(self, queryset, name, value):
-            # sizes is a JSON list field; use contains lookup
-            if not value:
-                return queryset
-            return queryset.filter(sizes__contains=[value])
-
     filterset_class = ProductFilter
     search_fields = ['name', 'description']
     ordering_fields = ['price', 'created_at', 'name']
