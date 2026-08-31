@@ -28,15 +28,10 @@ export default function CheckoutPage() {
   }
 
   const subtotal = parseFloat(cart.total);
-
-  // Get base shipping cost
   const shippingCost = getShippingCost(selectedWilaya);
-
-  // Free shipping for orders over 10000 DZD
   const FREE_SHIPPING_THRESHOLD = 10000;
   const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
   const finalShippingCost = isFreeShipping ? 0 : shippingCost;
-
   const total = subtotal + finalShippingCost;
 
   const handleWilayaChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -58,8 +53,6 @@ export default function CheckoutPage() {
         customer_email: formData.customer_email,
         customer_phone: formData.customer_phone,
         shipping_address: fullAddress,
-        // The server prices shipping from its own wilaya table; this only tells
-        // it which wilaya was chosen.
         wilaya_id: selectedWilaya,
         items: cart.items.map((item) => ({
           product_id: item.product,
@@ -73,7 +66,6 @@ export default function CheckoutPage() {
 
       await clearCart();
       toast.success(t('checkout.success') || 'Order placed successfully!');
-      // Remember the email so the confirmation page can prove ownership of this order.
       if (typeof window !== 'undefined') {
         sessionStorage.setItem(`order_email_${order.id}`, formData.customer_email);
       }
@@ -85,193 +77,275 @@ export default function CheckoutPage() {
     }
   };
 
-  const formatDA = (amount: number): string => {
-    return `${Math.round(amount)} DZD`;
-  };
+  const formatDA = (amount: number): string => `${Math.round(amount).toLocaleString()} DZD`;
 
   return (
-    <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
-      <div className="mb-8">
-        <h1 className="font-headline-md text-headline-md text-on-surface">{t('checkout.title')}</h1>
-      </div>
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-6xl mx-auto px-4 py-6 md:py-10 pb-32 lg:pb-10">
+        {/* Header */}
+        <div className="mb-6 md:mb-8">
+          <button
+            onClick={() => router.back()}
+            className="flex items-center gap-1 text-gray-500 hover:text-gray-900 text-sm mb-3"
+          >
+            <span className="material-symbols-outlined text-lg">arrow_back</span>
+            Back to cart
+          </button>
+          <h1 className="text-2xl md:text-4xl font-extrabold text-gray-900">Checkout</h1>
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-        {/* Checkout Form */}
-        <div className="lg:col-span-7 space-y-8">
-          <form onSubmit={handleSubmit} className="space-y-8">
-            {/* Contact Information */}
-            <div>
-              <h2 className="font-title-lg text-title-lg text-on-surface mb-4">
-                {t('checkout.contactInfo')}
-              </h2>
-              <div className="space-y-4">
+        {/* Progress Steps */}
+        <div className="flex items-center justify-center gap-2 mb-8">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center text-sm font-bold">
+              <span className="material-symbols-outlined text-base">check</span>
+            </div>
+            <span className="text-sm font-medium text-gray-900 hidden sm:inline">Cart</span>
+          </div>
+          <div className="w-8 md:w-12 h-0.5 bg-green-500" />
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
+              2
+            </div>
+            <span className="text-sm font-medium text-gray-900 hidden sm:inline">Details</span>
+          </div>
+          <div className="w-8 md:w-12 h-0.5 bg-gray-300" />
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-bold">
+              3
+            </div>
+            <span className="text-sm font-medium text-gray-500 hidden sm:inline">Done</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          {/* Checkout Form */}
+          <div className="lg:col-span-7">
+            <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
+              {/* Contact Information */}
+              <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
+                <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-blue-600">contact_mail</span>
+                  Contact Information
+                </h2>
                 <div>
-                  <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                    {t('checkout.emailAddress')}
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                    Email Address *
                   </label>
                   <input
                     type="email"
                     required
                     value={formData.customer_email}
-                    onChange={(e) => setFormData({ ...formData, customer_email: e.target.value })}
-                    className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    onChange={(e) =>
+                      setFormData({ ...formData, customer_email: e.target.value })
+                    }
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
                     placeholder="you@example.com"
                   />
                 </div>
               </div>
-            </div>
 
-            {/* Shipping Address */}
-            <div>
-              <h2 className="font-title-lg text-title-lg text-on-surface mb-4">
-                {t('checkout.shippingAddress')}
+              {/* Shipping Address */}
+              <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
+                <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-blue-600">local_shipping</span>
+                  Shipping Address
+                </h2>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                        Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.customer_name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, customer_name: e.target.value })
+                        }
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.customer_phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, customer_phone: e.target.value })
+                        }
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                        placeholder="+213..."
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      Wilaya *
+                    </label>
+                    <select
+                      required
+                      value={selectedWilaya}
+                      onChange={handleWilayaChange}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                    >
+                      {wilayas.map((wilaya) => (
+                        <option key={wilaya.id} value={wilaya.id}>
+                          {wilaya.name} - {wilaya.shipping_cost} DZD
+                        </option>
+                      ))}
+                    </select>
+                    {isFreeShipping && (
+                      <p className="text-xs text-green-600 mt-1.5 flex items-center gap-1">
+                        <span className="material-symbols-outlined text-sm">check_circle</span>
+                        Free shipping unlocked!
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      Street Address *
+                    </label>
+                    <textarea
+                      required
+                      rows={2}
+                      value={formData.shipping_address}
+                      onChange={(e) =>
+                        setFormData({ ...formData, shipping_address: e.target.value })
+                      }
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all resize-none"
+                      placeholder="Street, building, apartment..."
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Desktop Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="hidden lg:flex w-full py-4 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {loading ? (
+                  <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <>
+                    <span className="material-symbols-outlined text-xl">lock</span>
+                    Place Order - {formatDA(total)}
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+
+          {/* Order Summary - Desktop */}
+          <div className="hidden lg:block lg:col-span-5">
+            <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 sticky top-24">
+              <h2 className="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100">
+                Order Summary
               </h2>
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                      {t('checkout.fullName')}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.customer_name}
-                      onChange={(e) => setFormData({ ...formData, customer_name: e.target.value })}
-                      className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                      {t('checkout.phoneNumber')}
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.customer_phone}
-                      onChange={(e) => setFormData({ ...formData, customer_phone: e.target.value })}
-                      className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                    />
-                  </div>
-                </div>
 
-                {/* Wilaya Selector */}
-                <div>
-                  <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                    {t('checkout.wilaya')}
-                  </label>
-                  <select
-                    required
-                    value={selectedWilaya}
-                    onChange={handleWilayaChange}
-                    className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  >
-                    {wilayas.map((wilaya) => (
-                      <option key={wilaya.id} value={wilaya.id}>
-                        {wilaya.name} - {wilaya.shipping_cost} DZD shipping
-                      </option>
-                    ))}
-                  </select>
-                  {isFreeShipping && (
-                    <p className="text-xs text-green-600 mt-1">
-                      Free shipping (Order over {formatDA(FREE_SHIPPING_THRESHOLD)})
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                    {t('checkout.streetAddress')}
-                  </label>
-                  <textarea
-                    required
-                    rows={2}
-                    value={formData.shipping_address}
-                    onChange={(e) => setFormData({ ...formData, shipping_address: e.target.value })}
-                    className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                    placeholder="Street address, building, apartment"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container transition-all flex justify-center items-center gap-2"
-            >
-              {loading ? (
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-              ) : (
-                <>
-                  <span className="material-symbols-outlined text-[18px]">lock</span>
-                  {t('checkout.placeOrder')}
-                </>
-              )}
-            </button>
-          </form>
-        </div>
-
-        {/* Order Summary */}
-        <div className="lg:col-span-5">
-          <div className="sticky top-[100px] bg-surface-container-low rounded-xl p-6 shadow-md">
-            <h3 className="font-title-lg text-title-lg text-on-surface mb-4">
-              {t('checkout.orderSummary')}
-            </h3>
-
-            <div className="space-y-4 max-h-[400px] overflow-y-auto mb-6">
-              {cart.items.map((item) => {
-                const itemTotal = parseFloat(item.product_price) * item.quantity;
-                return (
-                  <div key={item.id} className="flex gap-4">
-                    <div className="w-16 h-20 bg-surface-variant rounded-md overflow-hidden flex-shrink-0 relative">
-                      {item.product_image ? (
-                        <img
-                          src={item.product_image}
-                          alt={item.product_name}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-outline">
-                          <span className="material-symbols-outlined">image_not_supported</span>
-                        </div>
-                      )}
+              <div className="space-y-3 mb-4 max-h-[280px] overflow-y-auto pr-2">
+                {cart.items.map((item) => {
+                  const itemTotal = parseFloat(item.product_price) * item.quantity;
+                  return (
+                    <div key={item.id} className="flex gap-3">
+                      <div className="w-14 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+                        {item.product_image ? (
+                          <img
+                            src={item.product_image}
+                            alt={item.product_name}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-gray-400">
+                            <span className="material-symbols-outlined text-xl">image</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 line-clamp-1">
+                          {item.product_name}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          {item.size && `${item.size}`}
+                          {item.size && item.color && ' / '}
+                          {item.color && `${item.color}`}
+                        </p>
+                        <p className="text-xs text-gray-400">Qty: {item.quantity}</p>
+                      </div>
+                      <p className="text-sm font-semibold text-gray-900">{formatDA(itemTotal)}</p>
                     </div>
-                    <div className="flex-1">
-                      <p className="font-label-md text-label-md text-on-surface">
-                        {item.product_name}
-                      </p>
-                      <p className="text-sm text-on-surface-variant">
-                        {item.size && `${item.size} / `}
-                        {item.color && `${item.color} / `}Qty: {item.quantity}
-                      </p>
-                      <p className="font-label-md text-label-md text-on-surface mt-1">
-                        {formatDA(itemTotal)}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
 
-            <div className="border-t border-outline-variant pt-4 space-y-2">
-              <div className="flex justify-between">
-                <span className="text-on-surface-variant">{t('cart.subtotal')}</span>
-                <span className="text-on-surface">{formatDA(subtotal)}</span>
+              <div className="space-y-2 pt-4 border-t border-gray-100">
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Subtotal</span>
+                  <span className="font-medium">{formatDA(subtotal)}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Shipping ({wilayas.find((w) => w.id === selectedWilaya)?.name})</span>
+                  <span className="font-medium">
+                    {isFreeShipping ? (
+                      <span className="text-green-600">Free</span>
+                    ) : (
+                      formatDA(shippingCost)
+                    )}
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-on-surface-variant">{t('cart.shipping')}</span>
-                <span className="text-on-surface">
-                  {isFreeShipping ? 'Free' : formatDA(shippingCost)}
-                </span>
+
+              <div className="border-t border-gray-200 mt-4 pt-4">
+                <div className="flex justify-between items-baseline">
+                  <span className="text-lg font-bold text-gray-900">Total</span>
+                  <span className="text-2xl font-extrabold text-blue-600">{formatDA(total)}</span>
+                </div>
               </div>
-              <div className="border-t border-outline-variant pt-4 mt-2">
-                <div className="flex justify-between font-bold text-lg">
-                  <span>{t('cart.total')}</span>
-                  <span>{formatDA(total)}</span>
+
+              <div className="mt-6 pt-4 border-t border-gray-100 space-y-2">
+                <div className="flex items-center gap-2 text-xs text-gray-500">
+                  <span className="material-symbols-outlined text-green-600 text-lg">verified_user</span>
+                  100% Secure Checkout
+                </div>
+                <div className="flex items-center gap-2 text-xs text-gray-500">
+                  <span className="material-symbols-outlined text-blue-600 text-lg">local_shipping</span>
+                  Fast Delivery to All 58 Wilayas
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Fixed Bottom Bar - Mobile */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 p-4 shadow-2xl z-20">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-xs text-gray-500">Total</p>
+            <p className="text-xl font-extrabold text-gray-900">{formatDA(total)}</p>
+          </div>
+          <button
+            onClick={handleSubmit}
+            disabled={loading}
+            className="flex-1 max-w-xs py-3.5 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-colors shadow-xl flex items-center justify-center gap-2 disabled:opacity-50"
+          >
+            {loading ? (
+              <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+            ) : (
+              <>
+                <span className="material-symbols-outlined text-lg">lock</span>
+                Place Order
+              </>
+            )}
+          </button>
         </div>
       </div>
     </div>

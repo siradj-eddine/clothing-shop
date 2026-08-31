@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { useCart } from '@/context/CartContext';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
 
 interface HomeClientProps {
   initialProducts: Product[];
@@ -13,113 +15,282 @@ export default function Home({ initialProducts }: HomeClientProps) {
   const { t } = useTranslation();
   const { addToCart } = useCart();
   const featuredProducts = initialProducts;
+  const [addingId, setAddingId] = useState<number | null>(null);
+
+  const formatDA = (amount: number | string): string => {
+    const num = typeof amount === 'string' ? parseFloat(amount) : amount;
+    return isNaN(num) ? '0 DZD' : `${Math.round(num).toLocaleString()} DZD`;
+  };
+
+  const handleQuickAdd = async (product: Product) => {
+    if (product.stock === 0) return;
+    setAddingId(product.id);
+    try {
+      await addToCart(product.id, 1);
+      toast.success('Added to cart!');
+    } catch (error) {
+      toast.error('Failed to add to cart');
+    } finally {
+      setAddingId(null);
+    }
+  };
 
   return (
-    <>
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative w-full min-h-[500px] md:h-[600px] flex items-center justify-center overflow-hidden bg-gradient-to-r from-blue-900 to-blue-700">
-        <div className="absolute inset-0 bg-black/30"></div>
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 animate-fadeIn">
-            {t('hero.title')}
+      <section className="relative w-full min-h-[600px] md:min-h-[700px] flex items-center justify-center overflow-hidden">
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900" />
+
+        {/* Decorative pattern */}
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          }}
+        />
+
+        {/* Decorative blobs */}
+        <div className="absolute -top-20 -right-20 w-72 h-72 md:w-96 md:h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
+        <div className="absolute -bottom-20 -left-20 w-72 h-72 md:w-96 md:h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
+
+        <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto py-16 md:py-20">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md text-white text-xs md:text-sm font-semibold rounded-full mb-6 border border-white/20">
+            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+            New Collection 2026
+          </span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+            {t('hero.title') || 'Elevate Your Style'}
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
-            {t('hero.subtitle')}
+          <p className="text-base sm:text-lg md:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+            {t('hero.subtitle') ||
+              'Premium menswear crafted with unmatched quality. Modern designs for the contemporary man.'}
           </p>
-          <Link
-            href="/product"
-            className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-white text-blue-600 font-semibold rounded-full hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl"
-          >
-            {t('hero.button')}
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/product"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-blue-900 font-bold rounded-full hover:bg-gray-100 hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-white/20"
+            >
+              {t('hero.button') || 'Shop Collection'}
+              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-full border-2 border-white/30 hover:bg-white/20 transition-all duration-300"
+            >
+              Our Story
+            </Link>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-4 md:gap-8 mt-12 md:mt-16 max-w-2xl mx-auto">
+            <div className="text-center">
+              <div className="text-2xl md:text-4xl font-extrabold text-white">58</div>
+              <div className="text-xs md:text-sm text-blue-200 mt-1">Wilayas Delivered</div>
+            </div>
+            <div className="text-center border-x border-white/20">
+              <div className="text-2xl md:text-4xl font-extrabold text-white">10K+</div>
+              <div className="text-xs md:text-sm text-blue-200 mt-1">Happy Customers</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl md:text-4xl font-extrabold text-white">24h</div>
+              <div className="text-xs md:text-sm text-blue-200 mt-1">Fast Delivery</div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Featured Products */}
-      <section className="py-12 md:py-20 px-4 max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row justify-between items-center mb-8 md:mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 sm:mb-0">
-            {t('homepage.featuredProducts')}
-          </h2>
+      <section className="py-12 md:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 md:mb-12 gap-4">
+          <div>
+            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
+              Best Sellers
+            </span>
+            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900 leading-tight">
+              {t('homepage.featuredProducts') || 'Featured Products'}
+            </h2>
+          </div>
           <Link
             href="/product"
-            className="text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1 group"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white rounded-full font-semibold text-sm hover:bg-gray-800 transition-colors group"
           >
-            {t('homepage.viewAll')}
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+            {t('homepage.viewAll') || 'View All'}
+            <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
+              arrow_forward
+            </span>
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
-          {featuredProducts.map((product, index) => (
-            <div
-              key={product.id}
-              className="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 animate-fadeIn"
-              style={{ animationDelay: `${index * 50}ms` }}
-            >
-              <Link
-                href={`/product/${product.slug}`}
-                className="block relative aspect-[3/4] overflow-hidden bg-gray-100"
+        {featuredProducts.length === 0 ? (
+          <div className="text-center py-16">
+            <span className="material-symbols-outlined text-6xl text-gray-300 mb-4 block">
+              shopping_bag
+            </span>
+            <p className="text-gray-500">No products available yet.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+            {featuredProducts.map((product, index) => (
+              <div
+                key={product.id}
+                className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-gray-100"
+                style={{ animationDelay: `${index * 50}ms` }}
               >
-                {product.main_image_url ? (
-                  <img
-                    src={product.main_image_url}
-                    alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400">
-                    <span className="material-symbols-outlined text-5xl">image_not_supported</span>
+                <Link
+                  href={`/product/${product.slug}`}
+                  className="block relative aspect-[3/4] overflow-hidden bg-gray-100"
+                >
+                  {product.main_image_url ? (
+                    <img
+                      src={product.main_image_url}
+                      alt={product.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-gray-400">
+                      <span className="material-symbols-outlined text-5xl">
+                        image_not_supported
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Badges */}
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1.5">
+                    {product.stock === 0 ? (
+                      <span className="bg-red-500 text-white text-[10px] sm:text-xs px-2 py-1 rounded-full font-bold shadow-md">
+                        {t('products.soldOut') || 'Sold Out'}
+                      </span>
+                    ) : product.stock < 10 ? (
+                      <span className="bg-orange-500 text-white text-[10px] sm:text-xs px-2 py-1 rounded-full font-bold shadow-md animate-pulse">
+                        {t('products.lowStock') || 'Low Stock'}
+                      </span>
+                    ) : null}
                   </div>
-                )}
-                {product.stock < 10 && product.stock > 0 && (
-                  <div className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">
-                    {t('products.lowStock')}
-                  </div>
-                )}
-                {product.stock === 0 && (
-                  <div className="absolute top-3 left-3 bg-red-500 text-white text-xs px-2 py-1 rounded-full">
-                    {t('products.soldOut')}
-                  </div>
-                )}
-              </Link>
-              <div className="p-4">
-                <Link href={`/product/${product.slug}`}>
-                  <h3 className="font-semibold text-gray-900 mb-1 hover:text-blue-600 transition-colors line-clamp-1">
-                    {product.name}
-                  </h3>
+
+                  {/* Quick add overlay */}
+                  {product.stock > 0 && (
+                    <div className="absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 translate-y-0 sm:translate-y-2 sm:group-hover:translate-y-0 transition-all duration-300">
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleQuickAdd(product);
+                        }}
+                        disabled={addingId === product.id}
+                        className="w-full py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-1.5 bg-white/95 backdrop-blur-md text-gray-900 hover:bg-primary hover:text-white active:scale-95 transition-all"
+                      >
+                        {addingId === product.id ? (
+                          <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                        ) : (
+                          <>
+                            <span className="material-symbols-outlined text-[16px] sm:text-[18px]">
+                              shopping_bag
+                            </span>
+                            <span className="hidden sm:inline">Quick Add</span>
+                            <span className="sm:hidden">Add</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
                 </Link>
-                <p className="text-sm text-gray-500 mb-2">{product.category_name}</p>
-                <div className="flex justify-between items-center mt-3">
-                  <span className="text-lg font-bold text-blue-600">
-                    {Math.round(parseFloat(product.price))} DZD
-                  </span>
-                  <button
-                    onClick={() => addToCart(product.id, 1)}
-                    disabled={product.stock === 0}
-                    className={`p-2 rounded-full transition-all duration-300 ${
-                      product.stock === 0
-                        ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                        : 'bg-blue-600 text-white hover:bg-blue-700 hover:scale-110 active:scale-95'
-                    }`}
-                  >
-                    <span className="material-symbols-outlined text-[20px]">shopping_cart</span>
-                  </button>
+
+                <div className="p-3 sm:p-4">
+                  <Link href={`/product/${product.slug}`}>
+                    <h3 className="font-bold text-gray-900 mb-1 hover:text-blue-600 transition-colors line-clamp-1 text-sm sm:text-base">
+                      {product.name}
+                    </h3>
+                  </Link>
+                  {product.category_name && (
+                    <p className="text-[11px] sm:text-xs text-gray-500 mb-2 uppercase tracking-wider font-medium">
+                      {product.category_name}
+                    </p>
+                  )}
+                  <div className="flex justify-between items-center mt-2 sm:mt-3">
+                    <span className="text-base sm:text-lg font-extrabold text-blue-600">
+                      {formatDA(product.price)}
+                    </span>
+                    <button
+                      onClick={() => handleQuickAdd(product)}
+                      disabled={product.stock === 0 || addingId === product.id}
+                      className={`sm:hidden p-2 rounded-full transition-all ${
+                        product.stock === 0
+                          ? 'bg-gray-100 text-gray-400'
+                          : 'bg-blue-600 text-white active:scale-95'
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[18px]">add</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
-        <div className="text-center mt-8 md:hidden">
+        <div className="text-center mt-8 sm:hidden">
           <Link
             href="/product"
-            className="inline-flex items-center justify-center px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-full font-semibold text-sm"
           >
-            {t('homepage.viewAll')} →
+            {t('homepage.viewAll') || 'View All Products'}
+            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
           </Link>
         </div>
       </section>
-    </>
+
+      {/* Features Section */}
+      <section className="py-12 md:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 md:mb-14">
+            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
+              Why Choose Us
+            </span>
+            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900">
+              The Brothers Shop Promise
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100">
+              <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-4 md:mb-5 shadow-lg shadow-blue-500/30">
+                <span className="material-symbols-outlined text-white text-[28px] md:text-[32px]">
+                  local_shipping
+                </span>
+              </div>
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Fast Delivery</h3>
+              <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+                Free shipping on orders over 10,000 DZD. Delivered to all 58 wilayas within 24-72h.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100">
+              <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mb-4 md:mb-5 shadow-lg shadow-emerald-500/30">
+                <span className="material-symbols-outlined text-white text-[28px] md:text-[32px]">
+                  verified
+                </span>
+              </div>
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Premium Quality</h3>
+              <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+                100% authentic menswear crafted with the finest materials for lasting durability.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100 sm:col-span-2 md:col-span-1">
+              <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-4 md:mb-5 shadow-lg shadow-purple-500/30">
+                <span className="material-symbols-outlined text-white text-[28px] md:text-[32px]">
+                  cached
+                </span>
+              </div>
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Easy Returns</h3>
+              <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+                30-day hassle-free exchange policy. Shop with complete confidence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

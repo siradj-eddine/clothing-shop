@@ -105,31 +105,32 @@ export default function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-all duration-200 z-[101] relative"
+            className="md:hidden min-w-[44px] min-h-[44px] p-2 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 z-[101] relative flex items-center justify-center"
             aria-label="Menu"
+            aria-expanded={isMenuOpen}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {isMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            <span className="relative w-6 h-6 flex flex-col items-center justify-center">
+              <span
+                className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
+                  isMenuOpen ? 'rotate-45 translate-y-0' : 'translate-y-[-6px]'
+                }`}
+              />
+              <span
+                className={`block w-6 h-0.5 bg-current my-0.5 transition-all duration-300 ${
+                  isMenuOpen ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              <span
+                className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
+                  isMenuOpen ? '-rotate-45 translate-y-0' : 'translate-y-[6px]'
+                }`}
+              />
+            </span>
           </button>
 
           {/* Logo */}
-          <Link href={'/'}>
-            <img src="/logo.png" alt="Logo" className="h-10 w-auto" />
+          <Link href={'/'} className="md:ml-0">
+            <img src="/logo.png" alt="Brothers Shop" className="h-10 w-auto drop-shadow-md" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -245,18 +246,12 @@ export default function Header() {
             {/* Cart */}
             <Link
               href="/cart"
-              className="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-full transition-all duration-200"
+              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all duration-200"
+              aria-label={`Shopping cart with ${totalItems} items`}
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6M17 13l1.5 6M9 21h6M12 18v3"
-                />
-              </svg>
+              <span className="material-symbols-outlined text-[26px]">shopping_cart</span>
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 bg-gradient-to-br from-red-500 to-red-600 text-white text-[11px] font-bold rounded-full min-w-[20px] h-[20px] flex items-center justify-center px-1 shadow-lg ring-2 ring-white animate-pulse-once">
                   {totalItems > 99 ? '99+' : totalItems}
                 </span>
               )}
@@ -267,10 +262,10 @@ export default function Header() {
         {/* Mobile Menu */}
         <div
           ref={mobileMenuRef}
-          className={`fixed inset-0 top-[72px] bg-white z-[200] transform transition-transform duration-300 ease-in-out overflow-y-auto ${
-            isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          className={`fixed inset-y-0 left-0 w-[85%] max-w-sm bg-white z-[200] shadow-2xl transform transition-transform duration-300 ease-out overflow-y-auto pt-20 pb-6 ${
+            isMenuOpen ? 'translate-x-0' : '-translate-x-full'
           } md:hidden`}
-          style={{ height: 'calc(100vh - 72px)' }}
+          style={{ top: '72px', height: 'calc(100vh - 72px)' }}
         >
           <div className="p-4 flex flex-col h-full">
             {/* Search */}
@@ -366,6 +361,13 @@ export default function Header() {
           </div>
         </div>
       </header>
+
+      {/* Mobile Menu Backdrop */}
+      {isMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[199] transition-opacity duration-300"
+        />
+      )}
 
       {/* Spacer */}
       <div className="h-[72px]"></div>
