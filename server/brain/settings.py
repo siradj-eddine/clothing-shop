@@ -76,25 +76,7 @@ GZIP_COMPRESSION_LEVEL = 6
 
 # FIXED: Security Headers - Now production-ready
 # These will be enabled when DEBUG=False
-if not DEBUG:
-    SECURE_SSL_REDIRECT = True  # Force HTTPS in production
-    CSRF_COOKIE_SECURE = True
-    SESSION_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = 31536000  # 1 year
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
-else:
-    SECURE_SSL_REDIRECT = False
-    CSRF_COOKIE_SECURE = False
-    SESSION_COOKIE_SECURE = False
-
-# These are safe for both dev and production
-SECURE_BROWSER_XSS_FILTER = True
-SECURE_CONTENT_TYPE_NOSNIFF = True
-X_FRAME_OPTIONS = 'DENY'
-SESSION_COOKIE_HTTPONLY = True
-CSRF_COOKIE_HTTPONLY = True
-
+#
 # The storefront (Vercel) and this API (Render) are different sites, so every
 # cart request is cross-site. A 'Lax' session cookie is NOT sent on cross-site
 # XHR, which meant the guest cart was recreated empty on every call and
@@ -108,20 +90,27 @@ CSRF_COOKIE_HTTPONLY = True
 # cannot present a CSRF token. The residual risk is a cross-site page adding an
 # item to a visitor's cart, which moves no money (orders are placed from the
 # checkout form and priced server-side).
-# In the section where you set SECURE_SSL_REDIRECT, add:
 if not DEBUG:
-    SECURE_SSL_REDIRECT = True
+    SECURE_SSL_REDIRECT = True  # Force HTTPS in production
     CSRF_COOKIE_SECURE = True
     SESSION_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_SECONDS = 31536000  # 1 year
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
-    SESSION_COOKIE_SAMESITE = 'None'  # ✅ Move this here
+    SESSION_COOKIE_SAMESITE = 'None'  # Allow cross-site cookies for guest cart
+    SESSION_COOKIE_DOMAIN = None  # Allow cookies across different domains
 else:
     SECURE_SSL_REDIRECT = False
     CSRF_COOKIE_SECURE = False
     SESSION_COOKIE_SECURE = False
-    SESSION_COOKIE_SAMESITE = 'Lax'  # ✅ Move this here
+    SESSION_COOKIE_SAMESITE = 'Lax'  # Lax for same-site development
+
+# These are safe for both dev and production
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = True
 
 # Needed for the Django admin behind Render's TLS proxy.
 CSRF_TRUSTED_ORIGINS = [
