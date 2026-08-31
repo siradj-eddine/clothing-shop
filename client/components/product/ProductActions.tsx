@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 
 export default function ProductActions({
   productId,
-  productName,
+  productName: _productName,
   stock,
   sizes,
   colors,
@@ -145,9 +145,7 @@ export default function ProductActions({
       ) : isLowStock ? (
         <div className="p-3.5 bg-orange-50 border border-orange-200 rounded-2xl flex items-center gap-2.5 text-orange-700">
           <span className="material-symbols-outlined text-[20px]">warning</span>
-          <span className="text-xs font-bold">
-            Only {stock} items left in stock — order soon!
-          </span>
+          <span className="text-xs font-bold">Only {stock} items left in stock — order soon!</span>
         </div>
       ) : (
         <div className="p-3 bg-green-50 border border-green-200 rounded-2xl flex items-center gap-2.5 text-green-700">
@@ -259,7 +257,9 @@ export default function ProductActions({
           >
             <div className="flex items-center justify-between pb-4 border-b border-outline-variant/30 mb-6">
               <h3 className="font-headline-sm text-lg font-bold text-on-surface flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary text-[22px]">straighten</span>
+                <span className="material-symbols-outlined text-primary text-[22px]">
+                  straighten
+                </span>
                 {t('sizeGuide.title') || 'Menswear Size Guide'}
               </h3>
               <button
@@ -271,7 +271,8 @@ export default function ProductActions({
             </div>
 
             <p className="text-xs text-on-surface-variant mb-4">
-              All measurements are in centimeters (cm). If you are between sizes, we recommend ordering the larger size.
+              All measurements are in centimeters (cm). If you are between sizes, we recommend
+              ordering the larger size.
             </p>
 
             <div className="overflow-x-auto mb-6">

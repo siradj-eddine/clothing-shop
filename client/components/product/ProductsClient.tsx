@@ -307,7 +307,10 @@ export default function ProductsClient() {
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
-            <label htmlFor="sort-select" className="text-xs text-outline font-medium hidden sm:inline">
+            <label
+              htmlFor="sort-select"
+              className="text-xs text-outline font-medium hidden sm:inline"
+            >
               {t('products.sortBy') || 'Sort by'}:
             </label>
             <select
@@ -333,7 +336,8 @@ export default function ProductsClient() {
 
             {selectedCategory && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest border border-outline-variant/40 rounded-full text-xs font-medium text-on-surface shadow-xs">
-                Category: {categories.find((c) => c.slug === selectedCategory)?.name || selectedCategory}
+                Category:{' '}
+                {categories.find((c) => c.slug === selectedCategory)?.name || selectedCategory}
                 <button
                   onClick={() => handleFilterChange(() => setSelectedCategory(''))}
                   className="text-outline hover:text-error"
@@ -393,7 +397,7 @@ export default function ProductsClient() {
 
             {searchQuery && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest border border-outline-variant/40 rounded-full text-xs font-medium text-on-surface shadow-xs">
-                Search: "{searchQuery}"
+                Search: &quot;{searchQuery}&quot;
                 <button
                   onClick={() => handleFilterChange(() => setSearchQuery(''))}
                   className="text-outline hover:text-error"
@@ -478,9 +482,7 @@ export default function ProductsClient() {
                   <button
                     key={size}
                     onClick={() =>
-                      handleFilterChange(() =>
-                        setSelectedSize(selectedSize === size ? '' : size)
-                      )
+                      handleFilterChange(() => setSelectedSize(selectedSize === size ? '' : size))
                     }
                     className={`min-w-[40px] h-10 px-2 rounded-xl text-xs font-bold transition-all ${
                       selectedSize === size
@@ -569,7 +571,9 @@ export default function ProductsClient() {
                 />
                 <div
                   className={`w-11 h-6 rounded-full transition-colors relative ${
-                    inStockOnly ? 'bg-primary' : 'bg-surface-container-low border border-outline-variant/60'
+                    inStockOnly
+                      ? 'bg-primary'
+                      : 'bg-surface-container-low border border-outline-variant/60'
                   }`}
                 >
                   <div
@@ -880,17 +884,15 @@ export default function ProductsClient() {
                         }
                         className={`w-7 h-7 rounded-full flex items-center justify-center ${
                           col.border ? 'border border-outline-variant' : ''
-                        } ${
-                          selectedColor === col.name
-                            ? 'ring-2 ring-primary ring-offset-2'
-                            : ''
-                        }`}
+                        } ${selectedColor === col.name ? 'ring-2 ring-primary ring-offset-2' : ''}`}
                         style={{ backgroundColor: col.hex }}
                       >
                         {selectedColor === col.name && (
                           <span
                             className={`material-symbols-outlined text-[14px] ${
-                              col.name === 'White' || col.name === 'Beige' ? 'text-black' : 'text-white'
+                              col.name === 'White' || col.name === 'Beige'
+                                ? 'text-black'
+                                : 'text-white'
                             }`}
                           >
                             check
@@ -913,7 +915,9 @@ export default function ProductsClient() {
                     max={MAX_CATALOG_PRICE}
                     step="500"
                     value={maxPrice}
-                    onChange={(e) => handleFilterChange(() => setMaxPrice(parseInt(e.target.value)))}
+                    onChange={(e) =>
+                      handleFilterChange(() => setMaxPrice(parseInt(e.target.value)))
+                    }
                     className="w-full accent-primary"
                   />
                 </div>

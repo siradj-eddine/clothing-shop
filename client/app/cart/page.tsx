@@ -133,7 +133,7 @@ export default function CartPage() {
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
             {t('cart.emptyCartMessage') ||
-              'Looks like you haven\'t added any items to your cart yet. Explore our latest premium menswear collection!'}
+              "Looks like you haven't added any items to your cart yet. Explore our latest premium menswear collection!"}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
@@ -196,7 +196,8 @@ export default function CartPage() {
                 </span>
               ) : (
                 <span>
-                  Add <strong className="text-primary">{formatDA(freeShippingLeft)}</strong> more for <strong>FREE Shipping</strong>!
+                  Add <strong className="text-primary">{formatDA(freeShippingLeft)}</strong> more
+                  for <strong>FREE Shipping</strong>!
                 </span>
               )}
             </span>
@@ -244,7 +245,9 @@ export default function CartPage() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-outline">
-                        <span className="material-symbols-outlined text-3xl">image_not_supported</span>
+                        <span className="material-symbols-outlined text-3xl">
+                          image_not_supported
+                        </span>
                       </div>
                     )}
                   </Link>
@@ -435,11 +438,15 @@ export default function CartPage() {
             {/* Trust Badges */}
             <div className="mt-6 pt-6 border-t border-outline-variant/30 space-y-3">
               <div className="flex items-center gap-3 text-xs text-on-surface-variant">
-                <span className="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+                <span className="material-symbols-outlined text-primary text-[18px]">
+                  verified_user
+                </span>
                 <span>100% Safe & Secure Checkout</span>
               </div>
               <div className="flex items-center gap-3 text-xs text-on-surface-variant">
-                <span className="material-symbols-outlined text-primary text-[18px]">local_shipping</span>
+                <span className="material-symbols-outlined text-primary text-[18px]">
+                  local_shipping
+                </span>
                 <span>Fast Delivery to all 58 Wilayas in Algeria</span>
               </div>
               <div className="flex items-center gap-3 text-xs text-on-surface-variant">

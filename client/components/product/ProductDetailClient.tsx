@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import ProductGallery from '@/components/product/ProductGallery';
 import ProductActions from '@/components/product/ProductActions';
-import { useTranslation } from 'react-i18next';
 
 interface ProductImage {
   id: number;
@@ -42,7 +41,6 @@ export default function ProductDetailClient({
   availableSizes,
   availableColors,
 }: ProductDetailClientProps) {
-  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'details' | 'shipping' | 'care'>('details');
 
   const formatDA = (amount: number | string): string => {
@@ -56,10 +54,7 @@ export default function ProductDetailClient({
       <div className="bg-surface-container-lowest border-b border-outline-variant/30 sticky top-16 md:top-20 z-10 backdrop-blur-md">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-3.5">
           <div className="flex items-center gap-2 text-xs font-semibold text-outline">
-            <Link
-              href="/"
-              className="hover:text-primary transition-colors flex items-center gap-1"
-            >
+            <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
               <span className="material-symbols-outlined text-[16px]">home</span>
               Home
             </Link>
@@ -174,9 +169,7 @@ export default function ProductDetailClient({
                   <button
                     onClick={() => setActiveTab('care')}
                     className={`pb-3 text-xs font-bold uppercase tracking-wider transition-colors relative ${
-                      activeTab === 'care'
-                        ? 'text-primary'
-                        : 'text-outline hover:text-on-surface'
+                      activeTab === 'care' ? 'text-primary' : 'text-outline hover:text-on-surface'
                     }`}
                   >
                     Fabric & Care
@@ -190,15 +183,21 @@ export default function ProductDetailClient({
                   {activeTab === 'details' && (
                     <ul className="space-y-2">
                       <li className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-primary text-[16px]">check</span>
+                        <span className="material-symbols-outlined text-primary text-[16px]">
+                          check
+                        </span>
                         <span>Premium tailored fit designed for modern comfort</span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-primary text-[16px]">check</span>
+                        <span className="material-symbols-outlined text-primary text-[16px]">
+                          check
+                        </span>
                         <span>High durability stitching built to last through everyday wear</span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-primary text-[16px]">check</span>
+                        <span className="material-symbols-outlined text-primary text-[16px]">
+                          check
+                        </span>
                         <span>Original design by Brothers Shop Constantine</span>
                       </li>
                     </ul>
@@ -207,13 +206,16 @@ export default function ProductDetailClient({
                   {activeTab === 'shipping' && (
                     <div className="space-y-2">
                       <p>
-                        🚚 <strong>Delivery to 58 Wilayas:</strong> Estimated 24-72 hours depending on your wilaya.
+                        🚚 <strong>Delivery to 58 Wilayas:</strong> Estimated 24-72 hours depending
+                        on your wilaya.
                       </p>
                       <p>
-                        🎁 <strong>Free Shipping:</strong> Automatically applied for orders over 10,000 DZD.
+                        🎁 <strong>Free Shipping:</strong> Automatically applied for orders over
+                        10,000 DZD.
                       </p>
                       <p>
-                        🔄 <strong>Exchange & Return:</strong> 30-day hassle-free replacement on unworn items with tags.
+                        🔄 <strong>Exchange & Return:</strong> 30-day hassle-free replacement on
+                        unworn items with tags.
                       </p>
                     </div>
                   )}
