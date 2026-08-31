@@ -148,9 +148,7 @@ export default function ProductDetailClient({
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id as any)}
                       className={`pb-2 text-xs font-bold uppercase tracking-wider transition-colors relative flex items-center gap-1.5 ${
-                        activeTab === tab.id
-                          ? 'text-blue-600'
-                          : 'text-gray-500 hover:text-gray-900'
+                        activeTab === tab.id ? 'text-blue-600' : 'text-gray-500 hover:text-gray-900'
                       }`}
                     >
                       <span className="material-symbols-outlined text-sm">{tab.icon}</span>
@@ -235,7 +233,7 @@ export default function ProductDetailClient({
               const actionsDiv = document.querySelector('[data-product-actions]');
               if (actionsDiv) {
                 const sizeButtons = actionsDiv.querySelectorAll('button');
-                const sizeBtn = Array.from(sizeButtons).find(b => b.textContent?.trim());
+                const sizeBtn = Array.from(sizeButtons).find((b) => b.textContent?.trim());
                 if (sizeBtn) sizeBtn.click();
               }
             }}

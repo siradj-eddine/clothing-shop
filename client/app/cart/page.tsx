@@ -236,12 +236,16 @@ export default function CartPage() {
                 )}
               </span>
             </div>
-            <span className="text-xs font-bold text-gray-500">{Math.round(freeShippingProgress)}%</span>
+            <span className="text-xs font-bold text-gray-500">
+              {Math.round(freeShippingProgress)}%
+            </span>
           </div>
           <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
-                freeShippingLeft === 0 ? 'bg-green-500' : 'bg-gradient-to-r from-blue-500 to-indigo-500'
+                freeShippingLeft === 0
+                  ? 'bg-green-500'
+                  : 'bg-gradient-to-r from-blue-500 to-indigo-500'
               }`}
               style={{ width: `${freeShippingProgress}%` }}
             />
@@ -397,7 +401,9 @@ export default function CartPage() {
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 line-clamp-1">{item.product_name}</p>
+                        <p className="text-sm font-medium text-gray-900 line-clamp-1">
+                          {item.product_name}
+                        </p>
                         <p className="text-xs text-gray-500">
                           {item.size && `${item.size}`}
                           {item.size && item.color && ' / '}
@@ -442,11 +448,15 @@ export default function CartPage() {
               {/* Trust Badges */}
               <div className="mt-6 pt-4 border-t border-gray-100 space-y-2">
                 <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span className="material-symbols-outlined text-green-600 text-lg">verified_user</span>
+                  <span className="material-symbols-outlined text-green-600 text-lg">
+                    verified_user
+                  </span>
                   100% Secure & Safe Checkout
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span className="material-symbols-outlined text-blue-600 text-lg">local_shipping</span>
+                  <span className="material-symbols-outlined text-blue-600 text-lg">
+                    local_shipping
+                  </span>
                   Fast Delivery to All 58 Wilayas
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
@@ -485,9 +495,7 @@ export default function CartPage() {
               </span>
             </div>
             <h3 className="text-lg font-extrabold text-gray-900 text-center mb-2">
-              {confirmModal.type === 'clear'
-                ? 'Clear Your Entire Cart?'
-                : 'Remove This Item?'}
+              {confirmModal.type === 'clear' ? 'Clear Your Entire Cart?' : 'Remove This Item?'}
             </h3>
             <p className="text-sm text-gray-500 text-center mb-6">
               {confirmModal.type === 'clear'

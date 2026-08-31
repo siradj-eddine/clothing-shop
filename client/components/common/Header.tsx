@@ -364,9 +364,7 @@ export default function Header() {
 
       {/* Mobile Menu Backdrop */}
       {isMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[199] transition-opacity duration-300"
-        />
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[199] transition-opacity duration-300" />
       )}
 
       {/* Spacer */}

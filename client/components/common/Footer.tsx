@@ -139,16 +139,28 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider mb-4">Support</h3>
             <div className="space-y-3">
-              <Link href="/shipping-returns" className="block text-sm text-gray-400 hover:text-white transition-colors">
+              <Link
+                href="/shipping-returns"
+                className="block text-sm text-gray-400 hover:text-white transition-colors"
+              >
                 Shipping & Returns
               </Link>
-              <Link href="/size-guide" className="block text-sm text-gray-400 hover:text-white transition-colors">
+              <Link
+                href="/size-guide"
+                className="block text-sm text-gray-400 hover:text-white transition-colors"
+              >
                 Size Guide
               </Link>
-              <Link href="/contact" className="block text-sm text-gray-400 hover:text-white transition-colors">
+              <Link
+                href="/contact"
+                className="block text-sm text-gray-400 hover:text-white transition-colors"
+              >
                 Contact Us
               </Link>
-              <Link href="/faqs" className="block text-sm text-gray-400 hover:text-white transition-colors">
+              <Link
+                href="/faqs"
+                className="block text-sm text-gray-400 hover:text-white transition-colors"
+              >
                 FAQs
               </Link>
             </div>
@@ -158,10 +170,16 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider mb-4">Company</h3>
             <div className="space-y-3">
-              <Link href="/about" className="block text-sm text-gray-400 hover:text-white transition-colors">
+              <Link
+                href="/about"
+                className="block text-sm text-gray-400 hover:text-white transition-colors"
+              >
                 About Us
               </Link>
-              <Link href="/privacy" className="block text-sm text-gray-400 hover:text-white transition-colors">
+              <Link
+                href="/privacy"
+                className="block text-sm text-gray-400 hover:text-white transition-colors"
+              >
                 Privacy Policy
               </Link>
             </div>

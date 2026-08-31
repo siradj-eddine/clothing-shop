@@ -136,9 +136,7 @@ export default function CheckoutPage() {
                     type="email"
                     required
                     value={formData.customer_email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, customer_email: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, customer_email: e.target.value })}
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
                     placeholder="you@example.com"
                   />
@@ -292,7 +290,9 @@ export default function CheckoutPage() {
                   <span className="font-medium">{formatDA(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Shipping ({wilayas.find((w) => w.id === selectedWilaya)?.name})</span>
+                  <span className="text-gray-600">
+                    Shipping ({wilayas.find((w) => w.id === selectedWilaya)?.name})
+                  </span>
                   <span className="font-medium">
                     {isFreeShipping ? (
                       <span className="text-green-600">Free</span>
@@ -312,11 +312,15 @@ export default function CheckoutPage() {
 
               <div className="mt-6 pt-4 border-t border-gray-100 space-y-2">
                 <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span className="material-symbols-outlined text-green-600 text-lg">verified_user</span>
+                  <span className="material-symbols-outlined text-green-600 text-lg">
+                    verified_user
+                  </span>
                   100% Secure Checkout
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span className="material-symbols-outlined text-blue-600 text-lg">local_shipping</span>
+                  <span className="material-symbols-outlined text-blue-600 text-lg">
+                    local_shipping
+                  </span>
                   Fast Delivery to All 58 Wilayas
                 </div>
               </div>
