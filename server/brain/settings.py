@@ -374,9 +374,11 @@ CORS_ALLOWED_ORIGINS = [
 CORS_ALLOWED_ORIGINS = [origin for origin in CORS_ALLOWED_ORIGINS if origin]
 
 # Allow dynamic localhost and 127.0.0.1 ports (needed for minikube service dynamic ports)
+# Also allow ALL Vercel preview and production deployments automatically
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r"^http://localhost(:\d+)?$",
     r"^http://127\.0\.0\.1(:\d+)?$",
+    r"^https://[\w-]+\.vercel\.app$",  # Allow any *.vercel.app domain (preview + production)
 ]
 
 CORS_ALLOW_CREDENTIALS = True
