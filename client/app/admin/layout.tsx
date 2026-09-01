@@ -1,16 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const pathname = usePathname();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
@@ -20,28 +21,26 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       setIsAuthenticated(true);
     }
 
-    const checkMobile = () => {
-      const mobile = window.innerWidth < 768;
-      setIsMobile(mobile);
-      if (mobile) {
-        setIsMenuOpen(false);
+    const checkScreen = () => {
+      const desktop = window.innerWidth >= 1024;
+      setIsDesktop(desktop);
+      if (desktop) {
+        setIsSidebarOpen(true);
+      } else {
+        setIsSidebarOpen(false);
       }
     };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    
+    checkScreen();
+    window.addEventListener('resize', checkScreen);
+    return () => window.removeEventListener('resize', checkScreen);
   }, [router]);
 
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
+    if (!isDesktop) {
+      setIsSidebarOpen(false);
     }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isMenuOpen]);
+  }, [pathname, isDesktop]);
 
   if (!isAuthenticated) {
     return (
@@ -58,14 +57,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/categories', icon: 'category', label: t('admin.categories') },
   ];
 
+  const isActive = (path: string) => pathname === path;
+
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Top Header Bar - visible on all screens */}
-      <header className="fixed top-0 inset-x-0 h-14 bg-white border-b border-gray-200 z-40 flex items-center justify-between px-3 md:px-6 shadow-sm">
-        <div className="flex items-center gap-2">
+      {/* Top Header Bar */}
+      <header className="fixed top-0 inset-x-0 h-14 bg-white border-b border-gray-200 z-50 flex items-center justify-between px-4 shadow-sm">
+        <div className="flex items-center gap-3">
           <Link href="/admin/dashboard" className="flex items-center gap-2">
             <span
-              className="material-symbols-outlined text-2xl text-primary"
+              className="material-symbols-outlined text-2xl text-blue-600"
               style={{ fontVariationSettings: "'FILL' 1" }}
             >
               storefront
@@ -76,13 +77,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
         </div>
 
-        {/* Desktop: Navigation links inline */}
-        <nav className="hidden md:flex items-center gap-1">
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary rounded-lg transition-all text-sm font-medium"
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all text-sm font-medium ${
+                isActive(item.href)
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
+              }`}
             >
               <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
               {item.label}
@@ -93,42 +98,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex items-center gap-2">
           <Link
             href="/"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:text-primary hover:bg-gray-100 rounded-lg transition-all text-sm"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-lg transition-all text-sm"
           >
             <span className="material-symbols-outlined text-[18px]">storefront</span>
             <span className="hidden md:inline">Store</span>
           </Link>
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden min-w-[44px] min-h-[44px] p-2 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 flex items-center justify-center"
-            aria-label="Toggle menu"
-            aria-expanded={isMenuOpen}
-          >
-            <span className="relative w-6 h-6 flex flex-col items-center justify-center">
-              <span
-                className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? 'rotate-45 translate-y-0' : '-translate-y-[6px]'
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-current my-0.5 transition-all duration-300 ${
-                  isMenuOpen ? 'opacity-0' : 'opacity-100'
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? '-rotate-45 translate-y-0' : 'translate-y-[6px]'
-                }`}
-              />
-            </span>
-          </button>
+
           <button
             onClick={() => {
               localStorage.removeItem('access_token');
               localStorage.removeItem('refresh_token');
               router.push('/admin-login');
             }}
-            className="hidden md:flex min-w-[44px] min-h-[44px] p-2 text-red-600 hover:bg-red-50 rounded-xl transition-all items-center justify-center"
+            className="min-w-[44px] min-h-[44px] p-2 text-red-600 hover:bg-red-50 rounded-xl transition-all flex items-center justify-center"
             aria-label="Logout"
           >
             <span className="material-symbols-outlined text-[22px]">logout</span>
@@ -136,81 +118,103 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </header>
 
-      {/* Mobile Menu - slides down from top, half height, full width, covers header */}
-      <div
-        className={`fixed left-0 right-0 top-0 bg-white z-[300] shadow-2xl transform transition-transform duration-300 ease-out md:hidden ${
-          isMenuOpen ? 'translate-y-0' : '-translate-y-full'
-        }`}
-        style={{ height: '50vh' }}
+      {/* Sidebar Overlay (mobile only) */}
+      {isSidebarOpen && !isDesktop && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        className={`
+          fixed top-14 left-0 bottom-0 z-40
+          w-72 bg-white border-r border-gray-200
+          transition-transform duration-300 ease-in-out
+          ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+          lg:translate-x-0
+          flex flex-col shadow-lg
+          overflow-y-auto
+        `}
       >
-        <div className="h-full flex flex-col">
-          {/* Close button */}
-          <div className="flex items-center justify-end p-3">
-            <button
-              onClick={() => setIsMenuOpen(false)}
-              className="min-w-[44px] min-h-[44px] p-2 text-gray-600 hover:bg-gray-100 rounded-xl transition-all flex items-center justify-center"
-              aria-label="Close menu"
+        <div className="p-4 border-b border-gray-200">
+          <div className="flex items-center gap-2">
+            <span
+              className="material-symbols-outlined text-2xl text-blue-600"
+              style={{ fontVariationSettings: "'FILL' 1" }}
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
+              storefront
+            </span>
+            <span className="font-semibold text-sm text-gray-800">
+              {t('admin.brothersAdmin')}
+            </span>
           </div>
-
-          {/* Navigation Links - centered */}
-          <nav className="flex-1 flex flex-col justify-center items-stretch px-6 space-y-3">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-50 text-gray-800 font-semibold text-base rounded-2xl hover:bg-blue-50 hover:text-blue-600 transition-all"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
-                {item.label}
-              </Link>
-            ))}
-
-            <button
-              onClick={() => {
-                localStorage.removeItem('access_token');
-                localStorage.removeItem('refresh_token');
-                router.push('/admin-login');
-              }}
-              className="flex items-center justify-center gap-2 px-6 py-3.5 bg-red-50 text-red-600 font-semibold text-base rounded-2xl hover:bg-red-100 transition-all"
-            >
-              <span className="material-symbols-outlined text-[22px]">logout</span>
-              {t('admin.logout')}
-            </button>
-          </nav>
         </div>
-      </div>
 
-      {/* Desktop: Left Sidebar */}
-      <aside className="hidden md:flex fixed top-14 left-0 bottom-0 w-64 bg-white border-r border-gray-200 z-30 flex-col">
-        <nav className="flex-1 px-3 py-6 space-y-2 overflow-y-auto">
+        <nav className="flex-1 px-3 py-4 space-y-1">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-blue-50 hover:text-primary rounded-xl transition-all group"
+              className={`
+                flex items-center gap-3 px-4 py-3 rounded-xl transition-all group
+                ${isActive(item.href)
+                  ? 'bg-blue-50 text-blue-600 font-medium shadow-sm'
+                  : 'text-gray-600 hover:bg-blue-50 hover:text-blue-600'
+                }
+              `}
+              onClick={() => {
+                if (!isDesktop) setIsSidebarOpen(false);
+              }}
             >
               <span className="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform duration-200">
                 {item.icon}
               </span>
-              <span className="text-sm font-medium whitespace-nowrap">{item.label}</span>
+              <span className="text-sm font-medium">{item.label}</span>
+              {isActive(item.href) && (
+                <span className="ml-auto w-1.5 h-6 bg-blue-600 rounded-full"></span>
+              )}
             </Link>
           ))}
         </nav>
+
+        <div className="p-4 border-t border-gray-200">
+          <button
+            onClick={() => {
+              localStorage.removeItem('access_token');
+              localStorage.removeItem('refresh_token');
+              router.push('/admin-login');
+            }}
+            className="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl w-full transition-all group"
+          >
+            <span className="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform duration-200">
+              logout
+            </span>
+            <span className="text-sm font-medium">{t('admin.logout')}</span>
+          </button>
+        </div>
       </aside>
 
-      {/* Main Content - always has pt-14 for the fixed header */}
-      <main className="min-h-screen pt-14 md:pl-64">{children}</main>
+      {/* 🔴 Floating Hamburger Button - Bottom Right Corner (Mobile Only) */}
+      {!isDesktop && (
+        <button
+          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          className="fixed bottom-6 right-6 z-50 lg:hidden bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-200 active:scale-95"
+          aria-label="Toggle sidebar"
+        >
+          <span className="material-symbols-outlined text-2xl">
+            {isSidebarOpen ? 'close' : 'menu'}
+          </span>
+        </button>
+      )}
+
+      {/* Main Content */}
+      <main className="min-h-screen pt-14 lg:pl-72">
+        <div className="p-4 md:p-6">
+          {children}
+        </div>
+      </main>
     </div>
   );
 }

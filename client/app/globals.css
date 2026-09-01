@@ -98,3 +98,37 @@ body {
     font-size: 22px;
   }
 }
+
+/* Admin specific styles */
+.admin-sidebar-link {
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar-link:hover {
+  transform: translateX(4px);
+}
+
+.admin-sidebar-link.active {
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+/* Mobile sidebar animation */
+.sidebar-enter {
+  transform: translateX(-100%);
+}
+
+.sidebar-enter-active {
+  transform: translateX(0);
+  transition: transform 300ms ease-in-out;
+}
+
+.sidebar-exit {
+  transform: translateX(0);
+}
+
+.sidebar-exit-active {
+  transform: translateX(-100%);
+  transition: transform 300ms ease-in-out;
+}

@@ -49,9 +49,6 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Keep the spacer in sync with the header's real height. The header's
-  // height isn't fixed - the announcement bar wraps differently per
-  // language/screen width - so a hardcoded spacer clips content on phones.
   useEffect(() => {
     const node = headerRef.current;
     if (!node) return;
@@ -80,8 +77,6 @@ export default function Header() {
     };
   }, [isMenuOpen]);
 
-  // Auto-close the mobile menu if the viewport grows past the md
-  // breakpoint (e.g. rotating a tablet), so body scroll doesn't stay locked.
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) setIsMenuOpen(false);
@@ -135,15 +130,12 @@ export default function Header() {
           </span>
         </div>
 
-        {/* Main Header - grid on mobile so the logo is truly centered
-            between the menu button and the icon cluster, regardless of
-            how wide either side is. Reverts to the original flex layout
-            on desktop, where the nav sits between logo and icons. */}
-        <div className="grid grid-cols-[auto_1fr_auto] md:flex md:justify-between items-center h-16 px-4 md:px-8 max-w-7xl mx-auto gap-2">
+        {/* Main Header */}
+        <div className="flex justify-between items-center h-16 px-4 md:px-8 max-w-7xl mx-auto">
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden min-w-[44px] min-h-[44px] p-2 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 z-[101] relative flex items-center justify-center"
+            className="md:hidden min-w-[44px] min-h-[44px] p-2 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 flex items-center justify-center"
             aria-label="Menu"
             aria-expanded={isMenuOpen}
           >
@@ -167,13 +159,12 @@ export default function Header() {
           </button>
 
           {/* Logo */}
-          <Link href={'/'} className="justify-self-center md:justify-self-auto md:ml-0">
+          <Link href={'/'} className="flex-shrink-0">
             <img src="/logo.png" alt="Brothers Shop" className="h-10 w-auto drop-shadow-md" />
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {/* Shop All with Click Dropdown */}
             <div className="relative" ref={shopDropdownRef}>
               <button
                 onClick={toggleShopDropdown}
@@ -236,9 +227,8 @@ export default function Header() {
           </nav>
 
           {/* Right Icons */}
-          <div className="flex items-center space-x-1 md:space-x-3 justify-self-end">
+          <div className="flex items-center space-x-1 md:space-x-3">
             <LanguageSwitcher />
-            {/* Account Dropdown */}
             <div className="relative" ref={accountDropdownRef}>
               <button
                 onClick={() => setIsAccountOpen(!isAccountOpen)}
@@ -299,7 +289,6 @@ export default function Header() {
               )}
             </div>
 
-            {/* Cart */}
             <Link
               href="/cart"
               className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all duration-200"
@@ -307,82 +296,112 @@ export default function Header() {
             >
               <span className="material-symbols-outlined text-[26px]">shopping_cart</span>
               {totalItems > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-gradient-to-br from-red-500 to-red-600 text-white text-[11px] font-bold rounded-full min-w-[20px] h-[20px] flex items-center justify-center px-1 shadow-lg ring-2 ring-white animate-pulse-once">
+                <span className="absolute -top-0.5 -right-0.5 bg-gradient-to-br from-red-500 to-red-600 text-white text-[11px] font-bold rounded-full min-w-[20px] h-[20px] flex items-center justify-center px-1 shadow-lg ring-2 ring-white">
                   {totalItems > 99 ? '99+' : totalItems}
                 </span>
               )}
             </Link>
           </div>
         </div>
-      </header>
 
-      {/* Backdrop - dims and blocks the rest of the page while the mobile
-          menu is open, and lets the user tap outside it to close it. */}
-      <div
-        onClick={() => setIsMenuOpen(false)}
-        className={`fixed inset-0 bg-black/40 z-[250] md:hidden transition-opacity duration-300 ${
-          isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-        aria-hidden="true"
-      />
-
-      {/* Mobile Menu - Full width, half height, slides down covering header */}
-      <div
-        ref={mobileMenuRef}
-        className={`fixed left-0 right-0 top-0 bg-white z-[300] shadow-2xl transform transition-transform duration-300 ease-out ${
-          isMenuOpen ? 'translate-y-0' : '-translate-y-full'
-        } md:hidden`}
-        style={{ height: '50vh' }}
-      >
-        <div className="h-full flex flex-col">
-          {/* Close button */}
-          <div className="flex items-center justify-end p-3">
-            <button
-              onClick={() => setIsMenuOpen(false)}
-              className="min-w-[44px] min-h-[44px] p-2 text-gray-600 hover:bg-gray-100 rounded-xl transition-all flex items-center justify-center"
-              aria-label="Close menu"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        {/* Mobile Menu - slides down from header */}
+        <div
+          ref={mobileMenuRef}
+          className={`fixed left-0 right-0 top-[112px] bg-white z-[200] shadow-2xl transform transition-transform duration-300 ease-out md:hidden ${
+            isMenuOpen ? 'translate-y-0' : '-translate-y-[120%]'
+          }`}
+          style={{ height: 'calc(100vh - 112px)' }}
+        >
+          <div className="h-full overflow-y-auto p-4">
+            {/* Search */}
+            <form onSubmit={handleSearch} className="relative mb-4">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t('nav.search')}
+                className="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+              <svg
+                className="absolute left-3 top-3.5 w-5 h-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                 />
               </svg>
-            </button>
+            </form>
+
+            <nav className="flex flex-col space-y-1">
+              <Link
+                href="/product"
+                className="flex items-center gap-3 px-4 py-3 text-gray-700 font-medium hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="material-symbols-outlined text-[22px]">storefront</span>
+                {t('nav.shopAll')}
+              </Link>
+              <Link
+                href="/about"
+                className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="material-symbols-outlined text-[22px]">info</span>
+                {t('nav.aboutUs')}
+              </Link>
+              <Link
+                href="/contact"
+                className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="material-symbols-outlined text-[22px]">contact_support</span>
+                {t('nav.contactUs')}
+              </Link>
+
+              <div className="border-t border-gray-100 my-2"></div>
+
+              {isLoggedIn ? (
+                <button
+                  onClick={() => {
+                    handleLogout();
+                    setIsMenuOpen(false);
+                  }}
+                  className="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl transition-all"
+                >
+                  <span className="material-symbols-outlined text-[22px]">logout</span>
+                  {t('nav.logout')}
+                </button>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <span className="material-symbols-outlined text-[22px]">login</span>
+                    {t('nav.login')}
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <span className="material-symbols-outlined text-[22px]">person_add</span>
+                    {t('nav.register')}
+                  </Link>
+                </>
+              )}
+            </nav>
           </div>
-
-          {/* Navigation Links - centered, full width, half height */}
-          <nav className="flex-1 flex flex-col justify-center items-stretch px-6 space-y-3">
-            <Link
-              href="/product"
-              className="flex items-center justify-center px-6 py-4 bg-blue-600 text-white font-bold text-lg rounded-2xl hover:bg-blue-700 transition-all"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <span className="material-symbols-outlined mr-2 text-[22px]">storefront</span>
-              {t('nav.shopAll')}
-            </Link>
-            <Link
-              href="/about"
-              className="flex items-center justify-center px-6 py-3.5 bg-gray-50 text-gray-800 font-semibold text-base rounded-2xl hover:bg-gray-100 transition-all"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('nav.aboutUs')}
-            </Link>
-            <Link
-              href="/contact"
-              className="flex items-center justify-center px-6 py-3.5 bg-gray-50 text-gray-800 font-semibold text-base rounded-2xl hover:bg-gray-100 transition-all"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('nav.contactUs')}
-            </Link>
-          </nav>
         </div>
-      </div>
+      </header>
 
-      {/* Spacer - matches the header's real (measured) height instead of
-          a hardcoded value, so content never gets clipped underneath it */}
+      {/* Spacer */}
       <div style={{ height: headerHeight }}></div>
     </>
   );
