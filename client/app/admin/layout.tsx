@@ -30,7 +30,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         setIsSidebarOpen(false);
       }
     };
-    
+
     checkScreen();
     window.addEventListener('resize', checkScreen);
     return () => window.removeEventListener('resize', checkScreen);
@@ -146,9 +146,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             >
               storefront
             </span>
-            <span className="font-semibold text-sm text-gray-800">
-              {t('admin.brothersAdmin')}
-            </span>
+            <span className="font-semibold text-sm text-gray-800">{t('admin.brothersAdmin')}</span>
           </div>
         </div>
 
@@ -159,9 +157,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               href={item.href}
               className={`
                 flex items-center gap-3 px-4 py-3 rounded-xl transition-all group
-                ${isActive(item.href)
-                  ? 'bg-blue-50 text-blue-600 font-medium shadow-sm'
-                  : 'text-gray-600 hover:bg-blue-50 hover:text-blue-600'
+                ${
+                  isActive(item.href)
+                    ? 'bg-blue-50 text-blue-600 font-medium shadow-sm'
+                    : 'text-gray-600 hover:bg-blue-50 hover:text-blue-600'
                 }
               `}
               onClick={() => {
@@ -196,7 +195,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      {/* 🔴 Floating Hamburger Button - Bottom Right Corner (Mobile Only) */}
+      {/* Floating Hamburger Button - Bottom Right Corner (Mobile Only) */}
       {!isDesktop && (
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -211,9 +210,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* Main Content */}
       <main className="min-h-screen pt-14 lg:pl-72">
-        <div className="p-4 md:p-6">
-          {children}
-        </div>
+        <div className="p-4 md:p-6">{children}</div>
       </main>
     </div>
   );
