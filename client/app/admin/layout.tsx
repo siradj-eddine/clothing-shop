@@ -136,56 +136,81 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </header>
 
-      {/* Mobile Menu - slides down from top, doesn't push content */}
+      {/* Mobile Menu - slides down from top, half height, full width, covers header */}
       <div
-        className={`fixed left-0 right-0 top-14 bg-white z-[200] transform transition-all duration-300 ease-out overflow-hidden ${
-          isMenuOpen
-            ? 'translate-y-0 opacity-100 max-h-[calc(100vh-3.5rem)]'
-            : '-translate-y-4 opacity-0 max-h-0 pointer-events-none'
-        } md:hidden shadow-lg border-b border-gray-200`}
+        className={`fixed left-0 right-0 top-0 bg-white z-[300] shadow-2xl transform transition-transform duration-300 ease-out md:hidden ${
+          isMenuOpen ? 'translate-y-0' : '-translate-y-full'
+        }`}
+        style={{ height: '50vh' }}
       >
-        <nav className="p-3 space-y-1">
+        <div className="h-full flex flex-col">
+          {/* Close button */}
+          <div className="flex items-center justify-end p-3">
+            <button
+              onClick={() => setIsMenuOpen(false)}
+              className="min-w-[44px] min-h-[44px] p-2 text-gray-600 hover:bg-gray-100 rounded-xl transition-all flex items-center justify-center"
+              aria-label="Close menu"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          {/* Navigation Links - centered */}
+          <nav className="flex-1 flex flex-col justify-center items-stretch px-6 space-y-3">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-50 text-gray-800 font-semibold text-base rounded-2xl hover:bg-blue-50 hover:text-blue-600 transition-all"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
+                {item.label}
+              </Link>
+            ))}
+
+            <button
+              onClick={() => {
+                localStorage.removeItem('access_token');
+                localStorage.removeItem('refresh_token');
+                router.push('/admin-login');
+              }}
+              className="flex items-center justify-center gap-2 px-6 py-3.5 bg-red-50 text-red-600 font-semibold text-base rounded-2xl hover:bg-red-100 transition-all"
+            >
+              <span className="material-symbols-outlined text-[22px]">logout</span>
+              {t('admin.logout')}
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      {/* Desktop: Left Sidebar */}
+      <aside className="hidden md:flex fixed top-14 left-0 bottom-0 w-64 bg-white border-r border-gray-200 z-30 flex-col">
+        <nav className="flex-1 px-3 py-6 space-y-2 overflow-y-auto">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 px-4 py-3.5 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
-              onClick={() => setIsMenuOpen(false)}
+              className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-blue-50 hover:text-primary rounded-xl transition-all group"
             >
-              <span className="material-symbols-outlined text-[24px] text-gray-600">
+              <span className="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform duration-200">
                 {item.icon}
               </span>
-              {item.label}
+              <span className="text-sm font-medium whitespace-nowrap">{item.label}</span>
             </Link>
           ))}
-
-          <div className="border-t border-gray-100 my-2"></div>
-
-          <Link
-            href="/"
-            className="flex items-center gap-3 px-4 py-3.5 text-gray-800 font-semibold hover:bg-gray-100 rounded-xl transition-all"
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <span className="material-symbols-outlined text-[24px] text-gray-600">storefront</span>
-            {t('admin.viewStore')}
-          </Link>
-
-          <button
-            onClick={() => {
-              localStorage.removeItem('access_token');
-              localStorage.removeItem('refresh_token');
-              router.push('/admin-login');
-            }}
-            className="flex items-center gap-3 px-4 py-3.5 text-red-600 font-semibold hover:bg-red-50 rounded-xl transition-all w-full"
-          >
-            <span className="material-symbols-outlined text-[24px]">logout</span>
-            {t('admin.logout')}
-          </button>
         </nav>
-      </div>
+      </aside>
 
       {/* Main Content - always has pt-14 for the fixed header */}
-      <main className="min-h-screen pt-14 md:pt-14">{children}</main>
+      <main className="min-h-screen pt-14 md:pl-64">{children}</main>
     </div>
   );
 }

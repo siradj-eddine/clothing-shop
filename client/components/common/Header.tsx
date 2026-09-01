@@ -259,21 +259,17 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile Menu - Slides down from top */}
+        {/* Mobile Menu - Full width, half height, slides down covering header */}
         <div
           ref={mobileMenuRef}
-          className={`fixed left-0 right-0 top-[72px] bottom-0 bg-white z-[200] transform transition-all duration-300 ease-out overflow-y-auto ${
-            isMenuOpen
-              ? 'translate-y-0 opacity-100'
-              : '-translate-y-4 opacity-0 pointer-events-none'
+          className={`fixed left-0 right-0 top-0 bg-white z-[300] shadow-2xl transform transition-transform duration-300 ease-out ${
+            isMenuOpen ? 'translate-y-0' : '-translate-y-full'
           } md:hidden`}
+          style={{ height: '50vh' }}
         >
-          <div className="min-h-full flex flex-col">
-            {/* Menu Header */}
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">
-              <Link href={'/'} className="flex items-center" onClick={() => setIsMenuOpen(false)}>
-                <img src="/logo.png" alt="Brothers Shop" className="h-10 w-auto" />
-              </Link>
+          <div className="h-full flex flex-col">
+            {/* Close button */}
+            <div className="flex items-center justify-end p-3">
               <button
                 onClick={() => setIsMenuOpen(false)}
                 className="min-w-[44px] min-h-[44px] p-2 text-gray-600 hover:bg-gray-100 rounded-xl transition-all flex items-center justify-center"
@@ -290,145 +286,31 @@ export default function Header() {
               </button>
             </div>
 
-            {/* Search */}
-            <div className="p-4">
-              <form onSubmit={handleSearch} className="relative">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t('nav.search')}
-                  className="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
-                />
-                <svg
-                  className="absolute left-3 top-3.5 w-5 h-5 text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              </form>
-            </div>
-
-            {/* Navigation Links */}
-            <nav className="flex-1 px-4 space-y-1">
-              <button
-                onClick={toggleShopDropdown}
-                className="flex items-center justify-between w-full px-4 py-3.5 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+            {/* Navigation Links - centered, full width, half height */}
+            <nav className="flex-1 flex flex-col justify-center items-stretch px-6 space-y-3">
+              <Link
+                href="/product"
+                className="flex items-center justify-center px-6 py-4 bg-blue-600 text-white font-bold text-lg rounded-2xl hover:bg-blue-700 transition-all"
+                onClick={() => setIsMenuOpen(false)}
               >
+                <span className="material-symbols-outlined mr-2 text-[22px]">storefront</span>
                 {t('nav.shopAll')}
-                <svg
-                  className={`w-4 h-4 transition-transform duration-200 ${isShopDropdownOpen ? 'rotate-180' : ''}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </button>
-
-              {isShopDropdownOpen && (
-                <div className="ml-4 space-y-1">
-                  <Link
-                    href="/product"
-                    className="block px-4 py-2.5 text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      setIsShopDropdownOpen(false);
-                    }}
-                  >
-                    {t('products.allProducts')}
-                  </Link>
-                  {categories.map((category) => (
-                    <Link
-                      key={category.id}
-                      href={`/product?category=${category.slug}`}
-                      className="block px-4 py-2.5 text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
-                      onClick={() => {
-                        setIsMenuOpen(false);
-                        setIsShopDropdownOpen(false);
-                      }}
-                    >
-                      {category.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              <div className="border-t border-gray-100 my-2"></div>
+              </Link>
               <Link
                 href="/about"
-                className="flex items-center px-4 py-3.5 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                className="flex items-center justify-center px-6 py-3.5 bg-gray-50 text-gray-800 font-semibold text-base rounded-2xl hover:bg-gray-100 transition-all"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {t('nav.aboutUs')}
               </Link>
               <Link
                 href="/contact"
-                className="flex items-center px-4 py-3.5 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                className="flex items-center justify-center px-6 py-3.5 bg-gray-50 text-gray-800 font-semibold text-base rounded-2xl hover:bg-gray-100 transition-all"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {t('nav.contactUs')}
               </Link>
             </nav>
-
-            {/* Bottom Section - Account & Cart */}
-            <div className="p-4 border-t border-gray-100 space-y-2">
-              {isLoggedIn ? (
-                <button
-                  onClick={() => {
-                    handleLogout();
-                    setIsMenuOpen(false);
-                  }}
-                  className="flex items-center gap-3 w-full px-4 py-3 text-red-600 font-semibold hover:bg-red-50 rounded-xl transition-all"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M17 16l4-4m0-4l-4 4m4-4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3v-8a3 3 0 013-3h4a3 3 0 013 3v1"
-                    />
-                  </svg>
-                  {t('nav.logout')}
-                </button>
-              ) : (
-                <Link
-                  href="/account/login"
-                  className="flex items-center gap-3 w-full px-4 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M11 16l-4-4m0 0l4-4m-4 4h14m-7 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3v-8a3 3 0 013-3h4a3 3 0 013 3v1"
-                    />
-                  </svg>
-                  {t('nav.login')}
-                </Link>
-              )}
-              <Link
-                href="/cart"
-                className="flex items-center gap-3 w-full px-4 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary-container transition-all"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span className="material-symbols-outlined text-[20px]">shopping_cart</span>
-                {t('nav.cart')} ({totalItems})
-              </Link>
-            </div>
           </div>
         </div>
       </header>
