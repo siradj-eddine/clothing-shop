@@ -1,11 +1,12 @@
-// app/sitemap.ts
 import { MetadataRoute } from 'next';
 
 const baseUrl = 'https://clothing-shop-livid.vercel.app';
 
-async function getProducts() {
+async function getProducts(page: number = 1, pageSize: number = 100): Promise<any[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products/?page_size=100`);
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/api/products/?page=${page}&page_size=${pageSize}`
+    );
     const data = await res.json();
     return data.results || [];
   } catch {
@@ -14,9 +15,7 @@ async function getProducts() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = await getProducts();
-
-  const staticPages = [
+  const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
     {
       url: `${baseUrl}/product`,
@@ -57,10 +56,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const productPages = products.map((product: any) => ({
+  // Dynamically fetch all products with pagination
+  const allProducts: any[] = [];
+  let page = 1;
+  let hasMore = true;
+
+  while (hasMore) {
+    const products = await getProducts(page, 100);
+    if (products.length === 0) {
+      hasMore = false;
+    } else {
+      allProducts.push(...products);
+      page++;
+      // Safety limit: prevent infinite loops; remove or increase as needed
+      if (page > 50) {
+        hasMore = false;
+        console.error('Sitemap stopped at page 50 — product count may be incomplete');
+      }
+    }
+  }
+
+  const productPages: MetadataRoute.Sitemap = allProducts.map((product: any) => ({
     url: `${baseUrl}/product/${product.slug}`,
     lastModified: new Date(product.updated_at || Date.now()),
-    changeFrequency: 'weekly',
+    changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
 

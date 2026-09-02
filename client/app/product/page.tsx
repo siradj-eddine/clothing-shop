@@ -14,6 +14,14 @@ export const metadata: Metadata = {
       "Browse our premium men's clothing collection. Quality t-shirts, jeans, jackets, and more.",
     url: 'https://clothing-shop-livid.vercel.app/product',
     type: 'website',
+    images: [
+      {
+        url: '/logo.png',
+        width: 1200,
+        height: 630,
+        alt: "Brothers Shop - Men's Clothing Collection",
+      },
+    ],
   },
 };
 

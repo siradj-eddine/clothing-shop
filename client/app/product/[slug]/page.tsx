@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProductDetailClient from '@/components/product/ProductDetailClient';
 import ProductStructuredData from '@/components/ProductStructuredData';
+import BreadcrumbStructuredData from '@/components/BreadcrumbStructuredData';
 
 interface ProductImage {
   id: number;
@@ -114,9 +115,16 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
     ? product.colors
     : ['Black', 'White', 'Blue', 'Red', 'Green'];
 
+  const breadcrumbs = [
+    { name: 'Home', href: 'https://clothing-shop-livid.vercel.app/' },
+    { name: 'Shop', href: 'https://clothing-shop-livid.vercel.app/product' },
+    { name: product.name, href: `https://clothing-shop-livid.vercel.app/product/${product.slug}` },
+  ];
+
   return (
     <>
       <ProductStructuredData product={product} />
+      <BreadcrumbStructuredData items={breadcrumbs} />
       <ProductDetailClient
         product={product}
         allImages={allImages}

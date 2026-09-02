@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import FaqStructuredData from '@/components/FaqStructuredData';
 
 export default function FAQsPage() {
   const { t } = useTranslation();
@@ -18,6 +19,7 @@ export default function FAQsPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
+      <FaqStructuredData />
       <h1 className="text-3xl font-bold text-center mb-8">{t('faq.title')}</h1>
 
       <div className="space-y-4">

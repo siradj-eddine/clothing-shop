@@ -11,8 +11,14 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
 
+const SITE_URL = 'https://clothing-shop-livid.vercel.app';
+
+// Default locale for SSR; client RTLProvider updates document direction after hydration
+const locale: 'en' | 'ar' | 'fr' = 'en';
+const isRTL = false;
+
 export const metadata = {
-  metadataBase: new URL('https://clothing-shop-livid.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Brothers Shop - Premium Men's Clothing in Algeria",
     template: '%s | Brothers Shop',
@@ -48,7 +54,7 @@ export const metadata = {
     title: "Brothers Shop - Premium Men's Clothing",
     description:
       'Quality clothing for men in Algeria. Shop our collection of t-shirts, jeans, jackets, and more.',
-    url: 'https://clothing-shop-livid.vercel.app',
+    url: SITE_URL,
     siteName: 'Brothers Shop',
     locale: 'en_US',
     type: 'website',
@@ -58,6 +64,7 @@ export const metadata = {
         width: 1200,
         height: 630,
         alt: "Brothers Shop - Premium Men's Clothing",
+        type: 'image/png',
       },
     ],
   },
@@ -77,26 +84,38 @@ export const metadata = {
   },
   manifest: '/site.webmanifest',
   alternates: {
-    canonical: 'https://clothing-shop-livid.vercel.app',
+    canonical: SITE_URL,
+    languages: {
+      en: SITE_URL,
+      ar: `${SITE_URL}?lang=ar`,
+      fr: `${SITE_URL}?lang=fr`,
+      'x-default': SITE_URL,
+    },
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
   },
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#1a56db',
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr">
+    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'}>
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
-        <meta name="theme-color" content="#1a56db" />
       </head>
       <body className={inter.className}>
         <GoogleAnalytics />
-        <RTLProvider>
+        <RTLProvider initialLocale={locale}>
           <I18nProvider>
             <QueryProvider>
               <CartProvider>

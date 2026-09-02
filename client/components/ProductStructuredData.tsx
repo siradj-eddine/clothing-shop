@@ -35,13 +35,9 @@ export default function ProductStructuredData({ product }: ProductStructuredData
         '@type': 'Offer',
         price: product.price,
         priceCurrency: 'DZD',
-        availability: product.stock > 0 ? 'InStock' : 'OutOfStock',
+        availability:
+          product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         url: `https://clothing-shop-livid.vercel.app/product/${product.slug}`,
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.5',
-        ratingCount: '12',
       },
     });
     document.head.appendChild(script);
