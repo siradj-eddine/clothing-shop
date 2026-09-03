@@ -15,6 +15,20 @@ export const metadata: Metadata = {
     description: "Quality men's clothing in Algeria. Shop t-shirts, jeans, jackets, and more.",
     url: 'https://clothing-shop-livid.vercel.app',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: "Brothers Shop - Premium Men's Clothing in Algeria",
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Brothers Shop - Premium Men's Clothing in Algeria",
+    description: "Quality men's clothing in Algeria. Shop t-shirts, jeans, jackets, and more.",
+    images: ['/og-image.jpg'],
   },
 };
 
