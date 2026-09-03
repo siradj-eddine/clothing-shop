@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { productsApi } from '@/lib/api';
@@ -160,7 +161,13 @@ export default function Header() {
 
           {/* Logo */}
           <Link href={'/'} className="flex-shrink-0">
-            <img src="/logo.png" alt="Brothers Shop" className="h-10 w-auto drop-shadow-md" />
+            <Image
+              src="/logo.png"
+              alt="Brothers Shop"
+              width={120}
+              height={40}
+              className="h-10 w-auto drop-shadow-md"
+            />
           </Link>
 
           {/* Desktop Navigation */}

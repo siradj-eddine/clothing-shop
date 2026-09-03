@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/api/', '/admin-login', '/cart'],
+      disallow: ['/admin/', '/api/', '/admin-login', '/cart', '/checkout', '/order-confirmation'],
     },
     sitemap: 'https://clothing-shop-livid.vercel.app/sitemap.xml',
   };

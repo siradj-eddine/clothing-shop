@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
 import { useTranslation } from 'react-i18next';
 import { getErrorMessage } from '@/lib/errors';
@@ -271,13 +272,15 @@ export default function CartPage() {
                     {/* Product Image */}
                     <Link
                       href={`/product/${item.product_slug}`}
-                      className="w-20 h-24 md:w-24 md:h-28 flex-shrink-0 rounded-xl overflow-hidden bg-gray-100 hover:opacity-90 transition-opacity"
+                      className="relative w-20 h-24 md:w-24 md:h-28 flex-shrink-0 rounded-xl overflow-hidden bg-gray-100 hover:opacity-90 transition-opacity"
                     >
                       {item.product_image ? (
-                        <img
+                        <Image
                           src={item.product_image}
                           alt={item.product_name}
-                          className="w-full h-full object-cover"
+                          fill
+                          sizes="80px"
+                          className="object-cover"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-gray-400">
@@ -387,12 +390,14 @@ export default function CartPage() {
                   const itemTotal = parseFloat(item.product_price) * item.quantity;
                   return (
                     <div key={item.id} className="flex gap-3">
-                      <div className="w-14 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+                      <div className="relative w-14 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                         {item.product_image ? (
-                          <img
+                          <Image
                             src={item.product_image}
                             alt={item.product_name}
-                            className="w-full h-full object-cover"
+                            fill
+                            sizes="56px"
+                            className="object-cover"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-gray-400">

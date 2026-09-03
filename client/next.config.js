@@ -11,7 +11,7 @@ module.exports = withBundleAnalyzer({
       'pub-55f84330b09847d4879adb5b76659861.r2.dev',
       'images.unsplash.com',
     ],
-    unoptimized: true,
+    unoptimized: false,
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],

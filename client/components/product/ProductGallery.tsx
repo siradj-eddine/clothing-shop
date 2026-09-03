@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 interface ProductImage {
   id: number;
@@ -40,10 +41,13 @@ export default function ProductGallery({
         onClick={() => currentImage && setIsZoomOpen(true)}
       >
         {currentImage ? (
-          <img
+          <Image
             src={currentImage}
             alt={productName}
-            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            priority
           />
         ) : (
           <div className="flex flex-col items-center justify-center text-outline p-8">
@@ -98,10 +102,12 @@ export default function ProductGallery({
                   : 'border-outline-variant/40 hover:border-primary/60 opacity-80 hover:opacity-100'
               }`}
             >
-              <img
+              <Image
                 src={img.image_url}
                 alt={`${productName} thumbnail ${idx + 1}`}
-                className="w-full h-full object-cover"
+                fill
+                sizes="96px"
+                className="object-cover"
               />
             </button>
           ))}
@@ -126,10 +132,13 @@ export default function ProductGallery({
             className="relative max-w-4xl max-h-[85vh] w-full h-full flex items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <Image
               src={currentImage}
               alt={productName}
+              width={1200}
+              height={1500}
               className="max-w-full max-h-full object-contain rounded-2xl shadow-2xl"
+              sizes="(max-width: 768px) 100vw, 80vw"
             />
 
             {images.length > 1 && (

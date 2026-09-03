@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
@@ -113,7 +114,13 @@ export default function Footer() {
         <div className="hidden lg:grid grid-cols-4 gap-8 pb-10 border-b border-gray-800">
           {/* Brand */}
           <div className="col-span-1">
-            <img src="/logo-white.png" alt="Brothers Shop" className="h-12 w-auto mb-4" />
+            <Image
+              src="/logo-white.png"
+              alt="Brothers Shop"
+              width={144}
+              height={48}
+              className="h-12 w-auto mb-4"
+            />
             <p className="text-sm text-gray-400 leading-relaxed mb-4">
               Premium menswear crafted with the finest materials for the modern Algerian man.
             </p>

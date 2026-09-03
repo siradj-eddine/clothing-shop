@@ -13,6 +13,14 @@ export const metadata: Metadata = {
     description: "Learn about Brothers Shop - quality men's clothing in Algeria since 2015.",
     url: 'https://clothing-shop-livid.vercel.app/about',
     type: 'website',
+    images: [
+      {
+        url: '/logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Brothers Shop - About Us',
+      },
+    ],
   },
 };
 

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
 import { ordersApi } from '@/lib/api';
 import { wilayas, getShippingCost } from '@/lib/wilayas';
@@ -254,12 +255,14 @@ export default function CheckoutPage() {
                   const itemTotal = parseFloat(item.product_price) * item.quantity;
                   return (
                     <div key={item.id} className="flex gap-3">
-                      <div className="w-14 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+                      <div className="relative w-14 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                         {item.product_image ? (
-                          <img
+                          <Image
                             src={item.product_image}
                             alt={item.product_name}
-                            className="w-full h-full object-cover"
+                            fill
+                            sizes="56px"
+                            className="object-cover"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-gray-400">

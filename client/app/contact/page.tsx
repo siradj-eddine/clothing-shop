@@ -13,6 +13,14 @@ export const metadata: Metadata = {
     description: "Contact us for support, questions, or feedback. We're here to help.",
     url: 'https://clothing-shop-livid.vercel.app/contact',
     type: 'website',
+    images: [
+      {
+        url: '/logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Brothers Shop - Contact Us',
+      },
+    ],
   },
 };
 

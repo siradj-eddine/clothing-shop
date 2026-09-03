@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Product } from '@/lib/types';
 import { useCart } from '@/context/CartContext';
 import { useTranslation } from 'react-i18next';
@@ -142,11 +143,12 @@ export default function Home({ initialProducts }: HomeClientProps) {
                   className="block relative aspect-[3/4] overflow-hidden bg-gray-100"
                 >
                   {product.main_image_url ? (
-                    <img
+                    <Image
                       src={product.main_image_url}
                       alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      loading="lazy"
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400">

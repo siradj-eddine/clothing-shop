@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { productsApi } from '@/lib/api';
 import { useCart } from '@/context/CartContext';
 import { useTranslation } from 'react-i18next';
@@ -638,11 +639,12 @@ export default function ProductsClient() {
                       <div className="relative w-full aspect-[3/4] bg-surface-container-low overflow-hidden">
                         <Link href={`/product/${product.slug}`} className="block w-full h-full">
                           {product.main_image_url ? (
-                            <img
+                            <Image
                               src={product.main_image_url}
                               alt={product.name}
-                              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                              loading="lazy"
+                              fill
+                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-outline">
@@ -976,9 +978,11 @@ export default function ProductsClient() {
 
             <div className="flex items-center gap-3 mb-5">
               {quickPickProduct.main_image_url && (
-                <img
+                <Image
                   src={quickPickProduct.main_image_url}
                   alt={quickPickProduct.name}
+                  width={56}
+                  height={64}
                   className="w-14 h-16 object-cover rounded-xl bg-surface-container-low"
                 />
               )}
