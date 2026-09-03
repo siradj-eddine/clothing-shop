@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { Product } from '@/lib/types';
+import FaqStructuredData from '@/components/FaqStructuredData';
 
 export const metadata: Metadata = {
   title: "Premium Men's Clothing in Algeria | Brothers Shop",
@@ -39,5 +40,10 @@ async function getFeaturedProducts(): Promise<Product[]> {
 export default async function HomePage() {
   const featuredProducts = await getFeaturedProducts();
 
-  return <HomeClient initialProducts={featuredProducts} />;
+  return (
+    <>
+      <FaqStructuredData />
+      <HomeClient initialProducts={featuredProducts} />
+    </>
+  );
 }

@@ -293,6 +293,97 @@ export default function Home({ initialProducts }: HomeClientProps) {
           </div>
         </div>
       </section>
+
+      {/* FAQ Section — targets long-tail keywords + FAQ rich snippets */}
+      <section className="py-12 md:py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 md:mb-14">
+            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
+              Frequently Asked Questions
+            </span>
+            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900">
+              Everything You Need to Know
+            </h2>
+            <p className="text-sm md:text-base text-gray-600 mt-3 max-w-2xl mx-auto">
+              Common questions about ordering, shipping, and returns at Brothers Shop Algeria.
+            </p>
+          </div>
+
+          <div className="space-y-3 md:space-y-4">
+            {[
+              {
+                q: 'How long does shipping take within Algeria?',
+                a: 'Orders are delivered to all 58 wilayas within 24-72 hours via our courier partners. Algiers, Oran, Constantine, and other major cities typically receive orders in 24-48 hours. Remote wilayas may take up to 3 business days.',
+              },
+              {
+                q: 'What payment methods do you accept?',
+                a: 'We accept Cash on Delivery (COD) across all 58 wilayas — the most popular option in Algeria. Pay when your order arrives at your door. No advance payment required.',
+              },
+              {
+                q: 'How do I track my order?',
+                a: 'Once your order ships, you will receive a tracking link via SMS and email. You can also view real-time order status by entering your order number and email on our Order Tracking page.',
+              },
+              {
+                q: 'What is your return and exchange policy?',
+                a: 'We offer a 30-day hassle-free return policy. Items must be unworn, unwashed, and with original tags. We provide free size exchanges — order the wrong size and we will send the correct one at no extra shipping cost.',
+              },
+              {
+                q: 'Do you ship to all 58 wilayas of Algeria?',
+                a: 'Yes, we deliver to every wilaya in Algeria including Adrar, Tindouf, Illizi, and Tamanrasset. Free shipping is available on orders over 10,000 DZD.',
+              },
+              {
+                q: 'How do I find the right size?',
+                a: 'Each product page includes a detailed size guide with measurements in centimeters. If you are between sizes, we recommend ordering one size up. Our customer support team is also happy to help with sizing advice.',
+              },
+            ].map((faq, index) => (
+              <details
+                key={index}
+                className="group bg-gray-50 hover:bg-gray-100 rounded-2xl border border-gray-200 transition-colors"
+              >
+                <summary className="flex items-center justify-between gap-4 p-4 md:p-6 cursor-pointer list-none">
+                  <h3 className="text-sm md:text-base font-bold text-gray-900 flex-1">
+                    {faq.q}
+                  </h3>
+                  <span className="material-symbols-outlined text-gray-500 group-open:rotate-180 transition-transform shrink-0">
+                    expand_more
+                  </span>
+                </summary>
+                <div className="px-4 md:px-6 pb-4 md:pb-6 text-sm md:text-base text-gray-700 leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SEO Content Section — keyword-rich copy for crawlers and users */}
+      <section className="py-12 md:py-16 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <h2 className="text-2xl md:text-3xl font-extrabold mb-4 md:mb-6">
+            Premium Men&apos;s Clothing Store in Algeria
+          </h2>
+          <div className="space-y-4 text-sm md:text-base text-blue-100 leading-relaxed">
+            <p>
+              Brothers Shop is Algeria&apos;s trusted online destination for premium men&apos;s
+              clothing. We curate a modern collection of{' '}
+              <strong className="text-white">t-shirts, jeans, jackets, hoodies, and shoes</strong>{' '}
+              from international and local brands, designed for the contemporary Algerian man.
+            </p>
+            <p>
+              Based in Constantine and shipping nationwide, we have served over{' '}
+              <strong className="text-white">10,000+ customers</strong> across all 58 wilayas. Our
+              commitment to quality, fast delivery, and customer satisfaction has made us one of
+              the most reliable men&apos;s fashion e-commerce stores in Algeria.
+            </p>
+            <p>
+              Shop with confidence: <strong className="text-white">cash on delivery</strong>,
+              free returns, secure checkout, and 24/7 customer support in Arabic, French, and
+              English.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
