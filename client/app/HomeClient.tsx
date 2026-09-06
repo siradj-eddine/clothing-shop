@@ -341,9 +341,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 className="group bg-gray-50 hover:bg-gray-100 rounded-2xl border border-gray-200 transition-colors"
               >
                 <summary className="flex items-center justify-between gap-4 p-4 md:p-6 cursor-pointer list-none">
-                  <h3 className="text-sm md:text-base font-bold text-gray-900 flex-1">
-                    {faq.q}
-                  </h3>
+                  <h3 className="text-sm md:text-base font-bold text-gray-900 flex-1">{faq.q}</h3>
                   <span className="material-symbols-outlined text-gray-500 group-open:rotate-180 transition-transform shrink-0">
                     expand_more
                   </span>
@@ -373,13 +371,12 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <p>
               Based in Constantine and shipping nationwide, we have served over{' '}
               <strong className="text-white">10,000+ customers</strong> across all 58 wilayas. Our
-              commitment to quality, fast delivery, and customer satisfaction has made us one of
-              the most reliable men&apos;s fashion e-commerce stores in Algeria.
+              commitment to quality, fast delivery, and customer satisfaction has made us one of the
+              most reliable men&apos;s fashion e-commerce stores in Algeria.
             </p>
             <p>
-              Shop with confidence: <strong className="text-white">cash on delivery</strong>,
-              free returns, secure checkout, and 24/7 customer support in Arabic, French, and
-              English.
+              Shop with confidence: <strong className="text-white">cash on delivery</strong>, free
+              returns, secure checkout, and 24/7 customer support in Arabic, French, and English.
             </p>
           </div>
         </div>

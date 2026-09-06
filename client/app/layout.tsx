@@ -93,7 +93,9 @@ export const metadata = {
     },
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'XKCC3-ZsXvIJiH9gSM_uHH_kGa5flvPLaSGnWMl9KR4',
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      'XKCC3-ZsXvIJiH9gSM_uHH_kGa5flvPLaSGnWMl9KR4',
   },
 };
 
