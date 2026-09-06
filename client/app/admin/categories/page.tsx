@@ -48,46 +48,50 @@ export default function AdminCategoriesPage() {
     e.preventDefault();
     setSubmitting(true);
 
-    try {
-      if (editingCategory) {
-        // Optimistic update: change the UI immediately, then refresh in the background
-        setCategories((prev) =>
-          prev.map((c) => (c.id === editingCategory.id ? { ...c, ...formData } : c))
-        );
-        const promise = productsApi.updateCategory(editingCategory.slug, formData);
-        setIsModalOpen(false);
-        setEditingCategory(null);
-        setFormData({ name: '', slug: '' });
-        await promise;
+    // Close the modal and reset form immediately so the UI feels instant
+    setIsModalOpen(false);
+    setEditingCategory(null);
+
+    if (editingCategory) {
+      // Optimistic update: change the UI immediately
+      setCategories((prev) =>
+        prev.map((c) => (c.id === editingCategory.id ? { ...c, ...formData } : c))
+      );
+      setSubmitting(false);
+      try {
+        const updated = await productsApi.updateCategory(editingCategory.slug, formData);
+        // Replace the optimistic entry with the server's response (which has the canonical id)
+        setCategories((prev) => prev.map((c) => (c.id === editingCategory.id ? updated : c)));
         toast.success(t('admin.categoryUpdated'));
-        // Refresh in the background to sync any server-generated fields
-        fetchCategories();
-      } else {
-        const promise = productsApi.createCategory(formData);
-        // Optimistic add: show the new category immediately with a temporary id
-        const tempId = -Date.now();
-        setCategories((prev) => [
-          ...prev,
-          {
-            id: tempId,
-            name: formData.name,
-            slug: formData.slug,
-            product_count: 0,
-          } as Category,
-        ]);
-        setIsModalOpen(false);
-        setEditingCategory(null);
-        setFormData({ name: '', slug: '' });
-        await promise;
-        toast.success(t('admin.categoryCreated'));
+      } catch (error: any) {
+        toast.error(error.response?.data?.message || t('admin.failedToSaveCategory'));
+        // Roll back by refetching
         fetchCategories();
       }
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || t('admin.failedToSaveCategory'));
-      // Roll back optimistic update by refetching
-      fetchCategories();
-    } finally {
+    } else {
+      // Optimistic add: show the new category immediately with a temporary id
+      const tempId = -Date.now();
+      setCategories((prev) => [
+        ...prev,
+        {
+          id: tempId,
+          name: formData.name,
+          slug: formData.slug,
+          product_count: 0,
+        } as Category,
+      ]);
+      setFormData({ name: '', slug: '' });
       setSubmitting(false);
+      try {
+        const created = await productsApi.createCategory(formData);
+        // Replace the temp entry with the real one from the server
+        setCategories((prev) => prev.map((c) => (c.id === tempId ? created : c)));
+        toast.success(t('admin.categoryCreated'));
+      } catch (error: any) {
+        // Remove the temp entry on error
+        setCategories((prev) => prev.filter((c) => c.id !== tempId));
+        toast.error(error.response?.data?.message || t('admin.failedToSaveCategory'));
+      }
     }
   };
 
