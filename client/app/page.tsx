@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { Product } from '@/lib/types';
 import FaqStructuredData from '@/components/FaqStructuredData';
+import ReviewStructuredData from '@/components/ReviewStructuredData';
 
 export const metadata: Metadata = {
   title: "Premium Men's Clothing in Algeria | Brothers Shop",
@@ -57,6 +58,7 @@ export default async function HomePage() {
   return (
     <>
       <FaqStructuredData />
+      <ReviewStructuredData />
       <HomeClient initialProducts={featuredProducts} />
     </>
   );

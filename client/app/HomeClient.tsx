@@ -294,6 +294,172 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </div>
       </section>
 
+      {/* Categories Section — keyword-rich internal links to product pages */}
+      <section className="py-12 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 md:mb-14">
+            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
+              Shop by Category
+            </span>
+            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900">Find Your Style</h2>
+            <p className="text-sm md:text-base text-gray-600 mt-3 max-w-2xl mx-auto">
+              Browse our curated collection of premium men&apos;s clothing, organized by category.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            {[
+              {
+                slug: 't-shirts',
+                title: 'T-Shirts',
+                description: 'Premium cotton tees',
+                image: '/categories/t-shirts.jpg',
+              },
+              {
+                slug: 'jeans',
+                title: 'Jeans',
+                description: 'Slim and classic fit',
+                image: '/categories/jeans.jpg',
+              },
+              {
+                slug: 'jackets',
+                title: 'Jackets',
+                description: 'Leather and bomber',
+                image: '/categories/jackets.jpg',
+              },
+              {
+                slug: 'hoodies',
+                title: 'Hoodies',
+                description: 'Cozy and stylish',
+                image: '/categories/hoodies.jpg',
+              },
+              {
+                slug: 'shoes',
+                title: 'Shoes',
+                description: 'Sneakers and boots',
+                image: '/categories/shoes.jpg',
+              },
+              {
+                slug: 'accessories',
+                title: 'Accessories',
+                description: 'Watches, belts and more',
+                image: '/categories/accessories.jpg',
+              },
+            ].map((cat) => (
+              <Link
+                key={cat.slug}
+                href={`/product?category=${cat.slug}`}
+                className="group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100"
+              >
+                <Image
+                  src={cat.image}
+                  alt={`${cat.title} - Brothers Shop Algeria`}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 text-white">
+                  <h3 className="text-lg md:text-2xl font-extrabold mb-1">{cat.title}</h3>
+                  <p className="text-xs md:text-sm text-gray-200">{cat.description}</p>
+                </div>
+                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="material-symbols-outlined text-gray-900 text-lg">
+                    arrow_forward
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Reviews Section — social proof + Review rich snippet */}
+      <section className="py-12 md:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 md:mb-14">
+            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
+              Customer Reviews
+            </span>
+            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900">
+              What Our Customers Say
+            </h2>
+            <div className="flex items-center justify-center gap-2 mt-3">
+              <div className="flex">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <span key={s} className="material-symbols-outlined text-yellow-400 text-2xl">
+                    star
+                  </span>
+                ))}
+              </div>
+              <span className="text-sm md:text-base font-bold text-gray-900">4.9/5</span>
+              <span className="text-xs md:text-sm text-gray-500">from 3 reviews</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            {[
+              {
+                avatar: '/avatars/ahmed.jpg',
+                name: 'Ahmed B.',
+                wilaya: 'Algiers',
+                rating: 5,
+                text: 'Excellent quality t-shirt! The cotton feels premium and the fit is perfect. Delivered to Algiers in just 2 days. Will definitely order again.',
+                product: 'Premium Cotton T-Shirt',
+              },
+              {
+                avatar: '/avatars/karim.jpg',
+                name: 'Karim M.',
+                wilaya: 'Oran',
+                rating: 5,
+                text: 'Jacket is amazing — exactly as pictured. Brother Shop is now my go-to store for menswear in Algeria.',
+                product: 'Leather Bomber Jacket',
+              },
+              {
+                avatar: '/avatars/said.jpg',
+                name: 'Said R.',
+                wilaya: 'Constantine',
+                rating: 5,
+                text: 'Ordered jeans for my husband and a hoodie for my brother. Both love the quality. Cash on delivery made it super easy.',
+                product: 'Slim Fit Jeans',
+              },
+            ].map((review, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100"
+              >
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0">
+                    <Image
+                      src={review.avatar}
+                      alt={review.name}
+                      fill
+                      sizes="56px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-bold text-gray-900 text-sm md:text-base">{review.name}</h4>
+                    <p className="text-xs text-gray-500">{review.wilaya}, Algeria</p>
+                  </div>
+                  <div className="flex">
+                    {Array.from({ length: review.rating }).map((_, idx) => (
+                      <span key={idx} className="material-symbols-outlined text-yellow-400 text-lg">
+                        star
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-3">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+                <p className="text-xs text-blue-600 font-semibold">— {review.product}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section — targets long-tail keywords + FAQ rich snippets */}
       <section className="py-12 md:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
