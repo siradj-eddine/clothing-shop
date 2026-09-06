@@ -50,18 +50,42 @@ export default function AdminCategoriesPage() {
 
     try {
       if (editingCategory) {
-        await productsApi.updateCategory(editingCategory.slug, formData);
+        // Optimistic update: change the UI immediately, then refresh in the background
+        setCategories((prev) =>
+          prev.map((c) => (c.id === editingCategory.id ? { ...c, ...formData } : c))
+        );
+        const promise = productsApi.updateCategory(editingCategory.slug, formData);
+        setIsModalOpen(false);
+        setEditingCategory(null);
+        setFormData({ name: '', slug: '' });
+        await promise;
         toast.success(t('admin.categoryUpdated'));
+        // Refresh in the background to sync any server-generated fields
+        fetchCategories();
       } else {
-        await productsApi.createCategory(formData);
+        const promise = productsApi.createCategory(formData);
+        // Optimistic add: show the new category immediately with a temporary id
+        const tempId = -Date.now();
+        setCategories((prev) => [
+          ...prev,
+          {
+            id: tempId,
+            name: formData.name,
+            slug: formData.slug,
+            product_count: 0,
+          } as Category,
+        ]);
+        setIsModalOpen(false);
+        setEditingCategory(null);
+        setFormData({ name: '', slug: '' });
+        await promise;
         toast.success(t('admin.categoryCreated'));
+        fetchCategories();
       }
-      setIsModalOpen(false);
-      setEditingCategory(null);
-      setFormData({ name: '', slug: '' });
-      fetchCategories();
     } catch (error: any) {
       toast.error(error.response?.data?.message || t('admin.failedToSaveCategory'));
+      // Roll back optimistic update by refetching
+      fetchCategories();
     } finally {
       setSubmitting(false);
     }
@@ -81,11 +105,16 @@ export default function AdminCategoriesPage() {
       return;
     }
 
+    // Optimistic delete: remove from UI immediately
+    const previous = categories;
+    setCategories((prev) => prev.filter((c) => c.id !== category.id));
     try {
-      await productsApi.deleteCategory(category.slug);
+      const promise = productsApi.deleteCategory(category.slug);
+      await promise;
       toast.success(t('admin.categoryDeleted'));
-      fetchCategories();
     } catch (error: any) {
+      // Roll back
+      setCategories(previous);
       toast.error(error.response?.data?.message || t('admin.failedToDeleteCategory'));
     }
   };

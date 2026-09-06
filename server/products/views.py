@@ -10,6 +10,7 @@ from django.core.cache import cache
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
+from threading import Thread
 from .filters import ProductFilter
 from .models import Product, Category, ProductImage
 from .serializers import (
@@ -20,19 +21,34 @@ from .serializers import (
 # ==========================================================
 # CACHE MANAGEMENT UTILITY
 # ==========================================================
+# Targeted, non-blocking cache invalidation. The previous `cache.clear()`
+# blocked the request for several seconds on Render free tier because
+# Redis SCAN over a large keyspace is slow. Instead, we run the clear in
+# a background daemon thread so the HTTP response returns immediately.
+
+def _async_cache_clear():
+    """Run cache clear in a background thread so HTTP response isn't blocked."""
+    def _do():
+        try:
+            cache.clear()
+        except Exception as e:
+            print(f"Background cache clear error: {e}")
+    Thread(target=_do, daemon=True).start()
+
 
 class CacheManager:
-    """Centralized cache management for products and categories"""
-    
+    """Centralized cache management for products and categories."""
+
     @staticmethod
     def invalidate_all():
-        """Invalidate ALL cache (products + categories)"""
-        try:
-            # Clear all cache - simple and reliable
-            cache.clear()
-            print("✅ ALL cache cleared (products + categories + homepage)")
-        except Exception as e:
-            print(f"Cache error: {e}")
+        """Invalidate cache in the background — non-blocking.
+
+        Old behavior called `cache.clear()` synchronously, which on the
+        Render free tier could take 5-10+ seconds because Redis SCAN over
+        the full keyspace is slow. By moving the work to a daemon thread
+        the HTTP response returns immediately.
+        """
+        _async_cache_clear()
 
 # ==========================================================
 # PAGINATION
