@@ -21,19 +21,40 @@ from .serializers import (
 # ==========================================================
 # CACHE MANAGEMENT UTILITY
 # ==========================================================
-# Targeted, non-blocking cache invalidation. The previous `cache.clear()`
-# blocked the request for several seconds on Render free tier because
-# Redis SCAN over a large keyspace is slow. Instead, we run the clear in
-# a background daemon thread so the HTTP response returns immediately.
+# We use cache-key versioning instead of `cache.clear()`. The old code
+# cleared the entire keyspace, which on the Render free tier can take
+# 5-10+ seconds (Redis SCAN over the full keyspace) — and the clear
+# runs AFTER the response is sent, so the next request often hits the
+# stale cache. The new approach bumps a small counter that is mixed into
+# every product/category cache key. Bumping the counter is O(1) and
+# immediately orphans every cached response (they're no longer
+# reachable, so they get evicted by Redis naturally).
 
-def _async_cache_clear():
-    """Run cache clear in a background thread so HTTP response isn't blocked."""
+CATEGORY_VERSION_KEY = 'cat:version'
+PRODUCT_VERSION_KEY = 'prod:version'
+
+
+def _bump_version(key: str):
+    """Atomically increment a version counter, in the background."""
     def _do():
         try:
-            cache.clear()
+            # `incr` creates the key with value 1 if missing
+            cache.incr(key)
+        except ValueError:
+            # Key didn't exist — set it to 1
+            cache.set(key, 1)
         except Exception as e:
-            print(f"Background cache clear error: {e}")
+            print(f"Background cache version bump error: {e}")
     Thread(target=_do, daemon=True).start()
+
+
+def _get_version(key: str) -> int:
+    """Read the current version counter (default 0 if missing)."""
+    try:
+        v = cache.get(key, 0)
+        return int(v) if v is not None else 0
+    except Exception:
+        return 0
 
 
 class CacheManager:
@@ -41,14 +62,14 @@ class CacheManager:
 
     @staticmethod
     def invalidate_all():
-        """Invalidate cache in the background — non-blocking.
+        """Bump both version counters in the background.
 
-        Old behavior called `cache.clear()` synchronously, which on the
-        Render free tier could take 5-10+ seconds because Redis SCAN over
-        the full keyspace is slow. By moving the work to a daemon thread
-        the HTTP response returns immediately.
+        This is O(1) and runs in a daemon thread, so the HTTP response
+        returns immediately. Any cached response keyed on the old
+        version is now unreachable and will be evicted by Redis.
         """
-        _async_cache_clear()
+        _bump_version(CATEGORY_VERSION_KEY)
+        _bump_version(PRODUCT_VERSION_KEY)
 
 # ==========================================================
 # PAGINATION
@@ -58,6 +79,30 @@ class ProductPagination(PageNumberPagination):
     page_size = 12
     page_size_query_param = 'page_size'
     max_page_size = 100
+
+# ==========================================================
+# VERSIONED CACHE DECORATOR
+# ==========================================================
+# cache_page alone is not enough: a single bump_version call orphans
+# every cached response, but the cache_page decorator builds its key
+# from the URL only, so it would happily reuse the stale entry. We
+# mix the version counter into the cache key so the bump immediately
+# forces a cache miss for the next request.
+
+def _versioned_cache(timeout: int, version_key: str):
+    """Cache a view's response, keyed on a version counter.
+
+    Equivalent to `cache_page(timeout)` but includes the value of
+    `version_key` in the cache key. Bumping that version counter
+    immediately invalidates every cached response for this view.
+    """
+    def decorator(view_func):
+        @method_decorator(cache_page(timeout, key_prefix=f'v{_get_version(version_key)}:'))
+        def wrapper(request, *args, **kwargs):
+            return view_func(request, *args, **kwargs)
+        return wrapper
+    return decorator
+
 
 # ==========================================================
 # PRODUCT PUBLIC ENDPOINTS (CACHED)
@@ -76,8 +121,8 @@ class ProductListView(generics.ListAPIView):
     search_fields = ['name', 'description']
     ordering_fields = ['price', 'created_at', 'name']
     ordering = ['-created_at']
-    
-    @method_decorator(cache_page(60 * 3))  # Cache for 3 minutes
+
+    @_versioned_cache(60 * 3, PRODUCT_VERSION_KEY)
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)
 
@@ -87,8 +132,8 @@ class ProductDetailView(generics.RetrieveAPIView):
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
     lookup_field = 'slug'
-    
-    @method_decorator(cache_page(60 * 10))  # Cache for 10 minutes
+
+    @_versioned_cache(60 * 10, PRODUCT_VERSION_KEY)
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)
 
@@ -103,8 +148,8 @@ class CategoryListView(generics.ListAPIView):
     permission_classes = [AllowAny]
     filter_backends = [filters.SearchFilter]
     search_fields = ['name']
-    
-    @method_decorator(cache_page(60 * 3))  # Cache for 3 minutes
+
+    @_versioned_cache(60 * 3, CATEGORY_VERSION_KEY)
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)
 

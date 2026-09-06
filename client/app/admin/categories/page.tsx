@@ -60,12 +60,11 @@ export default function AdminCategoriesPage() {
       setSubmitting(false);
       try {
         const updated = await productsApi.updateCategory(editingCategory.slug, formData);
-        // Replace the optimistic entry with the server's response (which has the canonical id)
         setCategories((prev) => prev.map((c) => (c.id === editingCategory.id ? updated : c)));
         toast.success(t('admin.categoryUpdated'));
       } catch (error: any) {
         toast.error(error.response?.data?.message || t('admin.failedToSaveCategory'));
-        // Roll back by refetching
+        // Only refetch on error — never refetch on success to avoid stale cache
         fetchCategories();
       }
     } else {
