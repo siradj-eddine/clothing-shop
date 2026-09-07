@@ -121,7 +121,12 @@ export const productsApi = {
   },
 
   getAllCategories: async (): Promise<Category[]> => {
-    const response = await axiosInstance.get('/products/categories/');
+    // Admin requests bypass the public cache by appending a unique
+    // timestamp query param. The server's cache_page decorator keys
+    // on the full URL, so a unique ?t= forces a fresh DB query.
+    const response = await axiosInstance.get('/products/categories/', {
+      params: { t: Date.now() },
+    });
     return response.data;
   },
 

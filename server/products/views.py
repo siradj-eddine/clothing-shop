@@ -35,17 +35,22 @@ PRODUCT_VERSION_KEY = 'prod:version'
 
 
 def _bump_version(key: str):
-    """Atomically increment a version counter, in the background."""
-    def _do():
-        try:
-            # `incr` creates the key with value 1 if missing
-            cache.incr(key)
-        except ValueError:
-            # Key didn't exist — set it to 1
-            cache.set(key, 1)
-        except Exception as e:
-            print(f"Background cache version bump error: {e}")
-    Thread(target=_do, daemon=True).start()
+    """Atomically increment a version counter — synchronous.
+
+    This is O(1): a single Redis INCR. Unlike `cache.clear()` (which
+    SCANs the entire keyspace and can take 5-10+ seconds on the Render
+    free tier), this is sub-millisecond. We do it synchronously so the
+    version bump is guaranteed to be visible before the HTTP response
+    is sent — no race with the next request.
+    """
+    try:
+        # `incr` creates the key with value 1 if missing
+        cache.incr(key)
+    except ValueError:
+        # Key didn't exist — set it to 1
+        cache.set(key, 1)
+    except Exception as e:
+        print(f"Cache version bump error: {e}")
 
 
 def _get_version(key: str) -> int:
@@ -92,15 +97,17 @@ class ProductPagination(PageNumberPagination):
 def _versioned_cache(timeout: int, version_key: str):
     """Cache a view's response, keyed on a version counter.
 
-    Equivalent to `cache_page(timeout)` but includes the value of
-    `version_key` in the cache key. Bumping that version counter
-    immediately invalidates every cached response for this view.
+    Equivalent to `cache_page(timeout)` but includes the live value of
+    `version_key` in the cache key on every request. Bumping that
+    version counter immediately invalidates every cached response.
     """
     def decorator(view_func):
-        @method_decorator(cache_page(timeout, key_prefix=f'v{_get_version(version_key)}:'))
-        def wrapper(request, *args, **kwargs):
-            return view_func(request, *args, **kwargs)
-        return wrapper
+        def make_key(request, *args, **kwargs):
+            # Read the version on every request — this is what makes
+            # the bump actually invalidate the cache.
+            from django.utils.cache import patch_cache_control
+            return f'versioned:{version_key}:v{_get_version(version_key)}:{request.path}:{request.GET.urlencode()}'
+        return method_decorator(cache_page(timeout, key_func=make_key))(view_func)
     return decorator
 
 
