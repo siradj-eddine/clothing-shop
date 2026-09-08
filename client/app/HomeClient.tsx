@@ -57,7 +57,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <span className="w-1.5 h-1.5 bg-white rounded-full" />
             New Collection 2026
           </span>
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold text-white mb-6 uppercase tracking-tight" style={{ fontFamily: 'var(--font-jost)' }}>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold text-white mb-6 uppercase tracking-tight">
             {t('hero.title') || 'Elevate Your Style'}
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed border-t border-white/20 pt-6">
@@ -105,7 +105,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <span className="inline-block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">
               Best Sellers
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-tight" style={{ fontFamily: 'var(--font-jost)' }}>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-tight">
               {t('homepage.featuredProducts') || 'Featured Products'}
             </h2>
           </div>
@@ -171,7 +171,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
                   {/* Quick add overlay */}
                   {product.stock > 0 && (
                     <div className="absolute inset-x-0 bottom-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 translate-y-0 sm:translate-y-4 sm:group-hover:translate-y-0 transition-all duration-300 z-20">
-                       <button
+                      <button
                         onClick={(e) => {
                           e.preventDefault();
                           handleQuickAdd(product);
@@ -187,13 +187,6 @@ export default function Home({ initialProducts }: HomeClientProps) {
                               shopping_bag
                             </span>
                             <span className="hidden sm:inline">Quick Add</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  )}
-                </Link>
-                            <span className="sm:hidden">Add</span>
                           </>
                         )}
                       </button>
@@ -252,7 +245,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <span className="inline-block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">
               Why Choose Us
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-tight" style={{ fontFamily: 'var(--font-jost)' }}>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-tight">
               The Brothers Shop Promise
             </h2>
           </div>
@@ -297,7 +290,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </div>
       </section>
 
-      {/* Categories Section — keyword-rich internal links to product pages */}
+      {/* Categories Section */}
       <section className="py-12 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 md:mb-14">
@@ -377,7 +370,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </div>
       </section>
 
-      {/* Customer Reviews Section — social proof + Review rich snippet */}
+      {/* Customer Reviews Section */}
       <section className="py-12 md:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 md:mb-14">
@@ -463,7 +456,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </div>
       </section>
 
-      {/* FAQ Section — targets long-tail keywords + FAQ rich snippets */}
+      {/* FAQ Section */}
       <section className="py-12 md:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 md:mb-14">
@@ -524,7 +517,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </div>
       </section>
 
-      {/* SEO Content Section — keyword-rich copy for crawlers and users */}
+      {/* SEO Content Section */}
       <section className="py-12 md:py-16 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl md:text-3xl font-extrabold mb-4 md:mb-6">
