@@ -161,11 +161,15 @@ class CategoryListView(generics.ListAPIView):
         return super().get(request, *args, **kwargs)
 
 class CategoryDetailView(generics.RetrieveAPIView):
-    """Get category details with products"""
+    """Get category details with products - CACHED"""
     queryset = Category.objects.all().prefetch_related('products')
     serializer_class = CategoryDetailSerializer
     permission_classes = [AllowAny]
     lookup_field = 'slug'
+
+    @_versioned_cache(60 * 5, CATEGORY_VERSION_KEY)
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
 
 # ==========================================================
 # PRODUCT ADMIN ENDPOINTS (Real-time - no cache)
