@@ -117,7 +117,7 @@ export default function Header() {
         className="fixed top-0 w-full z-[100] bg-white shadow-md border-b border-gray-100"
       >
         {/* Top Bar - Announcement */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-center py-2 px-2 text-xs md:text-sm font-medium">
+        <div className="bg-black text-white text-center py-2 px-2 text-xs md:text-sm font-medium tracking-wide uppercase">
           <span className="inline-flex items-center gap-2">
             <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -175,7 +175,7 @@ export default function Header() {
             <div className="relative" ref={shopDropdownRef}>
               <button
                 onClick={toggleShopDropdown}
-                className="flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium"
+                className="flex items-center gap-1 text-gray-900 hover:text-black transition-colors duration-200 font-medium uppercase tracking-wide text-sm"
               >
                 {t('nav.shopAll')}
                 <svg
@@ -194,11 +194,11 @@ export default function Header() {
               </button>
 
               {isShopDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-[200]">
+                <div className="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg border border-gray-200 overflow-hidden z-[200]">
                   <div className="py-2">
                     <Link
                       href="/product"
-                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                      className="block px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors uppercase tracking-wider"
                       onClick={() => setIsShopDropdownOpen(false)}
                     >
                       {t('products.allProducts')}
@@ -208,7 +208,7 @@ export default function Header() {
                       <Link
                         key={category.id}
                         href={`/product?category=${category.slug}`}
-                        className="block px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                        className="block px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-black transition-colors"
                         onClick={() => setIsShopDropdownOpen(false)}
                       >
                         {category.name}
@@ -221,25 +221,25 @@ export default function Header() {
 
             <Link
               href="/about"
-              className="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium"
+              className="text-gray-900 hover:text-black transition-colors duration-200 font-medium uppercase tracking-wide text-sm"
             >
               {t('nav.aboutUs')}
             </Link>
             <Link
               href="/contact"
-              className="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium"
+              className="text-gray-900 hover:text-black transition-colors duration-200 font-medium uppercase tracking-wide text-sm"
             >
               {t('nav.contactUs')}
             </Link>
           </nav>
 
           {/* Right Icons */}
-          <div className="flex items-center space-x-1 md:space-x-3">
+          <div className="flex items-center space-x-1 md:space-x-4">
             <LanguageSwitcher />
             <div className="relative" ref={accountDropdownRef}>
               <button
                 onClick={() => setIsAccountOpen(!isAccountOpen)}
-                className="p-2 text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-full transition-all duration-200"
+                className="p-2 text-gray-900 hover:text-black hover:bg-gray-100 transition-all duration-200"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -252,12 +252,12 @@ export default function Header() {
               </button>
 
               {isAccountOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-[200]">
+                <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg border border-gray-200 overflow-hidden z-[200]">
                   {isLoggedIn ? (
                     <>
                       <Link
                         href="/account/profile"
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors"
                         onClick={() => setIsAccountOpen(false)}
                       >
                         {t('nav.myAccount')}
@@ -268,7 +268,7 @@ export default function Header() {
                           handleLogout();
                           setIsAccountOpen(false);
                         }}
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition-colors w-full text-left"
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-black font-semibold hover:bg-gray-100 transition-colors w-full text-left"
                       >
                         {t('nav.logout')}
                       </button>
@@ -277,7 +277,7 @@ export default function Header() {
                     <>
                       <Link
                         href="/login"
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors"
                         onClick={() => setIsAccountOpen(false)}
                       >
                         {t('nav.login')}
@@ -285,7 +285,7 @@ export default function Header() {
                       <div className="border-t border-gray-100"></div>
                       <Link
                         href="/register"
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors"
                         onClick={() => setIsAccountOpen(false)}
                       >
                         {t('nav.register')}
@@ -298,12 +298,12 @@ export default function Header() {
 
             <Link
               href="/cart"
-              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all duration-200"
+              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-900 hover:text-black hover:bg-gray-100 transition-all duration-200"
               aria-label={`Shopping cart with ${totalItems} items`}
             >
               <span className="material-symbols-outlined text-[26px]">shopping_cart</span>
               {totalItems > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-gradient-to-br from-red-500 to-red-600 text-white text-[11px] font-bold rounded-full min-w-[20px] h-[20px] flex items-center justify-center px-1 shadow-lg ring-2 ring-white">
+                <span className="absolute top-0 right-0 bg-black text-white text-[11px] font-bold min-w-[20px] h-[20px] flex items-center justify-center px-1">
                   {totalItems > 99 ? '99+' : totalItems}
                 </span>
               )}
@@ -327,7 +327,7 @@ export default function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('nav.search')}
-                className="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                className="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
               />
               <svg
                 className="absolute left-3 top-3.5 w-5 h-5 text-gray-400"
@@ -347,7 +347,7 @@ export default function Header() {
             <nav className="flex flex-col space-y-1">
               <Link
                 href="/product"
-                className="flex items-center gap-3 px-4 py-3 text-gray-700 font-medium hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                className="flex items-center gap-3 px-4 py-3 text-gray-800 font-medium hover:bg-gray-100 hover:text-black transition-all uppercase tracking-wide text-sm"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <span className="material-symbols-outlined text-[22px]">storefront</span>
@@ -355,7 +355,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/about"
-                className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-black transition-all uppercase tracking-wide text-sm"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <span className="material-symbols-outlined text-[22px]">info</span>
@@ -363,7 +363,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/contact"
-                className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-black transition-all uppercase tracking-wide text-sm"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <span className="material-symbols-outlined text-[22px]">contact_support</span>
@@ -378,7 +378,7 @@ export default function Header() {
                     handleLogout();
                     setIsMenuOpen(false);
                   }}
-                  className="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl transition-all"
+                  className="flex items-center gap-3 px-4 py-3 text-black font-medium hover:bg-gray-100 transition-all uppercase tracking-wide text-sm"
                 >
                   <span className="material-symbols-outlined text-[22px]">logout</span>
                   {t('nav.logout')}
@@ -387,7 +387,7 @@ export default function Header() {
                 <>
                   <Link
                     href="/login"
-                    className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                    className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-black transition-all uppercase tracking-wide text-sm"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <span className="material-symbols-outlined text-[22px]">login</span>
@@ -395,7 +395,7 @@ export default function Header() {
                   </Link>
                   <Link
                     href="/register"
-                    className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all"
+                    className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-black transition-all uppercase tracking-wide text-sm"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <span className="material-symbols-outlined text-[22px]">person_add</span>

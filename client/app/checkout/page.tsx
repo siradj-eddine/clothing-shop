@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
@@ -22,9 +22,18 @@ export default function CheckoutPage() {
     shipping_address: '',
     wilaya_id: 25,
   });
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    if (cart && cart.items.length === 0) {
+      router.push('/cart');
+    }
+  }, [cart, router]);
+
+  if (!isMounted) return null;
 
   if (!cart || cart.items.length === 0) {
-    router.push('/cart');
     return null;
   }
 

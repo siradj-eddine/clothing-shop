@@ -1,4 +1,4 @@
-import { Inter } from 'next/font/google';
+import { Inter, Jost } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import { CartProvider } from '@/context/CartContext';
 import QueryProvider from '@/providers/QueryProvider';
@@ -9,7 +9,8 @@ import RTLProvider from '@/components/RTLProvider';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const jost = Jost({ subsets: ['latin'], variable: '--font-jost' });
 
 const SITE_URL = 'https://clothing-shop-livid.vercel.app';
 
@@ -103,7 +104,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#1a56db',
+  themeColor: '#000000',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -115,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.variable} ${jost.variable} font-sans`}>
         <GoogleAnalytics />
         <RTLProvider initialLocale={locale}>
           <I18nProvider>
