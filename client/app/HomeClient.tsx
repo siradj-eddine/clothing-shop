@@ -48,7 +48,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)`,
-            backgroundSize: '40px 40px'
+            backgroundSize: '40px 40px',
           }}
         />
 
@@ -84,15 +84,21 @@ export default function Home({ initialProducts }: HomeClientProps) {
           <div className="grid grid-cols-3 gap-0 mt-16 md:mt-24 max-w-3xl mx-auto border border-white/20">
             <div className="text-center p-6 border-r border-white/20">
               <div className="text-2xl md:text-4xl font-extrabold text-white">58</div>
-              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">Wilayas</div>
+              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">
+                Wilayas
+              </div>
             </div>
             <div className="text-center p-6 border-r border-white/20">
               <div className="text-2xl md:text-4xl font-extrabold text-white">10K+</div>
-              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">Customers</div>
+              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">
+                Customers
+              </div>
             </div>
             <div className="text-center p-6">
               <div className="text-2xl md:text-4xl font-extrabold text-white">24h</div>
-              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">Delivery</div>
+              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">
+                Delivery
+              </div>
             </div>
           </div>
         </div>
@@ -125,7 +131,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <span className="material-symbols-outlined text-6xl text-gray-300 mb-4 block">
               shopping_bag
             </span>
-            <p className="text-gray-500 uppercase tracking-widest text-sm font-semibold">No products available yet.</p>
+            <p className="text-gray-500 uppercase tracking-widest text-sm font-semibold">
+              No products available yet.
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0 border-t border-l border-gray-200">
@@ -257,7 +265,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
                   local_shipping
                 </span>
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">Fast Delivery</h3>
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+                Fast Delivery
+              </h3>
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                 Free shipping on orders over 10,000 DZD. Delivered to all 58 wilayas within 24-72h.
               </p>
@@ -265,11 +275,11 @@ export default function Home({ initialProducts }: HomeClientProps) {
 
             <div className="p-8 md:p-10 border-b md:border-b-0 md:border-r border-gray-200">
               <div className="w-14 h-14 bg-black flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-white text-[28px]">
-                  verified
-                </span>
+                <span className="material-symbols-outlined text-white text-[28px]">verified</span>
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">Premium Quality</h3>
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+                Premium Quality
+              </h3>
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                 100% authentic menswear crafted with the finest materials for lasting durability.
               </p>
@@ -277,11 +287,11 @@ export default function Home({ initialProducts }: HomeClientProps) {
 
             <div className="p-8 md:p-10 sm:col-span-2 md:col-span-1">
               <div className="w-14 h-14 bg-black flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-white text-[28px]">
-                  cached
-                </span>
+                <span className="material-symbols-outlined text-white text-[28px]">cached</span>
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">Easy Returns</h3>
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
+                Easy Returns
+              </h3>
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                 30-day hassle-free exchange policy. Shop with complete confidence.
               </p>
