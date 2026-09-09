@@ -128,7 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <QueryProvider>
               <CartProvider>
                 <Header />
-                <main className="min-h-screen pt-20">{children}</main>
+                <main className="min-h-screen">{children}</main>
                 <Footer />
                 <Toaster position="top-right" />
               </CartProvider>
