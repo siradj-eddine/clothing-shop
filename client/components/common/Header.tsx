@@ -363,7 +363,7 @@ export default function Header() {
                       onClick={() => handleMobileNavClick('/login')}
                       className="text-base font-semibold hover:underline"
                     >
-                      {t('nav.login')} / {t('nav.register')}
+                      {t('nav.login')}
                     </button>
                   </>
                 )}
@@ -466,7 +466,7 @@ export default function Header() {
             </nav>
 
             {/* Bottom Actions */}
-            <div className="border-t border-gray-200 p-4 space-y-2">
+            <div className="border-t border-gray-200 p-4">
               {isLoggedIn ? (
                 <button
                   onClick={handleLogout}
@@ -476,22 +476,13 @@ export default function Header() {
                   {t('nav.logout')}
                 </button>
               ) : (
-                <>
-                  <button
-                    onClick={() => handleMobileNavClick('/login')}
-                    className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-navy text-white rounded-lg hover:bg-navy/90 transition-colors font-medium"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">login</span>
-                    {t('nav.login')}
-                  </button>
-                  <button
-                    onClick={() => handleMobileNavClick('/register')}
-                    className="flex items-center justify-center gap-2 w-full px-4 py-3 border-2 border-navy text-navy rounded-lg hover:bg-navy hover:text-white transition-colors font-medium"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">person_add</span>
-                    {t('nav.register')}
-                  </button>
-                </>
+                <button
+                  onClick={() => handleMobileNavClick('/login')}
+                  className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-navy text-white rounded-lg hover:bg-navy/90 transition-colors font-medium"
+                >
+                  <span className="material-symbols-outlined text-[20px]">login</span>
+                  {t('nav.login')}
+                </button>
               )}
             </div>
           </div>
