@@ -14,23 +14,17 @@ export default function Header() {
   const { totalItems } = useCart();
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [isShopDropdownOpen, setIsShopDropdownOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState<any[]>([]);
   const [headerHeight, setHeaderHeight] = useState(96);
   const [isCategoriesExpanded, setIsCategoriesExpanded] = useState(false);
 
   const shopDropdownRef = useRef<HTMLDivElement>(null);
-  const accountDropdownRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const token = localStorage.getItem('access_token');
-    setIsLoggedIn(!!token);
-
     productsApi.getCategories().then(setCategories).catch(console.error);
   }, []);
 
@@ -38,12 +32,6 @@ export default function Header() {
     const handleClickOutside = (event: MouseEvent) => {
       if (shopDropdownRef.current && !shopDropdownRef.current.contains(event.target as Node)) {
         setIsShopDropdownOpen(false);
-      }
-      if (
-        accountDropdownRef.current &&
-        !accountDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsAccountOpen(false);
       }
     };
 
@@ -87,14 +75,6 @@ export default function Header() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
-    setIsLoggedIn(false);
-    router.push('/');
-    setIsMenuOpen(false);
-  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -243,65 +223,6 @@ export default function Header() {
           {/* Right Icons */}
           <div className="flex items-center space-x-1 md:space-x-4">
             <LanguageSwitcher />
-            <div className="relative" ref={accountDropdownRef}>
-              <button
-                onClick={() => setIsAccountOpen(!isAccountOpen)}
-                className="p-2 text-navy hover:text-camel-dark hover:bg-gray-100 transition-all duration-200"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                  />
-                </svg>
-              </button>
-
-              {isAccountOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg border border-gray-200 overflow-hidden z-[200]">
-                  {isLoggedIn ? (
-                    <>
-                      <Link
-                        href="/account/profile"
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors"
-                        onClick={() => setIsAccountOpen(false)}
-                      >
-                        {t('nav.myAccount')}
-                      </Link>
-                      <div className="border-t border-gray-100"></div>
-                      <button
-                        onClick={() => {
-                          handleLogout();
-                          setIsAccountOpen(false);
-                        }}
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-navy font-semibold hover:bg-gray-100 transition-colors w-full text-left"
-                      >
-                        {t('nav.logout')}
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <Link
-                        href="/login"
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors"
-                        onClick={() => setIsAccountOpen(false)}
-                      >
-                        {t('nav.login')}
-                      </Link>
-                      <div className="border-t border-gray-100"></div>
-                      <Link
-                        href="/register"
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors"
-                        onClick={() => setIsAccountOpen(false)}
-                      >
-                        {t('nav.register')}
-                      </Link>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
 
             <Link
               href="/cart"
@@ -333,43 +254,6 @@ export default function Header() {
           }`}
         >
           <div className="h-full overflow-y-auto flex flex-col">
-            {/* User Section */}
-            <div className="bg-gradient-to-br from-navy to-navy/90 text-white p-5 flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                  />
-                </svg>
-              </div>
-              <div className="flex-1">
-                {isLoggedIn ? (
-                  <>
-                    <div className="text-sm opacity-90">Welcome back</div>
-                    <button
-                      onClick={() => handleMobileNavClick('/account/profile')}
-                      className="text-base font-semibold hover:underline"
-                    >
-                      {t('nav.myAccount')}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <div className="text-sm opacity-90">Welcome</div>
-                    <button
-                      onClick={() => handleMobileNavClick('/login')}
-                      className="text-base font-semibold hover:underline"
-                    >
-                      {t('nav.login')}
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-
             {/* Search */}
             <form onSubmit={handleSearch} className="p-4 border-b border-gray-100">
               <div className="relative">
@@ -464,27 +348,6 @@ export default function Header() {
                 <span className="font-medium">{t('nav.contactUs')}</span>
               </button>
             </nav>
-
-            {/* Bottom Actions */}
-            <div className="border-t border-gray-200 p-4">
-              {isLoggedIn ? (
-                <button
-                  onClick={handleLogout}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-navy text-white rounded-lg hover:bg-navy/90 transition-colors font-medium"
-                >
-                  <span className="material-symbols-outlined text-[20px]">logout</span>
-                  {t('nav.logout')}
-                </button>
-              ) : (
-                <button
-                  onClick={() => handleMobileNavClick('/login')}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-navy text-white rounded-lg hover:bg-navy/90 transition-colors font-medium"
-                >
-                  <span className="material-symbols-outlined text-[20px]">login</span>
-                  {t('nav.login')}
-                </button>
-              )}
-            </div>
           </div>
         </div>
       </header>
