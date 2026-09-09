@@ -33,14 +33,14 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12">
+    <div className="min-h-screen bg-sand py-12">
       <div className="max-w-7xl mx-auto px-4">
         {/* Map and Contact Info - Same Level */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* Map Card */}
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
             <div className="p-6 bg-gray-50 border-b border-gray-100">
-              <h2 className="text-xl font-semibold text-gray-800">{t('contact.findUs')}</h2>
+              <h2 className="text-xl font-semibold text-navy">{t('contact.findUs')}</h2>
               <p className="text-gray-500 text-sm mt-1">{t('common.location')}</p>
             </div>
             <div className="h-80 w-full bg-gray-200">
@@ -62,9 +62,9 @@ export default function ContactPage() {
             {/* Email Card */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center group-hover:bg-blue-100 transition-colors">
+                <div className="w-12 h-12 bg-sand rounded-xl flex items-center justify-center group-hover:bg-camel/20 transition-colors">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-camel-dark"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -78,12 +78,10 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg text-gray-800 mb-1">
-                    {t('contact.emailUs')}
-                  </h3>
+                  <h3 className="font-semibold text-lg text-navy mb-1">{t('contact.emailUs')}</h3>
                   <a
                     href="mailto:siradjboulemaiz@gmail.com"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
+                    className="text-gray-600 hover:text-navy transition-colors"
                   >
                     siradjboulemaiz@gmail.com
                   </a>
@@ -95,9 +93,9 @@ export default function ContactPage() {
             {/* Phone Card */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center group-hover:bg-blue-100 transition-colors">
+                <div className="w-12 h-12 bg-sand rounded-xl flex items-center justify-center group-hover:bg-camel/20 transition-colors">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-camel-dark"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -111,12 +109,10 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg text-gray-800 mb-1">
-                    {t('contact.callUs')}
-                  </h3>
+                  <h3 className="font-semibold text-lg text-navy mb-1">{t('contact.callUs')}</h3>
                   <a
                     href="tel:0782268236"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
+                    className="text-gray-600 hover:text-navy transition-colors"
                   >
                     0782268236
                   </a>
@@ -128,9 +124,9 @@ export default function ContactPage() {
             {/* Location Card */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center group-hover:bg-blue-100 transition-colors">
+                <div className="w-12 h-12 bg-sand rounded-xl flex items-center justify-center group-hover:bg-camel/20 transition-colors">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-camel-dark"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -150,9 +146,7 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg text-gray-800 mb-1">
-                    {t('contact.visitUs')}
-                  </h3>
+                  <h3 className="font-semibold text-lg text-navy mb-1">{t('contact.visitUs')}</h3>
                   <p className="text-gray-600">
                     {t('common.siteName')}
                     <br />
@@ -170,11 +164,11 @@ export default function ContactPage() {
           {/* Social Media Card */}
           <div className="lg:col-span-1">
             <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 sticky top-24">
-              <h3 className="font-semibold text-lg text-gray-800 mb-4">{t('contact.followUs')}</h3>
+              <h3 className="font-semibold text-lg text-navy mb-4">{t('contact.followUs')}</h3>
               <div className="flex gap-4 mb-6">
                 <a
                   href="#"
-                  className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors group"
+                  className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-navy hover:text-white transition-colors group"
                 >
                   <svg
                     className="w-5 h-5 text-gray-600 group-hover:text-white"
@@ -186,7 +180,7 @@ export default function ContactPage() {
                 </a>
                 <a
                   href="#"
-                  className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-400 hover:text-white transition-colors group"
+                  className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-navy hover:text-white transition-colors group"
                 >
                   <svg
                     className="w-5 h-5 text-gray-600 group-hover:text-white"
@@ -198,7 +192,7 @@ export default function ContactPage() {
                 </a>
                 <a
                   href="#"
-                  className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition-colors group"
+                  className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-navy hover:text-white transition-colors group"
                 >
                   <svg
                     className="w-5 h-5 text-gray-600 group-hover:text-white"
@@ -221,7 +215,7 @@ export default function ContactPage() {
               onSubmit={handleSubmit}
               className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100"
             >
-              <h2 className="text-2xl font-bold text-gray-800 mb-6">{t('contact.sendMessage')}</h2>
+              <h2 className="text-2xl font-bold text-navy mb-6">{t('contact.sendMessage')}</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div>
@@ -233,7 +227,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                     placeholder="John Doe"
                   />
                 </div>
@@ -246,7 +240,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -261,7 +255,7 @@ export default function ContactPage() {
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                   placeholder="How can we help?"
                 />
               </div>
@@ -275,7 +269,7 @@ export default function ContactPage() {
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                   placeholder="Tell us more about your inquiry..."
                 />
               </div>
@@ -283,12 +277,12 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-blue-800 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
+                className="w-full bg-camel text-navy py-3 rounded-xl font-semibold hover:bg-camel-light transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
               >
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
                     <svg
-                      className="animate-spin h-5 w-5 text-white"
+                      className="animate-spin h-5 w-5 text-navy"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"

@@ -90,18 +90,18 @@ export default function CheckoutPage() {
   const formatDA = (amount: number): string => `${Math.round(amount).toLocaleString()} DZD`;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand">
       <div className="max-w-6xl mx-auto px-4 py-6 md:py-10 pb-32 lg:pb-10">
         {/* Header */}
         <div className="mb-6 md:mb-8">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-1 text-gray-500 hover:text-gray-900 text-sm mb-3"
+            className="flex items-center gap-1 text-gray-500 hover:text-navy text-sm mb-3"
           >
             <span className="material-symbols-outlined text-lg">arrow_back</span>
             Back to cart
           </button>
-          <h1 className="text-2xl md:text-4xl font-extrabold text-gray-900">Checkout</h1>
+          <h1 className="text-2xl md:text-4xl font-extrabold text-navy">Checkout</h1>
         </div>
 
         {/* Progress Steps */}
@@ -110,14 +110,14 @@ export default function CheckoutPage() {
             <div className="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center text-sm font-bold">
               <span className="material-symbols-outlined text-base">check</span>
             </div>
-            <span className="text-sm font-medium text-gray-900 hidden sm:inline">Cart</span>
+            <span className="text-sm font-medium text-navy hidden sm:inline">Cart</span>
           </div>
           <div className="w-8 md:w-12 h-0.5 bg-green-500" />
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
+            <div className="w-8 h-8 rounded-full bg-navy text-white flex items-center justify-center text-sm font-bold">
               2
             </div>
-            <span className="text-sm font-medium text-gray-900 hidden sm:inline">Details</span>
+            <span className="text-sm font-medium text-navy hidden sm:inline">Details</span>
           </div>
           <div className="w-8 md:w-12 h-0.5 bg-gray-300" />
           <div className="flex items-center gap-2">
@@ -134,8 +134,8 @@ export default function CheckoutPage() {
             <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
               {/* Contact Information */}
               <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
-                <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-blue-600">contact_mail</span>
+                <h2 className="text-lg font-bold text-navy mb-4 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-camel-dark">contact_mail</span>
                   Contact Information
                 </h2>
                 <div>
@@ -147,7 +147,7 @@ export default function CheckoutPage() {
                     required
                     value={formData.customer_email}
                     onChange={(e) => setFormData({ ...formData, customer_email: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -155,8 +155,8 @@ export default function CheckoutPage() {
 
               {/* Shipping Address */}
               <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
-                <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-blue-600">local_shipping</span>
+                <h2 className="text-lg font-bold text-navy mb-4 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-camel-dark">local_shipping</span>
                   Shipping Address
                 </h2>
                 <div className="space-y-4">
@@ -172,7 +172,7 @@ export default function CheckoutPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, customer_name: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                       />
                     </div>
                     <div>
@@ -186,7 +186,7 @@ export default function CheckoutPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, customer_phone: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                         placeholder="+213..."
                       />
                     </div>
@@ -200,7 +200,7 @@ export default function CheckoutPage() {
                       required
                       value={selectedWilaya}
                       onChange={handleWilayaChange}
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all"
                     >
                       {wilayas.map((wilaya) => (
                         <option key={wilaya.id} value={wilaya.id}>
@@ -227,7 +227,7 @@ export default function CheckoutPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, shipping_address: e.target.value })
                       }
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all resize-none"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-all resize-none"
                       placeholder="Street, building, apartment..."
                     />
                   </div>
@@ -238,10 +238,10 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="hidden lg:flex w-full py-4 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl items-center justify-center gap-2 disabled:opacity-50"
+                className="hidden lg:flex w-full py-4 bg-camel text-navy font-bold rounded-2xl hover:bg-camel-light transition-colors shadow-lg hover:shadow-xl items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
-                  <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span className="w-5 h-5 border-2 border-navy border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
                     <span className="material-symbols-outlined text-xl">lock</span>
@@ -255,7 +255,7 @@ export default function CheckoutPage() {
           {/* Order Summary - Desktop */}
           <div className="hidden lg:block lg:col-span-5">
             <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 sticky top-24">
-              <h2 className="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100">
+              <h2 className="text-lg font-bold text-navy mb-4 pb-4 border-b border-gray-100">
                 Order Summary
               </h2>
 
@@ -280,7 +280,7 @@ export default function CheckoutPage() {
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 line-clamp-1">
+                        <p className="text-sm font-medium text-navy line-clamp-1">
                           {item.product_name}
                         </p>
                         <p className="text-xs text-gray-500">
@@ -290,7 +290,7 @@ export default function CheckoutPage() {
                         </p>
                         <p className="text-xs text-gray-400">Qty: {item.quantity}</p>
                       </div>
-                      <p className="text-sm font-semibold text-gray-900">{formatDA(itemTotal)}</p>
+                      <p className="text-sm font-semibold text-navy">{formatDA(itemTotal)}</p>
                     </div>
                   );
                 })}
@@ -317,8 +317,8 @@ export default function CheckoutPage() {
 
               <div className="border-t border-gray-200 mt-4 pt-4">
                 <div className="flex justify-between items-baseline">
-                  <span className="text-lg font-bold text-gray-900">Total</span>
-                  <span className="text-2xl font-extrabold text-blue-600">{formatDA(total)}</span>
+                  <span className="text-lg font-bold text-navy">Total</span>
+                  <span className="text-2xl font-extrabold text-navy">{formatDA(total)}</span>
                 </div>
               </div>
 
@@ -330,7 +330,7 @@ export default function CheckoutPage() {
                   100% Secure Checkout
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span className="material-symbols-outlined text-blue-600 text-lg">
+                  <span className="material-symbols-outlined text-camel-dark text-lg">
                     local_shipping
                   </span>
                   Fast Delivery to All 58 Wilayas
@@ -346,15 +346,15 @@ export default function CheckoutPage() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xs text-gray-500">Total</p>
-            <p className="text-xl font-extrabold text-gray-900">{formatDA(total)}</p>
+            <p className="text-xl font-extrabold text-navy">{formatDA(total)}</p>
           </div>
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="flex-1 max-w-xs py-3.5 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-colors shadow-xl flex items-center justify-center gap-2 disabled:opacity-50"
+            className="flex-1 max-w-xs py-3.5 bg-camel text-navy font-bold rounded-2xl hover:bg-camel-light transition-colors shadow-xl flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? (
-              <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <span className="w-5 h-5 border-2 border-navy border-t-transparent rounded-full animate-spin" />
             ) : (
               <>
                 <span className="material-symbols-outlined text-lg">lock</span>

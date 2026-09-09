@@ -98,7 +98,7 @@ export default function AdminProductsPage() {
 
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between gap-2 mb-1">
-                <h3 className="font-semibold text-gray-900 text-sm line-clamp-1">{product.name}</h3>
+                <h3 className="font-semibold text-navy text-sm line-clamp-1">{product.name}</h3>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-medium flex-shrink-0 ${
                     product.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
@@ -114,11 +114,11 @@ export default function AdminProductsPage() {
                 </span>
               </p>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-gray-900">{product.price} DZD</span>
+                <span className="text-sm font-bold text-navy">{product.price} DZD</span>
                 <div className="flex gap-1">
                   <Link
                     href={`/admin/products/${product.slug}/edit`}
-                    className="min-w-[36px] min-h-[36px] p-1.5 text-gray-600 hover:text-primary rounded-md hover:bg-blue-50 transition-colors flex items-center justify-center"
+                    className="min-w-[36px] min-h-[36px] p-1.5 text-gray-600 hover:text-primary rounded-md hover:bg-sand transition-colors flex items-center justify-center"
                     aria-label={t('admin.edit')}
                   >
                     <span className="material-symbols-outlined text-[20px]">edit</span>

@@ -11,27 +11,27 @@ export default function PrivacyPage() {
 
       <div className="space-y-6 text-gray-600">
         <section>
-          <h2 className="text-xl font-semibold text-gray-800 mb-3">{t('privacy.infoCollect')}</h2>
+          <h2 className="text-xl font-semibold text-navy mb-3">{t('privacy.infoCollect')}</h2>
           <p>{t('privacy.infoCollectText')}</p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-800 mb-3">{t('privacy.useInfo')}</h2>
+          <h2 className="text-xl font-semibold text-navy mb-3">{t('privacy.useInfo')}</h2>
           <p>{t('privacy.useInfoText')}</p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-800 mb-3">{t('privacy.security')}</h2>
+          <h2 className="text-xl font-semibold text-navy mb-3">{t('privacy.security')}</h2>
           <p>{t('privacy.securityText')}</p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-800 mb-3">{t('privacy.cookies')}</h2>
+          <h2 className="text-xl font-semibold text-navy mb-3">{t('privacy.cookies')}</h2>
           <p>{t('privacy.cookiesText')}</p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-800 mb-3">{t('privacy.contact')}</h2>
+          <h2 className="text-xl font-semibold text-navy mb-3">{t('privacy.contact')}</h2>
           <p>{t('privacy.contactText')}</p>
         </section>
       </div>

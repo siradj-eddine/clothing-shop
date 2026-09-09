@@ -66,12 +66,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex items-center gap-3">
           <Link href="/admin/dashboard" className="flex items-center gap-2">
             <span
-              className="material-symbols-outlined text-2xl text-blue-600"
+              className="material-symbols-outlined text-2xl text-navy"
               style={{ fontVariationSettings: "'FILL' 1" }}
             >
               storefront
             </span>
-            <span className="font-semibold text-sm md:text-base text-gray-800 whitespace-nowrap">
+            <span className="font-semibold text-sm md:text-base text-navy whitespace-nowrap">
               {t('admin.brothersAdmin')}
             </span>
           </Link>
@@ -85,8 +85,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               href={item.href}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all text-sm font-medium ${
                 isActive(item.href)
-                  ? 'bg-blue-50 text-blue-600'
-                  : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
+                  ? 'bg-sand text-navy'
+                  : 'text-gray-700 hover:bg-sand hover:text-navy'
               }`}
             >
               <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
@@ -98,7 +98,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex items-center gap-2">
           <Link
             href="/"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-lg transition-all text-sm"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:text-navy hover:bg-gray-100 rounded-lg transition-all text-sm"
           >
             <span className="material-symbols-outlined text-[18px]">storefront</span>
             <span className="hidden md:inline">Store</span>
@@ -141,12 +141,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center gap-2">
             <span
-              className="material-symbols-outlined text-2xl text-blue-600"
+              className="material-symbols-outlined text-2xl text-navy"
               style={{ fontVariationSettings: "'FILL' 1" }}
             >
               storefront
             </span>
-            <span className="font-semibold text-sm text-gray-800">{t('admin.brothersAdmin')}</span>
+            <span className="font-semibold text-sm text-navy">{t('admin.brothersAdmin')}</span>
           </div>
         </div>
 
@@ -159,8 +159,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 flex items-center gap-3 px-4 py-3 rounded-xl transition-all group
                 ${
                   isActive(item.href)
-                    ? 'bg-blue-50 text-blue-600 font-medium shadow-sm'
-                    : 'text-gray-600 hover:bg-blue-50 hover:text-blue-600'
+                    ? 'bg-sand text-navy font-medium shadow-sm'
+                    : 'text-gray-600 hover:bg-sand hover:text-navy'
                 }
               `}
               onClick={() => {
@@ -172,7 +172,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </span>
               <span className="text-sm font-medium">{item.label}</span>
               {isActive(item.href) && (
-                <span className="ml-auto w-1.5 h-6 bg-blue-600 rounded-full"></span>
+                <span className="ml-auto w-1.5 h-6 bg-navy rounded-full"></span>
               )}
             </Link>
           ))}
@@ -199,7 +199,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {!isDesktop && (
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="fixed bottom-6 right-6 z-50 lg:hidden bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-200 active:scale-95"
+          className="fixed bottom-6 right-6 z-50 lg:hidden bg-navy text-white p-4 rounded-full shadow-lg hover:bg-navy-light transition-all duration-200 active:scale-95"
           aria-label="Toggle sidebar"
         >
           <span className="material-symbols-outlined text-2xl">

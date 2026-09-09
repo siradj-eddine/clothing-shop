@@ -113,7 +113,7 @@ export default function CartPage() {
   if (isLoading) {
     return (
       <div className="min-h-[60vh] flex flex-col justify-center items-center gap-4">
-        <div className="w-12 h-12 rounded-full border-3 border-blue-200 border-t-blue-600 animate-spin" />
+        <div className="w-12 h-12 rounded-full border-3 border-sand border-t-navy animate-spin" />
         <p className="text-sm text-gray-500 animate-pulse">Loading your cart...</p>
       </div>
     );
@@ -121,12 +121,12 @@ export default function CartPage() {
 
   if (!cart || cart.items.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center px-4 py-12">
+      <div className="min-h-screen bg-sand flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full text-center">
-          <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
-            <span className="material-symbols-outlined text-7xl text-blue-400">shopping_cart</span>
+          <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-navy flex items-center justify-center">
+            <span className="material-symbols-outlined text-7xl text-camel">shopping_cart</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-navy mb-3">
             {t('cart.emptyCart') || 'Your cart is empty'}
           </h2>
           <p className="text-gray-500 mb-8 max-w-sm mx-auto leading-relaxed">
@@ -135,7 +135,7 @@ export default function CartPage() {
           </p>
           <Link
             href="/product"
-            className="inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-full font-bold text-sm transition-all hover:scale-105 shadow-xl"
+            className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-ivory px-8 py-4 rounded-full font-bold text-sm transition-all hover:scale-105 shadow-xl"
           >
             <span className="material-symbols-outlined text-[20px]">storefront</span>
             {t('cart.continueShopping') || 'Start Shopping'}
@@ -150,7 +150,7 @@ export default function CartPage() {
   const freeShippingProgress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand">
       {/* Mobile Summary Toggle */}
       <div className="lg:hidden sticky top-[72px] z-30 bg-white border-b border-gray-200 shadow-sm">
         <button
@@ -159,11 +159,11 @@ export default function CartPage() {
         >
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-gray-700">receipt_long</span>
-            <span className="font-semibold text-gray-900">Order Summary</span>
+            <span className="font-semibold text-navy">Order Summary</span>
             <span className="text-xs text-gray-500">({cart.total_items} items)</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-bold text-gray-900">{formatDA(subtotal)}</span>
+            <span className="font-bold text-navy">{formatDA(subtotal)}</span>
             <span
               className={`material-symbols-outlined text-lg transition-transform ${
                 isSummaryOpen ? 'rotate-180' : ''
@@ -192,11 +192,11 @@ export default function CartPage() {
               </div>
               <div className="border-t border-gray-200 pt-2 flex justify-between font-bold">
                 <span>Total</span>
-                <span className="text-blue-600">{formatDA(subtotal)}</span>
+                <span className="text-navy">{formatDA(subtotal)}</span>
               </div>
             </div>
             <Link href="/checkout" className="block mt-4">
-              <button className="w-full bg-gray-900 text-white py-3.5 rounded-xl font-bold text-sm hover:bg-gray-800 transition-colors">
+              <button className="w-full bg-camel text-navy py-3.5 rounded-xl font-bold text-sm hover:bg-camel-light transition-colors">
                 Proceed to Checkout
               </button>
             </Link>
@@ -208,7 +208,7 @@ export default function CartPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-6 md:mb-8">
           <div>
-            <h1 className="text-2xl md:text-4xl font-extrabold text-gray-900">Shopping Cart</h1>
+            <h1 className="text-2xl md:text-4xl font-extrabold text-navy">Shopping Cart</h1>
             <p className="text-sm text-gray-500 mt-1">
               {cart.total_items} {cart.total_items === 1 ? 'item' : 'items'}
             </p>
@@ -225,14 +225,14 @@ export default function CartPage() {
         <div className="bg-white rounded-2xl p-4 md:p-5 mb-6 shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-blue-600">local_shipping</span>
-              <span className="text-sm font-semibold text-gray-900">
+              <span className="material-symbols-outlined text-camel-dark">local_shipping</span>
+              <span className="text-sm font-semibold text-navy">
                 {freeShippingLeft === 0 ? (
                   <span className="text-green-600 font-bold">🎉 Free Shipping Unlocked!</span>
                 ) : (
                   <>
-                    Add <span className="text-blue-600">{formatDA(freeShippingLeft)}</span> more for
-                    free shipping
+                    Add <span className="text-navy font-bold">{formatDA(freeShippingLeft)}</span>{' '}
+                    more for free shipping
                   </>
                 )}
               </span>
@@ -246,7 +246,7 @@ export default function CartPage() {
               className={`h-full rounded-full transition-all duration-500 ${
                 freeShippingLeft === 0
                   ? 'bg-green-500'
-                  : 'bg-gradient-to-r from-blue-500 to-indigo-500'
+                  : 'bg-gradient-to-r from-camel-dark to-camel'
               }`}
               style={{ width: `${freeShippingProgress}%` }}
             />
@@ -297,7 +297,7 @@ export default function CartPage() {
                         <div className="min-w-0">
                           <Link
                             href={`/product/${item.product_slug}`}
-                            className="font-bold text-gray-900 hover:text-blue-600 transition-colors line-clamp-1 text-sm md:text-base"
+                            className="font-bold text-navy hover:text-camel-dark transition-colors line-clamp-1 text-sm md:text-base"
                           >
                             {item.product_name}
                           </Link>
@@ -343,7 +343,7 @@ export default function CartPage() {
                               }
                             }}
                             disabled={isLineUpdating}
-                            className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+                            className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-navy hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
                           >
                             <span className="material-symbols-outlined text-lg">
                               {item.quantity === 1 ? 'delete' : 'remove'}
@@ -353,14 +353,14 @@ export default function CartPage() {
                           <button
                             onClick={() => handleUpdateQuantity(item.id, item.quantity + 1, maxQty)}
                             disabled={isLineUpdating || isAtMax}
-                            className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+                            className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-navy hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
                           >
                             <span className="material-symbols-outlined text-lg">add</span>
                           </button>
                         </div>
                         <div className="text-right">
                           <p className="text-xs text-gray-400">Total</p>
-                          <p className="font-bold text-gray-900">{formatDA(itemTotal)}</p>
+                          <p className="font-bold text-navy">{formatDA(itemTotal)}</p>
                         </div>
                       </div>
                     </div>
@@ -371,7 +371,7 @@ export default function CartPage() {
 
             <Link
               href="/product"
-              className="flex items-center gap-2 text-blue-600 hover:text-blue-700 text-sm font-medium mt-2"
+              className="flex items-center gap-2 text-navy hover:text-camel-dark text-sm font-medium mt-2"
             >
               <span className="material-symbols-outlined text-xl">add_shopping_cart</span>
               Add more items
@@ -381,7 +381,7 @@ export default function CartPage() {
           {/* Order Summary - Desktop */}
           <div className="hidden lg:block lg:col-span-5">
             <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 sticky top-24">
-              <h2 className="text-xl font-extrabold text-gray-900 mb-4 pb-4 border-b border-gray-100">
+              <h2 className="text-xl font-extrabold text-navy mb-4 pb-4 border-b border-gray-100">
                 Order Summary
               </h2>
 
@@ -406,7 +406,7 @@ export default function CartPage() {
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 line-clamp-1">
+                        <p className="text-sm font-medium text-navy line-clamp-1">
                           {item.product_name}
                         </p>
                         <p className="text-xs text-gray-500">
@@ -416,7 +416,7 @@ export default function CartPage() {
                         </p>
                         <p className="text-xs text-gray-400">Qty: {item.quantity}</p>
                       </div>
-                      <p className="text-sm font-semibold text-gray-900">{formatDA(itemTotal)}</p>
+                      <p className="text-sm font-semibold text-navy">{formatDA(itemTotal)}</p>
                     </div>
                   );
                 })}
@@ -435,15 +435,15 @@ export default function CartPage() {
 
               <div className="border-t border-gray-200 mt-4 pt-4">
                 <div className="flex justify-between items-baseline mb-4">
-                  <span className="text-lg font-bold text-gray-900">Total</span>
+                  <span className="text-lg font-bold text-navy">Total</span>
                   <div className="text-right">
-                    <p className="text-2xl font-extrabold text-blue-600">{formatDA(subtotal)}</p>
+                    <p className="text-2xl font-extrabold text-navy">{formatDA(subtotal)}</p>
                     <p className="text-xs text-gray-400">Excl. shipping</p>
                   </div>
                 </div>
 
                 <Link href="/checkout">
-                  <button className="w-full py-4 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                  <button className="w-full py-4 bg-camel text-navy font-bold rounded-2xl hover:bg-camel-light transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
                     Proceed to Checkout
                     <span className="material-symbols-outlined text-xl">arrow_forward</span>
                   </button>
@@ -459,13 +459,13 @@ export default function CartPage() {
                   100% Secure & Safe Checkout
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span className="material-symbols-outlined text-blue-600 text-lg">
+                  <span className="material-symbols-outlined text-camel-dark text-lg">
                     local_shipping
                   </span>
                   Fast Delivery to All 58 Wilayas
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span className="material-symbols-outlined text-purple-600 text-lg">cached</span>
+                  <span className="material-symbols-outlined text-camel-dark text-lg">cached</span>
                   30-Day Easy Exchange
                 </div>
               </div>
@@ -479,10 +479,10 @@ export default function CartPage() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xs text-gray-500">Total</p>
-            <p className="text-xl font-extrabold text-gray-900">{formatDA(subtotal)}</p>
+            <p className="text-xl font-extrabold text-navy">{formatDA(subtotal)}</p>
           </div>
           <Link href="/checkout" className="flex-1 max-w-xs">
-            <button className="w-full py-3.5 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-colors shadow-xl flex items-center justify-center gap-2">
+            <button className="w-full py-3.5 bg-camel text-navy font-bold rounded-2xl hover:bg-camel-light transition-colors shadow-xl flex items-center justify-center gap-2">
               Checkout
               <span className="material-symbols-outlined text-xl">arrow_forward</span>
             </button>
@@ -499,7 +499,7 @@ export default function CartPage() {
                 {confirmModal.type === 'clear' ? 'delete_sweep' : 'delete'}
               </span>
             </div>
-            <h3 className="text-lg font-extrabold text-gray-900 text-center mb-2">
+            <h3 className="text-lg font-extrabold text-navy text-center mb-2">
               {confirmModal.type === 'clear' ? 'Clear Your Entire Cart?' : 'Remove This Item?'}
             </h3>
             <p className="text-sm text-gray-500 text-center mb-6">

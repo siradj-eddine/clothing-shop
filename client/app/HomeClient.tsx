@@ -36,141 +36,229 @@ export default function Home({ initialProducts }: HomeClientProps) {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[600px] md:min-h-[700px] flex items-center justify-center overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-black" />
+  const categories = [
+    {
+      slug: 't-shirts',
+      title: 'T-Shirts',
+      description: 'Premium cotton tees',
+      image: '/categories/t-shirts.jpg',
+    },
+    {
+      slug: 'jeans',
+      title: 'Jeans',
+      description: 'Slim and classic fit',
+      image: '/categories/jeans.jpg',
+    },
+    {
+      slug: 'jackets',
+      title: 'Jackets',
+      description: 'Leather and bomber',
+      image: '/categories/jackets.jpg',
+    },
+    {
+      slug: 'hoodies',
+      title: 'Hoodies',
+      description: 'Cozy and stylish',
+      image: '/categories/hoodies.jpg',
+    },
+    {
+      slug: 'shoes',
+      title: 'Shoes',
+      description: 'Sneakers and boots',
+      image: '/categories/shoes.jpg',
+    },
+    {
+      slug: 'accessories',
+      title: 'Accessories',
+      description: 'Watches, belts and more',
+      image: '/categories/accessories.jpg',
+    },
+  ];
 
-        {/* Minimal grid pattern */}
+  const reviews = [
+    {
+      avatar: '/avatars/ahmed.jpg',
+      name: 'Ahmed B.',
+      wilaya: 'Algiers',
+      rating: 5,
+      text: 'Excellent quality t-shirt! The cotton feels premium and the fit is perfect. Delivered to Algiers in just 2 days. Will definitely order again.',
+      product: 'Premium Cotton T-Shirt',
+    },
+    {
+      avatar: '/avatars/karim.jpg',
+      name: 'Karim M.',
+      wilaya: 'Oran',
+      rating: 5,
+      text: 'Jacket is amazing — exactly as pictured. Brothers Shop is now my go-to store for menswear in Algeria.',
+      product: 'Leather Bomber Jacket',
+    },
+    {
+      avatar: '/avatars/said.jpg',
+      name: 'Said R.',
+      wilaya: 'Constantine',
+      rating: 5,
+      text: 'Ordered jeans for my husband and a hoodie for my brother. Both love the quality. Cash on delivery made it super easy.',
+      product: 'Slim Fit Jeans',
+    },
+  ];
+
+  const faqs = [
+    {
+      q: 'How long does shipping take within Algeria?',
+      a: 'Orders are delivered to all 58 wilayas within 24-72 hours via our courier partners. Algiers, Oran, Constantine, and other major cities typically receive orders in 24-48 hours. Remote wilayas may take up to 3 business days.',
+    },
+    {
+      q: 'What payment methods do you accept?',
+      a: 'We accept Cash on Delivery (COD) across all 58 wilayas — the most popular option in Algeria. Pay when your order arrives at your door. No advance payment required.',
+    },
+    {
+      q: 'How do I track my order?',
+      a: 'Once your order ships, you will receive a tracking link via SMS and email. You can also view real-time order status by entering your order number and email on our Order Tracking page.',
+    },
+    {
+      q: 'What is your return and exchange policy?',
+      a: 'We offer a 30-day hassle-free return policy. Items must be unworn, unwashed, and with original tags. We provide free size exchanges — order the wrong size and we will send the correct one at no extra shipping cost.',
+    },
+    {
+      q: 'Do you ship to all 58 wilayas of Algeria?',
+      a: 'Yes, we deliver to every wilaya in Algeria including Adrar, Tindouf, Illizi, and Tamanrasset. Free shipping is available on orders over 10,000 DZD.',
+    },
+    {
+      q: 'How do I find the right size?',
+      a: 'Each product page includes a detailed size guide with measurements in centimeters. If you are between sizes, we recommend ordering one size up. Our customer support team is also happy to help with sizing advice.',
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-ivory text-navy">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-navy text-ivory">
+        {/* Soft, static warm glow — no scattered motion */}
         <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)`,
-            backgroundSize: '40px 40px',
-          }}
+          aria-hidden
+          className="pointer-events-none absolute -top-40 right-[-12%] h-[440px] w-[440px] rounded-full bg-camel/10 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute bottom-[-25%] left-[-12%] h-[400px] w-[400px] rounded-full bg-navy-light/50 blur-3xl"
         />
 
-        <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto py-16 md:py-24 mt-16">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 border border-white/20 text-white text-xs md:text-sm uppercase tracking-widest font-semibold mb-6">
-            <span className="w-1.5 h-1.5 bg-white rounded-full" />
-            New Collection 2026
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 py-24 md:py-36 text-center">
+          <span className="inline-flex items-center gap-3 text-sm font-medium text-camel">
+            <span className="h-px w-8 bg-camel" />
+            New arrivals for 2026
           </span>
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold text-white mb-6 uppercase tracking-tight">
-            {t('hero.title') || 'Elevate Your Style'}
+
+          <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ivory sm:text-6xl md:text-7xl">
+            {t('hero.title') || 'Menswear, tailored for everyday'}
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed border-t border-white/20 pt-6">
+
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ivory/70 md:text-lg">
             {t('hero.subtitle') ||
-              'Premium menswear crafted with unmatched quality. Modern designs for the contemporary man.'}
+              'Premium essentials cut from considered fabrics — modern shapes for the way you actually dress, delivered across Algeria.'}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
             <Link
               href="/product"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors"
+              className="group inline-flex items-center justify-center gap-2 rounded-md bg-camel px-8 py-4 font-semibold text-navy transition-colors hover:bg-camel-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-camel focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
-              {t('hero.button') || 'Shop Collection'}
-              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+              {t('hero.button') || 'Shop the collection'}
+              <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-0.5">
+                arrow_forward
+              </span>
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-white border border-white font-bold uppercase tracking-wider hover:bg-white/10 transition-colors"
+              className="inline-flex items-center justify-center rounded-md border border-ivory/25 px-8 py-4 font-semibold text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory/50 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
-              Our Story
+              Our story
             </Link>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-0 mt-16 md:mt-24 max-w-3xl mx-auto border border-white/20">
-            <div className="text-center p-6 border-r border-white/20">
-              <div className="text-2xl md:text-4xl font-extrabold text-white">58</div>
-              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">
-                Wilayas
-              </div>
+          {/* Trust signals — hairline separated, not boxed */}
+          <dl className="mx-auto mt-14 flex max-w-lg items-center justify-center divide-x divide-ivory/15">
+            <div className="px-6 text-center sm:px-8">
+              <dd className="font-serif text-3xl text-ivory md:text-4xl">58</dd>
+              <dt className="mt-1 text-xs text-ivory/50">Wilayas covered</dt>
             </div>
-            <div className="text-center p-6 border-r border-white/20">
-              <div className="text-2xl md:text-4xl font-extrabold text-white">10K+</div>
-              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">
-                Customers
-              </div>
+            <div className="px-6 text-center sm:px-8">
+              <dd className="font-serif text-3xl text-ivory md:text-4xl">10K+</dd>
+              <dt className="mt-1 text-xs text-ivory/50">Happy customers</dt>
             </div>
-            <div className="text-center p-6">
-              <div className="text-2xl md:text-4xl font-extrabold text-white">24h</div>
-              <div className="text-xs md:text-sm text-gray-400 mt-2 uppercase tracking-widest">
-                Delivery
-              </div>
+            <div className="px-6 text-center sm:px-8">
+              <dd className="font-serif text-3xl text-ivory md:text-4xl">24h</dd>
+              <dt className="mt-1 text-xs text-ivory/50">Fast delivery</dt>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
       {/* Featured Products */}
-      <section className="py-12 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 md:mb-16 gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-14">
           <div>
-            <span className="inline-block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">
-              Best Sellers
+            <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
+              <span className="h-px w-8 bg-camel" />
+              Handpicked this season
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-tight">
-              {t('homepage.featuredProducts') || 'Featured Products'}
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+              {t('homepage.featuredProducts') || 'Featured pieces'}
             </h2>
           </div>
           <Link
             href="/product"
-            className="hidden sm:inline-flex items-center gap-2 px-6 py-3 border border-black bg-white text-black font-semibold text-sm hover:bg-black hover:text-white transition-colors uppercase tracking-wider group"
+            className="group hidden items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-camel-dark sm:inline-flex"
           >
-            {t('homepage.viewAll') || 'View All'}
-            <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
+            {t('homepage.viewAll') || 'View all'}
+            <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
               arrow_forward
             </span>
           </Link>
         </div>
 
         {featuredProducts.length === 0 ? (
-          <div className="text-center py-16 border border-gray-200">
-            <span className="material-symbols-outlined text-6xl text-gray-300 mb-4 block">
+          <div className="rounded-lg border border-outline bg-white py-16 text-center">
+            <span className="material-symbols-outlined mb-4 block text-6xl text-camel/40">
               shopping_bag
             </span>
-            <p className="text-gray-500 uppercase tracking-widest text-sm font-semibold">
-              No products available yet.
-            </p>
+            <p className="text-sm font-medium text-muted">No products available yet.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0 border-t border-l border-gray-200">
-            {featuredProducts.map((product, index) => (
+          <div className="grid grid-cols-2 border-l border-t border-outline md:grid-cols-3 lg:grid-cols-4">
+            {featuredProducts.map((product) => (
               <div
                 key={product.id}
-                className="group relative bg-white border-b border-r border-gray-200 hover:border-black transition-colors"
-                style={{ animationDelay: `${index * 50}ms` }}
+                className="group relative border-b border-r border-outline bg-white transition-colors hover:border-camel"
               >
                 <Link
                   href={`/product/${product.slug}`}
-                  className="block relative aspect-[3/4] overflow-hidden bg-gray-50"
+                  className="relative block aspect-[3/4] overflow-hidden bg-sand"
                 >
                   {product.main_image_url ? (
                     <Image
                       src={product.main_image_url}
                       alt={product.name}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400">
+                    <div className="flex h-full w-full items-center justify-center text-camel/40">
                       <span className="material-symbols-outlined text-5xl">
                         image_not_supported
                       </span>
                     </div>
                   )}
 
-                  {/* Badges */}
-                  <div className="absolute top-0 left-0 flex flex-col">
+                  {/* Badge */}
+                  <div className="absolute left-3 top-3">
                     {product.stock === 0 ? (
-                      <span className="bg-black text-white text-[10px] sm:text-xs px-3 py-1.5 font-bold uppercase tracking-widest">
+                      <span className="rounded-sm bg-navy px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ivory sm:text-xs">
                         {t('products.soldOut') || 'Sold Out'}
                       </span>
                     ) : product.stock < 10 ? (
-                      <span className="bg-white border-b border-r border-black text-black text-[10px] sm:text-xs px-3 py-1.5 font-bold uppercase tracking-widest">
+                      <span className="rounded-sm bg-camel px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-navy sm:text-xs">
                         {t('products.lowStock') || 'Low Stock'}
                       </span>
                     ) : null}
@@ -178,23 +266,23 @@ export default function Home({ initialProducts }: HomeClientProps) {
 
                   {/* Quick add overlay */}
                   {product.stock > 0 && (
-                    <div className="absolute inset-x-0 bottom-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 translate-y-0 sm:translate-y-4 sm:group-hover:translate-y-0 transition-all duration-300 z-20">
+                    <div className="absolute inset-x-0 bottom-0 z-20 translate-y-0 opacity-100 transition-all duration-300 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
                       <button
                         onClick={(e) => {
                           e.preventDefault();
                           handleQuickAdd(product);
                         }}
                         disabled={addingId === product.id}
-                        className="w-full py-3.5 px-4 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 bg-black text-white hover:bg-gray-900 active:scale-95 transition-all"
+                        className="flex w-full items-center justify-center gap-2 bg-navy py-3.5 px-4 text-xs font-semibold uppercase tracking-wide text-ivory transition-all hover:bg-navy-light active:scale-[0.98] sm:text-sm"
                       >
                         {addingId === product.id ? (
-                          <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-ivory border-t-transparent" />
                         ) : (
                           <>
                             <span className="material-symbols-outlined text-[16px] sm:text-[18px]">
                               shopping_bag
                             </span>
-                            <span className="hidden sm:inline">Quick Add</span>
+                            <span className="hidden sm:inline">Quick add</span>
                           </>
                         )}
                       </button>
@@ -204,26 +292,27 @@ export default function Home({ initialProducts }: HomeClientProps) {
 
                 <div className="p-4 sm:p-5">
                   <Link href={`/product/${product.slug}`}>
-                    <h3 className="font-bold text-gray-900 mb-1 hover:underline transition-colors line-clamp-1 text-sm sm:text-base">
+                    <h3 className="mb-1 line-clamp-1 text-sm font-semibold text-navy transition-colors hover:text-camel-dark sm:text-base">
                       {product.name}
                     </h3>
                   </Link>
                   {product.category_name && (
-                    <p className="text-[11px] sm:text-xs text-gray-500 mb-2 uppercase tracking-wider font-medium">
+                    <p className="mb-2 text-[11px] font-medium text-muted sm:text-xs">
                       {product.category_name}
                     </p>
                   )}
-                  <div className="flex justify-between items-center mt-2 sm:mt-3">
-                    <span className="text-base sm:text-lg font-extrabold text-black">
+                  <div className="mt-2 flex items-center justify-between sm:mt-3">
+                    <span className="text-base font-semibold text-navy sm:text-lg">
                       {formatDA(product.price)}
                     </span>
                     <button
                       onClick={() => handleQuickAdd(product)}
                       disabled={product.stock === 0 || addingId === product.id}
-                      className={`sm:hidden p-2 transition-all ${
+                      aria-label={`Add ${product.name} to cart`}
+                      className={`rounded-md p-2 transition-all sm:hidden ${
                         product.stock === 0
-                          ? 'bg-gray-100 text-gray-400'
-                          : 'bg-black text-white active:scale-95'
+                          ? 'bg-sand text-muted'
+                          : 'bg-navy text-ivory active:scale-95'
                       }`}
                     >
                       <span className="material-symbols-outlined text-[18px]">add</span>
@@ -235,207 +324,144 @@ export default function Home({ initialProducts }: HomeClientProps) {
           </div>
         )}
 
-        <div className="text-center mt-10 sm:hidden">
+        <div className="mt-10 text-center sm:hidden">
           <Link
             href="/product"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-black text-white font-semibold text-sm uppercase tracking-wider"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-navy px-6 py-3 text-sm font-semibold text-ivory"
           >
-            {t('homepage.viewAll') || 'View All Products'}
+            {t('homepage.viewAll') || 'View all products'}
             <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
           </Link>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-12 md:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10 md:mb-16">
-            <span className="inline-block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">
-              Why Choose Us
+      {/* Why shop with us */}
+      <section className="bg-sand">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+          <div className="mb-10 max-w-2xl md:mb-14">
+            <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
+              <span className="h-px w-8 bg-camel" />
+              Our promise
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-tight">
-              The Brothers Shop Promise
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+              Considered from thread to doorstep
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-0 border border-gray-200">
-            <div className="p-8 md:p-10 border-b sm:border-r border-gray-200 md:border-b-0">
-              <div className="w-14 h-14 bg-black flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-white text-[28px]">
+          <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-outline bg-white sm:grid-cols-2 md:grid-cols-3">
+            <div className="border-b border-outline p-8 sm:border-r md:p-10 md:border-b-0">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
+                <span className="material-symbols-outlined text-[28px] text-camel">
                   local_shipping
                 </span>
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
-                Fast Delivery
-              </h3>
-              <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+              <h3 className="mb-3 font-serif text-xl font-semibold text-navy">Fast delivery</h3>
+              <p className="text-sm leading-relaxed text-muted md:text-base">
                 Free shipping on orders over 10,000 DZD. Delivered to all 58 wilayas within 24-72h.
               </p>
             </div>
 
-            <div className="p-8 md:p-10 border-b md:border-b-0 md:border-r border-gray-200">
-              <div className="w-14 h-14 bg-black flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-white text-[28px]">verified</span>
+            <div className="border-b border-outline p-8 md:border-r md:p-10 md:border-b-0">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
+                <span className="material-symbols-outlined text-[28px] text-camel">verified</span>
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
-                Premium Quality
-              </h3>
-              <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                100% authentic menswear crafted with the finest materials for lasting durability.
+              <h3 className="mb-3 font-serif text-xl font-semibold text-navy">Premium quality</h3>
+              <p className="text-sm leading-relaxed text-muted md:text-base">
+                Authentic menswear crafted with the finest materials, made to last well beyond the
+                season.
               </p>
             </div>
 
-            <div className="p-8 md:p-10 sm:col-span-2 md:col-span-1">
-              <div className="w-14 h-14 bg-black flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-white text-[28px]">cached</span>
+            <div className="p-8 sm:col-span-2 md:col-span-1 md:p-10">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
+                <span className="material-symbols-outlined text-[28px] text-camel">cached</span>
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 uppercase tracking-wide">
-                Easy Returns
-              </h3>
-              <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                30-day hassle-free exchange policy. Shop with complete confidence.
+              <h3 className="mb-3 font-serif text-xl font-semibold text-navy">Easy returns</h3>
+              <p className="text-sm leading-relaxed text-muted md:text-base">
+                A 30-day, no-questions exchange policy. Shop with complete confidence.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section className="py-12 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10 md:mb-14">
-            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
-              Shop by Category
-            </span>
-            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900">Find Your Style</h2>
-            <p className="text-sm md:text-base text-gray-600 mt-3 max-w-2xl mx-auto">
-              Browse our curated collection of premium men&apos;s clothing, organized by category.
-            </p>
-          </div>
+      {/* Shop by category */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="mb-10 max-w-2xl md:mb-14">
+          <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
+            <span className="h-px w-8 bg-camel" />
+            Shop by category
+          </span>
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+            Find your style
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+            Browse a curated collection of premium men&apos;s clothing, organized by category.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-            {[
-              {
-                slug: 't-shirts',
-                title: 'T-Shirts',
-                description: 'Premium cotton tees',
-                image: '/categories/t-shirts.jpg',
-              },
-              {
-                slug: 'jeans',
-                title: 'Jeans',
-                description: 'Slim and classic fit',
-                image: '/categories/jeans.jpg',
-              },
-              {
-                slug: 'jackets',
-                title: 'Jackets',
-                description: 'Leather and bomber',
-                image: '/categories/jackets.jpg',
-              },
-              {
-                slug: 'hoodies',
-                title: 'Hoodies',
-                description: 'Cozy and stylish',
-                image: '/categories/hoodies.jpg',
-              },
-              {
-                slug: 'shoes',
-                title: 'Shoes',
-                description: 'Sneakers and boots',
-                image: '/categories/shoes.jpg',
-              },
-              {
-                slug: 'accessories',
-                title: 'Accessories',
-                description: 'Watches, belts and more',
-                image: '/categories/accessories.jpg',
-              },
-            ].map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/product?category=${cat.slug}`}
-                className="group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100"
-              >
-                <Image
-                  src={cat.image}
-                  alt={`${cat.title} - Brothers Shop Algeria`}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 text-white">
-                  <h3 className="text-lg md:text-2xl font-extrabold mb-1">{cat.title}</h3>
-                  <p className="text-xs md:text-sm text-gray-200">{cat.description}</p>
-                </div>
-                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="material-symbols-outlined text-gray-900 text-lg">
-                    arrow_forward
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+          {categories.map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/product?category=${cat.slug}`}
+              className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
+            >
+              <Image
+                src={cat.image}
+                alt={`${cat.title} - Brothers Shop Algeria`}
+                fill
+                sizes="(max-width: 768px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 text-ivory md:p-6">
+                <h3 className="font-serif text-lg font-semibold md:text-2xl">{cat.title}</h3>
+                <p className="text-xs text-ivory/80 md:text-sm">{cat.description}</p>
+              </div>
+              <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                <span className="material-symbols-outlined text-lg text-navy">arrow_forward</span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Customer Reviews Section */}
-      <section className="py-12 md:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10 md:mb-14">
-            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
-              Customer Reviews
+      {/* Customer reviews */}
+      <section className="bg-sand">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+          <div className="mb-10 max-w-2xl md:mb-14">
+            <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
+              <span className="h-px w-8 bg-camel" />
+              Customer reviews
             </span>
-            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900">
-              What Our Customers Say
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+              Worn and trusted across Algeria
             </h2>
-            <div className="flex items-center justify-center gap-2 mt-3">
+            <div className="mt-4 flex items-center gap-2">
               <div className="flex">
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <span key={s} className="material-symbols-outlined text-yellow-400 text-2xl">
+                  <span
+                    key={s}
+                    className="material-symbols-outlined text-[22px] text-camel is-filled"
+                  >
                     star
                   </span>
                 ))}
               </div>
-              <span className="text-sm md:text-base font-bold text-gray-900">4.9/5</span>
-              <span className="text-xs md:text-sm text-gray-500">from 3 reviews</span>
+              <span className="text-sm font-semibold text-navy md:text-base">4.9 / 5</span>
+              <span className="text-xs text-muted md:text-sm">from 3 reviews</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            {[
-              {
-                avatar: '/avatars/ahmed.jpg',
-                name: 'Ahmed B.',
-                wilaya: 'Algiers',
-                rating: 5,
-                text: 'Excellent quality t-shirt! The cotton feels premium and the fit is perfect. Delivered to Algiers in just 2 days. Will definitely order again.',
-                product: 'Premium Cotton T-Shirt',
-              },
-              {
-                avatar: '/avatars/karim.jpg',
-                name: 'Karim M.',
-                wilaya: 'Oran',
-                rating: 5,
-                text: 'Jacket is amazing — exactly as pictured. Brother Shop is now my go-to store for menswear in Algeria.',
-                product: 'Leather Bomber Jacket',
-              },
-              {
-                avatar: '/avatars/said.jpg',
-                name: 'Said R.',
-                wilaya: 'Constantine',
-                rating: 5,
-                text: 'Ordered jeans for my husband and a hoodie for my brother. Both love the quality. Cash on delivery made it super easy.',
-                product: 'Slim Fit Jeans',
-              },
-            ].map((review, i) => (
-              <div
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+            {reviews.map((review, i) => (
+              <figure
                 key={i}
-                className="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100"
+                className="flex flex-col rounded-xl border border-outline bg-white p-6 md:p-8"
               >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0">
+                <div className="mb-4 flex items-center gap-4">
+                  <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-full">
                     <Image
                       src={review.avatar}
                       alt={review.name}
@@ -444,111 +470,95 @@ export default function Home({ initialProducts }: HomeClientProps) {
                       className="object-cover"
                     />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-gray-900 text-sm md:text-base">{review.name}</h4>
-                    <p className="text-xs text-gray-500">{review.wilaya}, Algeria</p>
-                  </div>
+                  <figcaption className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-navy md:text-base">{review.name}</p>
+                    <p className="text-xs text-muted">{review.wilaya}, Algeria</p>
+                  </figcaption>
                   <div className="flex">
                     {Array.from({ length: review.rating }).map((_, idx) => (
-                      <span key={idx} className="material-symbols-outlined text-yellow-400 text-lg">
+                      <span
+                        key={idx}
+                        className="material-symbols-outlined text-lg text-camel is-filled"
+                      >
                         star
                       </span>
                     ))}
                   </div>
                 </div>
-                <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-3">
+                <blockquote className="mb-3 text-sm leading-relaxed text-navy/80 md:text-base">
                   &ldquo;{review.text}&rdquo;
-                </p>
-                <p className="text-xs text-blue-600 font-semibold">— {review.product}</p>
-              </div>
+                </blockquote>
+                <p className="mt-auto text-xs font-semibold text-camel-dark">— {review.product}</p>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-12 md:py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10 md:mb-14">
-            <span className="inline-block text-xs uppercase tracking-widest font-bold text-blue-600 mb-2">
-              Frequently Asked Questions
-            </span>
-            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900">
-              Everything You Need to Know
-            </h2>
-            <p className="text-sm md:text-base text-gray-600 mt-3 max-w-2xl mx-auto">
-              Common questions about ordering, shipping, and returns at Brothers Shop Algeria.
-            </p>
-          </div>
-
-          <div className="space-y-3 md:space-y-4">
-            {[
-              {
-                q: 'How long does shipping take within Algeria?',
-                a: 'Orders are delivered to all 58 wilayas within 24-72 hours via our courier partners. Algiers, Oran, Constantine, and other major cities typically receive orders in 24-48 hours. Remote wilayas may take up to 3 business days.',
-              },
-              {
-                q: 'What payment methods do you accept?',
-                a: 'We accept Cash on Delivery (COD) across all 58 wilayas — the most popular option in Algeria. Pay when your order arrives at your door. No advance payment required.',
-              },
-              {
-                q: 'How do I track my order?',
-                a: 'Once your order ships, you will receive a tracking link via SMS and email. You can also view real-time order status by entering your order number and email on our Order Tracking page.',
-              },
-              {
-                q: 'What is your return and exchange policy?',
-                a: 'We offer a 30-day hassle-free return policy. Items must be unworn, unwashed, and with original tags. We provide free size exchanges — order the wrong size and we will send the correct one at no extra shipping cost.',
-              },
-              {
-                q: 'Do you ship to all 58 wilayas of Algeria?',
-                a: 'Yes, we deliver to every wilaya in Algeria including Adrar, Tindouf, Illizi, and Tamanrasset. Free shipping is available on orders over 10,000 DZD.',
-              },
-              {
-                q: 'How do I find the right size?',
-                a: 'Each product page includes a detailed size guide with measurements in centimeters. If you are between sizes, we recommend ordering one size up. Our customer support team is also happy to help with sizing advice.',
-              },
-            ].map((faq, index) => (
-              <details
-                key={index}
-                className="group bg-gray-50 hover:bg-gray-100 rounded-2xl border border-gray-200 transition-colors"
-              >
-                <summary className="flex items-center justify-between gap-4 p-4 md:p-6 cursor-pointer list-none">
-                  <h3 className="text-sm md:text-base font-bold text-gray-900 flex-1">{faq.q}</h3>
-                  <span className="material-symbols-outlined text-gray-500 group-open:rotate-180 transition-transform shrink-0">
-                    expand_more
-                  </span>
-                </summary>
-                <div className="px-4 md:px-6 pb-4 md:pb-6 text-sm md:text-base text-gray-700 leading-relaxed">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEO Content Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-4 md:mb-6">
-            Premium Men&apos;s Clothing Store in Algeria
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="mb-10 max-w-2xl md:mb-14">
+          <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
+            <span className="h-px w-8 bg-camel" />
+            Questions, answered
+          </span>
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+            Everything you need to know
           </h2>
-          <div className="space-y-4 text-sm md:text-base text-blue-100 leading-relaxed">
+          <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+            Common questions about ordering, shipping, and returns at Brothers Shop Algeria.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {faqs.map((faq, index) => (
+            <details
+              key={index}
+              className="group rounded-lg border border-outline bg-white transition-colors open:border-camel/60"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 md:p-6">
+                <h3 className="flex-1 text-sm font-semibold text-navy md:text-base">{faq.q}</h3>
+                <span className="material-symbols-outlined shrink-0 text-camel-dark transition-transform group-open:rotate-180">
+                  expand_more
+                </span>
+              </summary>
+              <div className="px-4 pb-4 text-sm leading-relaxed text-muted md:px-6 md:pb-6 md:text-base">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Closing / SEO — dark bookend */}
+      <section className="bg-navy text-ivory">
+        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-20">
+          <span className="inline-flex items-center gap-3 text-sm font-medium text-camel">
+            <span className="h-px w-8 bg-camel" />
+            About Brothers Shop
+          </span>
+          <h2 className="mt-4 font-serif text-2xl font-semibold tracking-tight md:text-4xl">
+            Premium men&apos;s clothing, made for Algeria
+          </h2>
+          <div className="mt-6 space-y-4 text-sm leading-relaxed text-ivory/70 md:text-base">
             <p>
               Brothers Shop is Algeria&apos;s trusted online destination for premium men&apos;s
               clothing. We curate a modern collection of{' '}
-              <strong className="text-white">t-shirts, jeans, jackets, hoodies, and shoes</strong>{' '}
+              <strong className="font-semibold text-camel">
+                t-shirts, jeans, jackets, hoodies, and shoes
+              </strong>{' '}
               from international and local brands, designed for the contemporary Algerian man.
             </p>
             <p>
               Based in Constantine and shipping nationwide, we have served over{' '}
-              <strong className="text-white">10,000+ customers</strong> across all 58 wilayas. Our
-              commitment to quality, fast delivery, and customer satisfaction has made us one of the
-              most reliable men&apos;s fashion e-commerce stores in Algeria.
+              <strong className="font-semibold text-camel">10,000+ customers</strong> across all 58
+              wilayas. Our commitment to quality, fast delivery, and customer satisfaction has made
+              us one of the most reliable men&apos;s fashion stores in Algeria.
             </p>
             <p>
-              Shop with confidence: <strong className="text-white">cash on delivery</strong>, free
-              returns, secure checkout, and 24/7 customer support in Arabic, French, and English.
+              Shop with confidence:{' '}
+              <strong className="font-semibold text-camel">cash on delivery</strong>, free returns,
+              secure checkout, and support in Arabic, French, and English.
             </p>
           </div>
         </div>

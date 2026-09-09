@@ -143,7 +143,7 @@ export default function AdminOrdersPage() {
       case 'pending':
         return 'bg-yellow-100 text-yellow-800';
       case 'paid':
-        return 'bg-blue-500 text-white';
+        return 'bg-navy text-white';
       case 'delivered':
         return 'bg-green-100 text-green-800';
       case 'cancelled':
@@ -214,7 +214,7 @@ export default function AdminOrdersPage() {
         </button>
         <button
           onClick={() => setFilterStatus('paid')}
-          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${filterStatus === 'paid' ? 'bg-blue-500 text-white' : 'bg-surface text-blue-700 border border-blue-300 hover:bg-blue-50'}`}
+          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${filterStatus === 'paid' ? 'bg-navy text-white' : 'bg-surface text-navy border border-navy/30 hover:bg-sand'}`}
         >
           {t('admin.paid')} ({paidCount})
         </button>
@@ -237,7 +237,7 @@ export default function AdminOrdersPage() {
         {filteredOrders.map((order) => (
           <div key={order.id} className="bg-white rounded-xl border border-gray-200 p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="font-bold text-gray-900">#{order.id}</span>
+              <span className="font-bold text-navy">#{order.id}</span>
               <span
                 className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(order.status)}`}
               >
@@ -249,13 +249,13 @@ export default function AdminOrdersPage() {
               {new Date(order.created_at).toLocaleDateString()}
             </p>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-gray-900">
+              <span className="text-sm font-bold text-navy">
                 {formatDA(parseFloat(order.total))}
               </span>
               <div className="flex gap-1">
                 <button
                   onClick={() => fetchOrderDetails(order.id)}
-                  className="min-w-[36px] min-h-[36px] p-1.5 text-blue-600 bg-blue-50 rounded-md hover:bg-blue-100 transition-colors flex items-center justify-center"
+                  className="min-w-[36px] min-h-[36px] p-1.5 text-navy bg-sand rounded-md hover:bg-outline transition-colors flex items-center justify-center"
                 >
                   <span className="material-symbols-outlined text-[18px]">visibility</span>
                 </button>
@@ -364,7 +364,7 @@ export default function AdminOrdersPage() {
                     <div className="flex justify-end gap-2">
                       <button
                         onClick={() => fetchOrderDetails(order.id)}
-                        className="px-3 py-1 text-sm bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+                        className="px-3 py-1 text-sm bg-navy text-white rounded-lg hover:bg-navy-light transition-colors"
                       >
                         {t('admin.view')}
                       </button>

@@ -255,7 +255,7 @@ export default function AdminDashboardPage() {
                         : order.status === 'paid'
                           ? 'bg-green-100 text-green-800'
                           : order.status === 'shipped'
-                            ? 'bg-blue-100 text-blue-800'
+                            ? 'bg-navy/10 text-navy'
                             : order.status === 'delivered'
                               ? 'bg-green-100 text-green-800'
                               : 'bg-gray-100 text-gray-800'

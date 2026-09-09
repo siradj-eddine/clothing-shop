@@ -42,13 +42,13 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-gray-900 text-white mt-auto">
+    <footer className="w-full bg-navy text-ivory mt-auto">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 py-10 md:py-16">
         {/* Mobile Accordion Footer */}
         <div className="lg:hidden space-y-2">
           {footerSections.map((section) => (
-            <div key={section.id} className="border-b border-gray-800">
+            <div key={section.id} className="border-b border-ivory/10">
               <button
                 onClick={() => toggleSection(section.id)}
                 className="w-full flex items-center justify-between py-4 text-left"
@@ -71,7 +71,7 @@ export default function Footer() {
                   <div className="flex gap-4">
                     <a
                       href="https://www.facebook.com/BrothersShopAlgeria"
-                      className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition-colors"
+                      className="w-10 h-10 rounded-full bg-ivory/10 flex items-center justify-center hover:bg-camel hover:text-navy transition-colors"
                       aria-label="Facebook"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -82,7 +82,7 @@ export default function Footer() {
                     </a>
                     <a
                       href="https://www.instagram.com/BrothersShopAlgeria"
-                      className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition-colors"
+                      className="w-10 h-10 rounded-full bg-ivory/10 flex items-center justify-center hover:bg-camel hover:text-navy transition-colors"
                       aria-label="Instagram"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -98,7 +98,7 @@ export default function Footer() {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="text-sm text-gray-400 hover:text-white transition-colors"
+                        className="text-sm text-ivory/70 hover:text-camel transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -111,7 +111,7 @@ export default function Footer() {
         </div>
 
         {/* Desktop Grid Footer */}
-        <div className="hidden lg:grid grid-cols-4 gap-8 pb-10 border-b border-gray-800">
+        <div className="hidden lg:grid grid-cols-4 gap-8 pb-10 border-b border-ivory/10">
           {/* Brand */}
           <div className="col-span-1">
             <Image
@@ -121,13 +121,13 @@ export default function Footer() {
               height={48}
               className="h-12 w-auto mb-4"
             />
-            <p className="text-sm text-gray-400 leading-relaxed mb-4">
+            <p className="text-sm text-ivory/70 leading-relaxed mb-4">
               Premium menswear crafted with the finest materials for the modern Algerian man.
             </p>
             <div className="flex gap-3">
               <a
                 href="https://www.facebook.com/BrothersShopAlgeria"
-                className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition-colors"
+                className="w-9 h-9 rounded-full bg-ivory/10 flex items-center justify-center hover:bg-camel hover:text-navy transition-colors"
                 aria-label="Facebook"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -138,7 +138,7 @@ export default function Footer() {
               </a>
               <a
                 href="https://www.instagram.com/BrothersShopAlgeria"
-                className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 transition-colors"
+                className="w-9 h-9 rounded-full bg-ivory/10 flex items-center justify-center hover:bg-camel hover:text-navy transition-colors"
                 aria-label="Instagram"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -156,25 +156,25 @@ export default function Footer() {
             <div className="space-y-3">
               <Link
                 href="/shipping-returns"
-                className="block text-sm text-gray-400 hover:text-white transition-colors"
+                className="block text-sm text-ivory/70 hover:text-camel transition-colors"
               >
                 Shipping & Returns
               </Link>
               <Link
                 href="/size-guide"
-                className="block text-sm text-gray-400 hover:text-white transition-colors"
+                className="block text-sm text-ivory/70 hover:text-camel transition-colors"
               >
                 Size Guide
               </Link>
               <Link
                 href="/contact"
-                className="block text-sm text-gray-400 hover:text-white transition-colors"
+                className="block text-sm text-ivory/70 hover:text-camel transition-colors"
               >
                 Contact Us
               </Link>
               <Link
                 href="/faqs"
-                className="block text-sm text-gray-400 hover:text-white transition-colors"
+                className="block text-sm text-ivory/70 hover:text-camel transition-colors"
               >
                 FAQs
               </Link>
@@ -187,13 +187,13 @@ export default function Footer() {
             <div className="space-y-3">
               <Link
                 href="/about"
-                className="block text-sm text-gray-400 hover:text-white transition-colors"
+                className="block text-sm text-ivory/70 hover:text-camel transition-colors"
               >
                 About Us
               </Link>
               <Link
                 href="/privacy"
-                className="block text-sm text-gray-400 hover:text-white transition-colors"
+                className="block text-sm text-ivory/70 hover:text-camel transition-colors"
               >
                 Privacy Policy
               </Link>
@@ -204,11 +204,11 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider mb-4">Contact</h3>
             <div className="space-y-3">
-              <p className="text-sm text-gray-400 flex items-center gap-2">
+              <p className="text-sm text-ivory/70 flex items-center gap-2">
                 <span className="material-symbols-outlined text-base">mail</span>
                 siradjboulemaiz@gmail.com
               </p>
-              <p className="text-sm text-gray-400 flex items-center gap-2">
+              <p className="text-sm text-ivory/70 flex items-center gap-2">
                 <span className="material-symbols-outlined text-base">location_on</span>
                 Constantine, Algeria
               </p>
@@ -218,7 +218,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="pt-6 md:pt-8 text-center">
-          <p className="text-xs md:text-sm text-gray-500">
+          <p className="text-xs md:text-sm text-ivory/50">
             © {currentYear} Brothers Shop. All rights reserved.
           </p>
         </div>

@@ -39,7 +39,7 @@ export default function AboutPage() {
             <span className="text-primary font-semibold uppercase tracking-wider text-sm">
               {t('about.storyTitle')}
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy mt-2 mb-6">
               {t('about.storyTitle')}
             </h2>
             <div className="space-y-4 text-gray-600 leading-relaxed">
@@ -81,7 +81,7 @@ export default function AboutPage() {
               <span className="text-primary font-semibold uppercase tracking-wider text-sm">
                 {t('about.visitUs')}
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-navy mt-2 mb-6">
                 {t('about.location')}
               </h2>
               <div className="space-y-4 text-gray-600">
@@ -109,7 +109,7 @@ export default function AboutPage() {
           <span className="text-primary font-semibold uppercase tracking-wider text-sm">
             {t('about.valuesTitle')}
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-navy mt-2 mb-4">
             {t('about.valuesTitle')}
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto">
@@ -124,7 +124,7 @@ export default function AboutPage() {
                 star
               </span>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">{t('about.valueQuality')}</h3>
+            <h3 className="text-xl font-bold text-navy mb-3">{t('about.valueQuality')}</h3>
             <p className="text-gray-500">{t('about.valueQualityText')}</p>
           </div>
 
@@ -134,7 +134,7 @@ export default function AboutPage() {
                 payments
               </span>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">{t('about.valuePrice')}</h3>
+            <h3 className="text-xl font-bold text-navy mb-3">{t('about.valuePrice')}</h3>
             <p className="text-gray-500">{t('about.valuePriceText')}</p>
           </div>
 
@@ -144,7 +144,7 @@ export default function AboutPage() {
                 support_agent
               </span>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">{t('about.valueService')}</h3>
+            <h3 className="text-xl font-bold text-navy mb-3">{t('about.valueService')}</h3>
             <p className="text-gray-500">{t('about.valueServiceText')}</p>
           </div>
         </div>
@@ -173,7 +173,7 @@ export default function AboutPage() {
       {/* Call to Action */}
       <section className="py-20 px-4 text-center">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t('hero.title')}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4">{t('hero.title')}</h2>
           <p className="text-gray-500 mb-8 text-lg">{t('hero.subtitle')}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

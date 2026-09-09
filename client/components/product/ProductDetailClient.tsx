@@ -49,17 +49,17 @@ export default function ProductDetailClient({
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-32 lg:pb-16">
+    <div className="min-h-screen bg-sand pb-32 lg:pb-16">
       {/* Breadcrumb Bar - Mobile Simplified */}
       <div className="bg-white border-b border-gray-200 sticky top-[72px] z-10">
         <div className="max-w-7xl mx-auto px-4 py-2.5">
           <div className="flex items-center gap-1.5 text-xs text-gray-500 overflow-x-auto whitespace-nowrap">
-            <Link href="/" className="hover:text-gray-900 flex items-center gap-1 flex-shrink-0">
+            <Link href="/" className="hover:text-navy flex items-center gap-1 flex-shrink-0">
               <span className="material-symbols-outlined text-sm">home</span>
               <span className="hidden sm:inline">Home</span>
             </Link>
             <span className="text-gray-300">/</span>
-            <Link href="/product" className="hover:text-gray-900 flex-shrink-0">
+            <Link href="/product" className="hover:text-navy flex-shrink-0">
               Shop
             </Link>
             {product.category_name && (
@@ -69,7 +69,7 @@ export default function ProductDetailClient({
               </>
             )}
             <span className="text-gray-300">/</span>
-            <span className="text-gray-900 font-medium truncate max-w-[120px] sm:max-w-xs">
+            <span className="text-navy font-medium truncate max-w-[120px] sm:max-w-xs">
               {product.name}
             </span>
           </div>
@@ -91,20 +91,20 @@ export default function ProductDetailClient({
               <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
                 {/* Category Pill */}
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-navy bg-sand px-2.5 py-1 rounded-full">
                     {product.category_name || 'Men Collection'}
                   </span>
                   <span className="text-[10px] text-gray-400 font-mono">SKU #{product.id}</span>
                 </div>
 
                 {/* Product Title */}
-                <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3 leading-tight">
+                <h1 className="text-2xl md:text-3xl font-extrabold text-navy mb-3 leading-tight">
                   {product.name}
                 </h1>
 
                 {/* Price & Stock */}
                 <div className="flex items-baseline gap-3 mb-4 pb-4 border-b border-gray-100">
-                  <span className="text-2xl md:text-3xl font-extrabold text-blue-600">
+                  <span className="text-2xl md:text-3xl font-extrabold text-navy">
                     {formatDA(product.price)}
                   </span>
                   {product.stock > 0 ? (
@@ -148,13 +148,13 @@ export default function ProductDetailClient({
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id as any)}
                       className={`pb-2 text-xs font-bold uppercase tracking-wider transition-colors relative flex items-center gap-1.5 ${
-                        activeTab === tab.id ? 'text-blue-600' : 'text-gray-500 hover:text-gray-900'
+                        activeTab === tab.id ? 'text-navy' : 'text-gray-500 hover:text-navy'
                       }`}
                     >
                       <span className="material-symbols-outlined text-sm">{tab.icon}</span>
                       {tab.label}
                       {activeTab === tab.id && (
-                        <span className="absolute bottom-0 inset-x-0 h-0.5 bg-blue-600 rounded-full" />
+                        <span className="absolute bottom-0 inset-x-0 h-0.5 bg-camel rounded-full" />
                       )}
                     </button>
                   ))}
@@ -164,19 +164,19 @@ export default function ProductDetailClient({
                   {activeTab === 'details' && (
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-blue-600 text-sm mt-0.5">
+                        <span className="material-symbols-outlined text-camel-dark text-sm mt-0.5">
                           check
                         </span>
                         <span>Premium tailored fit designed for modern comfort</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-blue-600 text-sm mt-0.5">
+                        <span className="material-symbols-outlined text-camel-dark text-sm mt-0.5">
                           check
                         </span>
                         <span>High durability stitching built to last</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-blue-600 text-sm mt-0.5">
+                        <span className="material-symbols-outlined text-camel-dark text-sm mt-0.5">
                           check
                         </span>
                         <span>Original design by Brothers Shop</span>
@@ -226,7 +226,7 @@ export default function ProductDetailClient({
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xs text-gray-500">Price</p>
-            <p className="text-xl font-extrabold text-blue-600">{formatDA(product.price)}</p>
+            <p className="text-xl font-extrabold text-navy">{formatDA(product.price)}</p>
           </div>
           <button
             onClick={() => {
@@ -237,7 +237,7 @@ export default function ProductDetailClient({
                 if (sizeBtn) sizeBtn.click();
               }
             }}
-            className="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors flex items-center gap-2"
+            className="px-6 py-3 bg-navy text-ivory font-bold rounded-xl hover:bg-navy-light transition-colors flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-lg">shopping_cart</span>
             Add to Cart

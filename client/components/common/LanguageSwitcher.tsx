@@ -19,7 +19,7 @@ export default function LanguageSwitcher() {
       <button
         onClick={() => changeLanguage('en')}
         className={`px-2 py-1 text-xs rounded transition-colors ${
-          currentLang === 'en' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-200'
+          currentLang === 'en' ? 'bg-navy text-white' : 'text-gray-600 hover:bg-gray-200'
         }`}
       >
         EN
@@ -27,7 +27,7 @@ export default function LanguageSwitcher() {
       <button
         onClick={() => changeLanguage('fr')}
         className={`px-2 py-1 text-xs rounded transition-colors ${
-          currentLang === 'fr' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-200'
+          currentLang === 'fr' ? 'bg-navy text-white' : 'text-gray-600 hover:bg-gray-200'
         }`}
       >
         FR
@@ -35,7 +35,7 @@ export default function LanguageSwitcher() {
       <button
         onClick={() => changeLanguage('ar')}
         className={`px-2 py-1 text-xs rounded transition-colors ${
-          currentLang === 'ar' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-200'
+          currentLang === 'ar' ? 'bg-navy text-white' : 'text-gray-600 hover:bg-gray-200'
         }`}
       >
         AR
