@@ -50,7 +50,10 @@ axiosInstance.interceptors.response.use(
         } catch (refreshError) {
           localStorage.removeItem('access_token');
           localStorage.removeItem('refresh_token');
-          window.location.href = '/admin-login';
+          // Only redirect to login if we're in an admin area
+          if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+            window.location.href = '/admin-login';
+          }
         }
       }
     }
