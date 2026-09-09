@@ -9,7 +9,7 @@ const H = 600;
 const categories = [
   {
     slug: 't-shirts',
-    title: "T-Shirts",
+    title: 'T-Shirts',
     subtitle: 'Premium Cotton',
     color1: '#0f172a',
     color2: '#1e40af',

@@ -52,9 +52,7 @@ const svg = `
 
 async function main() {
   const outPath = path.join(__dirname, '..', 'public', 'og-image.jpg');
-  await sharp(Buffer.from(svg))
-    .jpeg({ quality: 90, mozjpeg: true })
-    .toFile(outPath);
+  await sharp(Buffer.from(svg)).jpeg({ quality: 90, mozjpeg: true }).toFile(outPath);
   console.log('Generated:', outPath);
 }
 

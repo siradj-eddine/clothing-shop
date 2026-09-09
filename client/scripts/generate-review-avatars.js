@@ -34,9 +34,7 @@ async function main() {
   for (const r of reviews) {
     const svg = buildSvg(r);
     const outPath = path.join(outDir, `${r.slug}.jpg`);
-    await sharp(Buffer.from(svg))
-      .jpeg({ quality: 90, mozjpeg: true })
-      .toFile(outPath);
+    await sharp(Buffer.from(svg)).jpeg({ quality: 90, mozjpeg: true }).toFile(outPath);
     console.log('Generated:', outPath);
   }
 }

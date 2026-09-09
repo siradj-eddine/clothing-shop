@@ -405,7 +405,9 @@ export default function Header() {
                   className="flex items-center justify-between w-full px-5 py-3.5 text-gray-800 hover:bg-gray-50 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[22px] text-navy">storefront</span>
+                    <span className="material-symbols-outlined text-[22px] text-navy">
+                      storefront
+                    </span>
                     <span className="font-medium">{t('nav.shopAll')}</span>
                   </div>
                   <svg
@@ -456,7 +458,9 @@ export default function Header() {
                 onClick={() => handleMobileNavClick('/contact')}
                 className="flex items-center gap-3 w-full px-5 py-3.5 text-gray-800 hover:bg-gray-50 transition-colors"
               >
-                <span className="material-symbols-outlined text-[22px] text-navy">contact_support</span>
+                <span className="material-symbols-outlined text-[22px] text-navy">
+                  contact_support
+                </span>
                 <span className="font-medium">{t('nav.contactUs')}</span>
               </button>
             </nav>
