@@ -20,6 +20,7 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState<any[]>([]);
   const [headerHeight, setHeaderHeight] = useState(96);
+  const [isCategoriesExpanded, setIsCategoriesExpanded] = useState(false);
 
   const shopDropdownRef = useRef<HTMLDivElement>(null);
   const accountDropdownRef = useRef<HTMLDivElement>(null);
@@ -72,6 +73,7 @@ export default function Header() {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
+      setIsCategoriesExpanded(false);
     }
     return () => {
       document.body.style.overflow = 'unset';
@@ -108,6 +110,11 @@ export default function Header() {
       productsApi.getCategories().then(setCategories).catch(console.error);
     }
     setIsShopDropdownOpen(!isShopDropdownOpen);
+  };
+
+  const handleMobileNavClick = (path: string) => {
+    setIsMenuOpen(false);
+    router.push(path);
   };
 
   return (
@@ -311,99 +318,178 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile Menu - slides down from header */}
+        {/* Mobile Menu - Enhanced slide-in drawer */}
+        {isMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-40 z-[150] md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          />
+        )}
+
         <div
           ref={mobileMenuRef}
-          className={`fixed left-0 right-0 top-[112px] bg-white z-[200] shadow-2xl transform transition-transform duration-300 ease-out md:hidden ${
-            isMenuOpen ? 'translate-y-0' : '-translate-y-[120%]'
+          className={`fixed left-0 top-[112px] bottom-0 w-[85%] max-w-[320px] bg-white z-[200] shadow-2xl transform transition-transform duration-300 ease-out md:hidden ${
+            isMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
-          style={{ height: 'calc(100vh - 112px)' }}
         >
-          <div className="h-full overflow-y-auto p-4">
+          <div className="h-full overflow-y-auto flex flex-col">
+            {/* User Section */}
+            <div className="bg-gradient-to-br from-navy to-navy/90 text-white p-5 flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
+              </div>
+              <div className="flex-1">
+                {isLoggedIn ? (
+                  <>
+                    <div className="text-sm opacity-90">Welcome back</div>
+                    <button
+                      onClick={() => handleMobileNavClick('/account/profile')}
+                      className="text-base font-semibold hover:underline"
+                    >
+                      {t('nav.myAccount')}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-sm opacity-90">Welcome</div>
+                    <button
+                      onClick={() => handleMobileNavClick('/login')}
+                      className="text-base font-semibold hover:underline"
+                    >
+                      {t('nav.login')} / {t('nav.register')}
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+
             {/* Search */}
-            <form onSubmit={handleSearch} className="relative mb-4">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t('nav.search')}
-                className="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition-all"
-              />
-              <svg
-                className="absolute left-3 top-3.5 w-5 h-5 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            <form onSubmit={handleSearch} className="p-4 border-b border-gray-100">
+              <div className="relative">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t('nav.search')}
+                  className="w-full px-4 py-2.5 pl-10 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition-all text-sm"
                 />
-              </svg>
+                <svg
+                  className="absolute left-3 top-3 w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </div>
             </form>
 
-            <nav className="flex flex-col space-y-1">
-              <Link
-                href="/product"
-                className="flex items-center gap-3 px-4 py-3 text-gray-800 font-medium hover:bg-gray-100 hover:text-camel-dark transition-all uppercase tracking-wide text-sm"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span className="material-symbols-outlined text-[22px]">storefront</span>
-                {t('nav.shopAll')}
-              </Link>
-              <Link
-                href="/about"
-                className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-camel-dark transition-all uppercase tracking-wide text-sm"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span className="material-symbols-outlined text-[22px]">info</span>
-                {t('nav.aboutUs')}
-              </Link>
-              <Link
-                href="/contact"
-                className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-camel-dark transition-all uppercase tracking-wide text-sm"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span className="material-symbols-outlined text-[22px]">contact_support</span>
-                {t('nav.contactUs')}
-              </Link>
+            {/* Navigation */}
+            <nav className="flex-1 py-2">
+              {/* Shop with Categories */}
+              <div>
+                <button
+                  onClick={() => setIsCategoriesExpanded(!isCategoriesExpanded)}
+                  className="flex items-center justify-between w-full px-5 py-3.5 text-gray-800 hover:bg-gray-50 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-[22px] text-navy">storefront</span>
+                    <span className="font-medium">{t('nav.shopAll')}</span>
+                  </div>
+                  <svg
+                    className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${isCategoriesExpanded ? 'rotate-180' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
 
-              <div className="border-t border-gray-100 my-2"></div>
+                {isCategoriesExpanded && (
+                  <div className="bg-gray-50 py-1">
+                    <button
+                      onClick={() => handleMobileNavClick('/product')}
+                      className="block w-full text-left px-5 pl-[52px] py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                    >
+                      {t('products.allProducts')}
+                    </button>
+                    {categories.map((category) => (
+                      <button
+                        key={category.id}
+                        onClick={() => handleMobileNavClick(`/product?category=${category.slug}`)}
+                        className="block w-full text-left px-5 pl-[52px] py-2.5 text-sm text-gray-600 hover:bg-gray-100 transition-colors"
+                      >
+                        {category.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
+              <button
+                onClick={() => handleMobileNavClick('/about')}
+                className="flex items-center gap-3 w-full px-5 py-3.5 text-gray-800 hover:bg-gray-50 transition-colors"
+              >
+                <span className="material-symbols-outlined text-[22px] text-navy">info</span>
+                <span className="font-medium">{t('nav.aboutUs')}</span>
+              </button>
+
+              <button
+                onClick={() => handleMobileNavClick('/contact')}
+                className="flex items-center gap-3 w-full px-5 py-3.5 text-gray-800 hover:bg-gray-50 transition-colors"
+              >
+                <span className="material-symbols-outlined text-[22px] text-navy">contact_support</span>
+                <span className="font-medium">{t('nav.contactUs')}</span>
+              </button>
+            </nav>
+
+            {/* Bottom Actions */}
+            <div className="border-t border-gray-200 p-4 space-y-2">
               {isLoggedIn ? (
                 <button
-                  onClick={() => {
-                    handleLogout();
-                    setIsMenuOpen(false);
-                  }}
-                  className="flex items-center gap-3 px-4 py-3 text-navy font-medium hover:bg-gray-100 transition-all uppercase tracking-wide text-sm"
+                  onClick={handleLogout}
+                  className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-navy text-white rounded-lg hover:bg-navy/90 transition-colors font-medium"
                 >
-                  <span className="material-symbols-outlined text-[22px]">logout</span>
+                  <span className="material-symbols-outlined text-[20px]">logout</span>
                   {t('nav.logout')}
                 </button>
               ) : (
                 <>
-                  <Link
-                    href="/login"
-                    className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-camel-dark transition-all uppercase tracking-wide text-sm"
-                    onClick={() => setIsMenuOpen(false)}
+                  <button
+                    onClick={() => handleMobileNavClick('/login')}
+                    className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-navy text-white rounded-lg hover:bg-navy/90 transition-colors font-medium"
                   >
-                    <span className="material-symbols-outlined text-[22px]">login</span>
+                    <span className="material-symbols-outlined text-[20px]">login</span>
                     {t('nav.login')}
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="flex items-center gap-3 px-4 py-3 text-gray-800 hover:bg-gray-100 hover:text-camel-dark transition-all uppercase tracking-wide text-sm"
-                    onClick={() => setIsMenuOpen(false)}
+                  </button>
+                  <button
+                    onClick={() => handleMobileNavClick('/register')}
+                    className="flex items-center justify-center gap-2 w-full px-4 py-3 border-2 border-navy text-navy rounded-lg hover:bg-navy hover:text-white transition-colors font-medium"
                   >
-                    <span className="material-symbols-outlined text-[22px]">person_add</span>
+                    <span className="material-symbols-outlined text-[20px]">person_add</span>
                     {t('nav.register')}
-                  </Link>
+                  </button>
                 </>
               )}
-            </nav>
+            </div>
           </div>
         </div>
       </header>
