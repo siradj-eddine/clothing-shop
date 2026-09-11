@@ -158,64 +158,68 @@ export default function ProductActions({
 
       {/* Quantity & CTA Buttons */}
       <div className="space-y-3 pt-2">
-        <div className="flex items-center gap-4">
-          {/* Quantity Stepper */}
-          <div className="flex items-center border border-outline-variant/50 rounded-2xl bg-surface-container-low p-1 shadow-inner w-36 justify-between">
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              disabled={quantity <= 1 || isOutOfStock}
-              className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-xl transition-colors disabled:opacity-30"
-              aria-label="Decrease quantity"
-            >
-              <span className="material-symbols-outlined text-[20px]">remove</span>
-            </button>
-            <span className="font-bold text-on-surface text-sm">{quantity}</span>
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.min(maxAllowed, q + 1))}
-              disabled={quantity >= maxAllowed || isOutOfStock}
-              className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-xl transition-colors disabled:opacity-30"
-              aria-label="Increase quantity"
-            >
-              <span className="material-symbols-outlined text-[20px]">add</span>
-            </button>
-          </div>
-
-          {/* Add to Cart Button */}
+        {/* Quantity Stepper */}
+        <div className="flex items-center border border-outline-variant/50 rounded-2xl bg-surface-container-low p-1 shadow-inner w-36 justify-between mx-auto">
           <button
             type="button"
-            onClick={handleAddToCart}
-            disabled={isOutOfStock || isAdding}
-            className={`flex-1 py-3.5 px-6 rounded-2xl font-label-md text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 ${
-              isOutOfStock
-                ? 'bg-surface-container-low text-outline cursor-not-allowed'
-                : 'bg-primary hover:bg-primary/95 text-on-primary active:scale-98'
-            }`}
+            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+            disabled={quantity <= 1 || isOutOfStock}
+            className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-xl transition-colors disabled:opacity-30"
+            aria-label="Decrease quantity"
+          >
+            <span className="material-symbols-outlined text-[20px]">remove</span>
+          </button>
+          <span className="font-bold text-on-surface text-sm">{quantity}</span>
+          <button
+            type="button"
+            onClick={() => setQuantity((q) => Math.min(maxAllowed, q + 1))}
+            disabled={quantity >= maxAllowed || isOutOfStock}
+            className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-xl transition-colors disabled:opacity-30"
+            aria-label="Increase quantity"
+          >
+            <span className="material-symbols-outlined text-[20px]">add</span>
+          </button>
+        </div>
+
+        {/* Order Now - Primary Button */}
+        {!isOutOfStock && (
+          <button
+            type="button"
+            onClick={handleBuyNow}
+            disabled={isAdding}
+            className="w-full py-4 px-6 rounded-2xl font-label-md text-sm font-bold bg-navy text-ivory shadow-lg hover:shadow-xl hover:bg-navy-light active:scale-98 transition-all flex items-center justify-center gap-2"
           >
             {isAdding ? (
               <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
               <>
                 <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
-                {t('productDetail.addToCart') || 'Add to Cart'}
+                Order Now
               </>
             )}
           </button>
-        </div>
-
-        {/* Buy Now Direct Button */}
-        {!isOutOfStock && (
-          <button
-            type="button"
-            onClick={handleBuyNow}
-            disabled={isAdding}
-            className="w-full py-3 px-6 rounded-2xl font-label-md text-xs font-bold border-2 border-primary text-primary hover:bg-primary/10 active:scale-98 transition-all flex items-center justify-center gap-2"
-          >
-            <span className="material-symbols-outlined text-[18px]">bolt</span>
-            Instant Checkout (Buy Now)
-          </button>
         )}
+
+        {/* Add to Cart - Secondary Button */}
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={isOutOfStock || isAdding}
+          className={`w-full py-3 px-6 rounded-2xl font-label-md text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+            isOutOfStock
+              ? 'bg-surface-container-low text-outline cursor-not-allowed'
+              : 'border-2 border-primary text-primary hover:bg-primary/10 active:scale-98'
+          }`}
+        >
+          {isAdding ? (
+            <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          ) : (
+            <>
+              <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+              {t('productDetail.addToCart') || 'Add to Cart'}
+            </>
+          )}
+        </button>
       </div>
 
       {/* Trust & Guarantee Cards */}

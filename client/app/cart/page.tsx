@@ -196,8 +196,9 @@ export default function CartPage() {
               </div>
             </div>
             <Link href="/checkout" className="block mt-4">
-              <button className="w-full bg-camel text-navy py-3.5 rounded-xl font-bold text-sm hover:bg-camel-light transition-colors">
-                Proceed to Checkout
+              <button className="w-full bg-navy text-ivory py-3.5 rounded-xl font-bold text-sm hover:bg-navy-light transition-colors shadow-lg flex items-center justify-center gap-2">
+                <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
+                Order Now
               </button>
             </Link>
           </div>
@@ -443,9 +444,9 @@ export default function CartPage() {
                 </div>
 
                 <Link href="/checkout">
-                  <button className="w-full py-4 bg-camel text-navy font-bold rounded-2xl hover:bg-camel-light transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
-                    Proceed to Checkout
-                    <span className="material-symbols-outlined text-xl">arrow_forward</span>
+                  <button className="w-full py-4 bg-navy text-ivory font-bold rounded-2xl hover:bg-navy-light transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                    <span className="material-symbols-outlined text-xl">shopping_bag</span>
+                    Order Now
                   </button>
                 </Link>
               </div>
@@ -482,9 +483,9 @@ export default function CartPage() {
             <p className="text-xl font-extrabold text-navy">{formatDA(subtotal)}</p>
           </div>
           <Link href="/checkout" className="flex-1 max-w-xs">
-            <button className="w-full py-3.5 bg-camel text-navy font-bold rounded-2xl hover:bg-camel-light transition-colors shadow-xl flex items-center justify-center gap-2">
-              Checkout
-              <span className="material-symbols-outlined text-xl">arrow_forward</span>
+            <button className="w-full py-3.5 bg-navy text-ivory font-bold rounded-2xl hover:bg-navy-light transition-colors shadow-xl flex items-center justify-center gap-2">
+              <span className="material-symbols-outlined text-xl">shopping_bag</span>
+              Order Now
             </button>
           </Link>
         </div>
