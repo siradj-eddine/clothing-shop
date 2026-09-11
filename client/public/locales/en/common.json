@@ -28,7 +28,92 @@
     "newsletterTitle": "Join the Club",
     "newsletterSubtitle": "Subscribe to receive updates, access to exclusive deals, and more.",
     "newsletterPlaceholder": "Enter your email address",
-    "newsletterButton": "Subscribe"
+    "newsletterButton": "Subscribe",
+    "newArrivals": "New arrivals for 2026",
+    "ourStory": "Our story",
+    "wilayasCovered": "Wilayas covered",
+    "happyCustomers": "Happy customers",
+    "fastDeliveryStat": "Fast delivery",
+    "handpicked": "Handpicked this season",
+    "noProducts": "No products available yet.",
+    "quickAdd": "Quick add",
+    "addToCartAria": "Add {{name}} to cart",
+    "addedToCart": "Added to cart!",
+    "addToCartFailed": "Failed to add to cart",
+    "ourPromise": "Our promise",
+    "consideredQuality": "Considered from thread to doorstep",
+    "fastDelivery": "Fast delivery",
+    "fastDeliveryText": "Free shipping on orders over 10,000 DZD. Delivered to all 58 wilayas within 24-72h.",
+    "premiumQuality": "Premium quality",
+    "premiumQualityText": "Authentic menswear crafted with the finest materials, made to last well beyond the season.",
+    "easyReturns": "Easy returns",
+    "easyReturnsText": "A 30-day, no-questions exchange policy. Shop with complete confidence.",
+    "shopByCategory": "Shop by category",
+    "findYourStyle": "Find your style",
+    "browseCollection": "Browse a curated collection of premium men's clothing, organized by category.",
+    "customerReviews": "Customer reviews",
+    "trustedAcrossAlgeria": "Worn and trusted across Algeria",
+    "fromReviews": "from {{count}} reviews",
+    "algeria": "Algeria",
+    "questionsAnswered": "Questions, answered",
+    "everythingYouNeed": "Everything you need to know",
+    "commonQuestions": "Common questions about ordering, shipping, and returns at Brothers Shop Algeria.",
+    "aboutBrothersShop": "About Brothers Shop",
+    "premiumForAlgeria": "Premium men's clothing, made for Algeria",
+    "closingP1": "Brothers Shop is Algeria's trusted online destination for premium men's clothing. We curate a modern collection of <b>t-shirts, jeans, jackets, hoodies, and shoes</b> from international and local brands, designed for the contemporary Algerian man.",
+    "closingP2": "Based in Constantine and shipping nationwide, we have served over <b>10,000+ customers</b> across all 58 wilayas. Our commitment to quality, fast delivery, and customer satisfaction has made us one of the most reliable men's fashion stores in Algeria.",
+    "closingP3": "Shop with confidence: <b>cash on delivery</b>, free returns, secure checkout, and support in Arabic, French, and English.",
+    "categories": {
+      "t-shirts": { "title": "T-Shirts", "description": "Premium cotton tees" },
+      "jeans": { "title": "Jeans", "description": "Slim and classic fit" },
+      "jackets": { "title": "Jackets", "description": "Leather and bomber" },
+      "hoodies": { "title": "Hoodies", "description": "Cozy and stylish" },
+      "shoes": { "title": "Shoes", "description": "Sneakers and boots" },
+      "accessories": { "title": "Accessories", "description": "Watches, belts and more" }
+    },
+    "reviews": {
+      "r1": {
+        "wilaya": "Algiers",
+        "text": "Excellent quality t-shirt! The cotton feels premium and the fit is perfect. Delivered to Algiers in just 2 days. Will definitely order again.",
+        "product": "Premium Cotton T-Shirt"
+      },
+      "r2": {
+        "wilaya": "Oran",
+        "text": "Jacket is amazing — exactly as pictured. Brothers Shop is now my go-to store for menswear in Algeria.",
+        "product": "Leather Bomber Jacket"
+      },
+      "r3": {
+        "wilaya": "Constantine",
+        "text": "Ordered jeans for my husband and a hoodie for my brother. Both love the quality. Cash on delivery made it super easy.",
+        "product": "Slim Fit Jeans"
+      }
+    },
+    "faqs": {
+      "q1": {
+        "q": "How long does shipping take within Algeria?",
+        "a": "Orders are delivered to all 58 wilayas within 24-72 hours via our courier partners. Algiers, Oran, Constantine, and other major cities typically receive orders in 24-48 hours. Remote wilayas may take up to 3 business days."
+      },
+      "q2": {
+        "q": "What payment methods do you accept?",
+        "a": "We accept Cash on Delivery (COD) across all 58 wilayas — the most popular option in Algeria. Pay when your order arrives at your door. No advance payment required."
+      },
+      "q3": {
+        "q": "How do I track my order?",
+        "a": "Once your order ships, you will receive a tracking link via SMS and email. You can also view real-time order status by entering your order number and email on our Order Tracking page."
+      },
+      "q4": {
+        "q": "What is your return and exchange policy?",
+        "a": "We offer a 30-day hassle-free return policy. Items must be unworn, unwashed, and with original tags. We provide free size exchanges — order the wrong size and we will send the correct one at no extra shipping cost."
+      },
+      "q5": {
+        "q": "Do you ship to all 58 wilayas of Algeria?",
+        "a": "Yes, we deliver to every wilaya in Algeria including Adrar, Tindouf, Illizi, and Tamanrasset. Free shipping is available on orders over 10,000 DZD."
+      },
+      "q6": {
+        "q": "How do I find the right size?",
+        "a": "Each product page includes a detailed size guide with measurements in centimeters. If you are between sizes, we recommend ordering one size up. Our customer support team is also happy to help with sizing advice."
+      }
+    }
   },
   "products": {
     "title": "New Arrivals",
@@ -82,8 +167,10 @@
     "outOfStock": "Out of Stock",
     "inStock": "In Stock",
     "units": "units",
-    "onlyLeft": "Only {stock} left in stock!",
+    "onlyLeft": "Only {{count}} items left in stock — order soon!",
+    "inStockReady": "In Stock & Ready to Ship ({{count}} available)",
     "addToCart": "Add to Cart",
+    "orderNow": "Order Now",
     "productDetails": "Product Details",
     "shippingReturns": "Shipping & Returns",
     "freeShipping": "Free shipping on orders over 10,000 DZD",
@@ -93,7 +180,51 @@
     "machineWashable": "Machine washable",
     "sizeGuide": "Size Guide",
     "backToProducts": "Back to Products",
-    "selectSizeError": "Please select a size"
+    "selectSizeError": "Please select a size",
+    "soldOut": "Sold Out",
+    "menCollection": "Men Collection",
+    "sku": "SKU #{{id}}",
+    "price": "Price",
+    "home": "Home",
+    "shop": "Shop",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "noImageAvailable": "No image available",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "closeZoom": "Close zoom",
+    "thumbnailAlt": "{{name}} thumbnail {{number}}",
+    "tabs": {
+      "features": "Features",
+      "shipping": "Shipping",
+      "care": "Care"
+    },
+    "features": {
+      "f1": "Premium tailored fit designed for modern comfort",
+      "f2": "High durability stitching built to last",
+      "f3": "Original design by Brothers Shop"
+    },
+    "shippingTab": {
+      "deliveryLabel": "Delivery to 58 Wilayas:",
+      "deliveryValue": "24-72 hours",
+      "freeShippingLabel": "Free Shipping:",
+      "freeShippingValue": "Orders over 10,000 DZD",
+      "returnsLabel": "Returns:",
+      "returnsValue": "30-day exchange policy"
+    },
+    "care": {
+      "c1": "Machine wash cold (30°C) with similar colors",
+      "c2": "Do not bleach or tumble dry on high heat",
+      "c3": "Iron inside out on medium heat if needed"
+    },
+    "trust": {
+      "wilayas": "58 Wilayas",
+      "wilayasText": "Fast Doorstep Delivery",
+      "quality": "100% Quality",
+      "qualityText": "Premium Algerian Menswear",
+      "returns": "Easy Returns",
+      "returnsText": "30-Day Hassle Free"
+    }
   },
   "cart": {
     "title": "Shopping Cart",
@@ -128,7 +259,23 @@
     "confirm": "Remove",
     "onlyLeft": "Only {{count}} left in stock",
     "maxQuantity": "That is all we have in stock",
-    "outOfStock": "Out of stock"
+    "outOfStock": "Out of stock",
+    "addMoreItems": "Add more items",
+    "freeShippingUnlocked": "Free Shipping Unlocked!",
+    "addMoreForFreeShipping": "Add <bold>{{amount}}</bold> more for free shipping",
+    "itemTotal": "Total",
+    "price": "Price",
+    "removeThisItem": "Remove This Item?",
+    "clearYourEntireCart": "Clear Your Entire Cart?",
+    "calculatedAtCheckout": "Calculated at checkout",
+    "exclShipping": "Excl. shipping",
+    "item": "item",
+    "items": "items",
+    "qty": "Qty",
+    "secureSafeCheckout": "100% Secure & Safe Checkout",
+    "fastDeliveryWilayas": "Fast Delivery to All 58 Wilayas",
+    "easyExchange": "30-Day Easy Exchange",
+    "clearConfirmBody": "This will remove all items from your cart. This action cannot be undone."
   },
   "checkout": {
     "title": "Checkout",
@@ -415,6 +562,11 @@
     "howToMeasure": "How to Measure",
     "chestGuide": "Measure around the fullest part of your chest, keeping the tape measure horizontal.",
     "waistGuide": "Measure around your natural waistline, keeping the tape comfortably loose.",
-    "hipGuide": "Measure around the fullest part of your hips."
+    "hipGuide": "Measure around the fullest part of your hips.",
+    "measurementsNote": "All measurements are in centimeters (cm). If you are between sizes, we recommend ordering the larger size.",
+    "chestCm": "Chest (cm)",
+    "waistCm": "Waist (cm)",
+    "lengthCm": "Length (cm)",
+    "gotIt": "Got it"
   }
 }

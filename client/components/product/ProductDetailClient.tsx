@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 import ProductGallery from '@/components/product/ProductGallery';
 import ProductActions from '@/components/product/ProductActions';
 
@@ -41,6 +42,7 @@ export default function ProductDetailClient({
   availableSizes,
   availableColors,
 }: ProductDetailClientProps) {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'details' | 'shipping' | 'care'>('details');
 
   const formatDA = (amount: number | string): string => {
@@ -56,11 +58,11 @@ export default function ProductDetailClient({
           <div className="flex items-center gap-1.5 text-xs text-gray-500 overflow-x-auto whitespace-nowrap">
             <Link href="/" className="hover:text-navy flex items-center gap-1 flex-shrink-0">
               <span className="material-symbols-outlined text-sm">home</span>
-              <span className="hidden sm:inline">Home</span>
+              <span className="hidden sm:inline">{t('productDetail.home')}</span>
             </Link>
             <span className="text-gray-300">/</span>
             <Link href="/product" className="hover:text-navy flex-shrink-0">
-              Shop
+              {t('productDetail.shop')}
             </Link>
             {product.category_name && (
               <>
@@ -92,9 +94,11 @@ export default function ProductDetailClient({
                 {/* Category Pill */}
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="text-[10px] uppercase tracking-wider font-bold text-navy bg-sand px-2.5 py-1 rounded-full">
-                    {product.category_name || 'Men Collection'}
+                    {product.category_name || t('productDetail.menCollection')}
                   </span>
-                  <span className="text-[10px] text-gray-400 font-mono">SKU #{product.id}</span>
+                  <span className="text-[10px] text-gray-400 font-mono">
+                    {t('productDetail.sku', { id: product.id })}
+                  </span>
                 </div>
 
                 {/* Product Title */}
@@ -110,11 +114,11 @@ export default function ProductDetailClient({
                   {product.stock > 0 ? (
                     <span className="text-[10px] md:text-xs font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full border border-green-200 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-green-600 animate-pulse" />
-                      In Stock
+                      {t('productDetail.inStock')}
                     </span>
                   ) : (
                     <span className="text-[10px] md:text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded-full border border-red-200">
-                      Sold Out
+                      {t('productDetail.soldOut')}
                     </span>
                   )}
                 </div>
@@ -140,9 +144,17 @@ export default function ProductDetailClient({
               <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
                 <div className="flex border-b border-gray-200 gap-4 mb-4">
                   {[
-                    { id: 'details', label: 'Features', icon: 'check_circle' },
-                    { id: 'shipping', label: 'Shipping', icon: 'local_shipping' },
-                    { id: 'care', label: 'Care', icon: 'water_drop' },
+                    {
+                      id: 'details',
+                      label: t('productDetail.tabs.features'),
+                      icon: 'check_circle',
+                    },
+                    {
+                      id: 'shipping',
+                      label: t('productDetail.tabs.shipping'),
+                      icon: 'local_shipping',
+                    },
+                    { id: 'care', label: t('productDetail.tabs.care'), icon: 'water_drop' },
                   ].map((tab) => (
                     <button
                       key={tab.id}
@@ -167,19 +179,19 @@ export default function ProductDetailClient({
                         <span className="material-symbols-outlined text-camel-dark text-sm mt-0.5">
                           check
                         </span>
-                        <span>Premium tailored fit designed for modern comfort</span>
+                        <span>{t('productDetail.features.f1')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="material-symbols-outlined text-camel-dark text-sm mt-0.5">
                           check
                         </span>
-                        <span>High durability stitching built to last</span>
+                        <span>{t('productDetail.features.f2')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="material-symbols-outlined text-camel-dark text-sm mt-0.5">
                           check
                         </span>
-                        <span>Original design by Brothers Shop</span>
+                        <span>{t('productDetail.features.f3')}</span>
                       </li>
                     </ul>
                   )}
@@ -189,19 +201,22 @@ export default function ProductDetailClient({
                       <p className="flex items-start gap-2">
                         <span>🚚</span>
                         <span>
-                          <strong>Delivery to 58 Wilayas:</strong> 24-72 hours
+                          <strong>{t('productDetail.shippingTab.deliveryLabel')}</strong>{' '}
+                          {t('productDetail.shippingTab.deliveryValue')}
                         </span>
                       </p>
                       <p className="flex items-start gap-2">
                         <span>🎁</span>
                         <span>
-                          <strong>Free Shipping:</strong> Orders over 10,000 DZD
+                          <strong>{t('productDetail.shippingTab.freeShippingLabel')}</strong>{' '}
+                          {t('productDetail.shippingTab.freeShippingValue')}
                         </span>
                       </p>
                       <p className="flex items-start gap-2">
                         <span>🔄</span>
                         <span>
-                          <strong>Returns:</strong> 30-day exchange policy
+                          <strong>{t('productDetail.shippingTab.returnsLabel')}</strong>{' '}
+                          {t('productDetail.shippingTab.returnsValue')}
                         </span>
                       </p>
                     </div>
@@ -209,9 +224,9 @@ export default function ProductDetailClient({
 
                   {activeTab === 'care' && (
                     <div className="space-y-2">
-                      <p>🧼 Machine wash cold (30°C) with similar colors</p>
-                      <p>🚫 Do not bleach or tumble dry on high heat</p>
-                      <p>👕 Iron inside out on medium heat if needed</p>
+                      <p>🧼 {t('productDetail.care.c1')}</p>
+                      <p>🚫 {t('productDetail.care.c2')}</p>
+                      <p>👕 {t('productDetail.care.c3')}</p>
                     </div>
                   )}
                 </div>
@@ -225,7 +240,7 @@ export default function ProductDetailClient({
       <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 shadow-2xl z-30 p-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs text-gray-500">Price</p>
+            <p className="text-xs text-gray-500">{t('productDetail.price')}</p>
             <p className="text-xl font-extrabold text-navy">{formatDA(product.price)}</p>
           </div>
           <button
@@ -240,7 +255,7 @@ export default function ProductDetailClient({
             className="px-6 py-3 bg-navy text-ivory font-bold rounded-xl hover:bg-navy-light transition-colors flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-lg">shopping_cart</span>
-            Add to Cart
+            {t('productDetail.addToCart')}
           </button>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useTranslation } from 'react-i18next';
 
 interface ProductImage {
   id: number;
@@ -18,6 +19,7 @@ export default function ProductGallery({
   images: ProductImage[];
   productName: string;
 }) {
+  const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
 
@@ -52,7 +54,7 @@ export default function ProductGallery({
         ) : (
           <div className="flex flex-col items-center justify-center text-outline p-8">
             <span className="material-symbols-outlined text-6xl mb-2">image_not_supported</span>
-            <p className="text-xs font-semibold">No image available</p>
+            <p className="text-xs font-semibold">{t('productDetail.noImageAvailable')}</p>
           </div>
         )}
 
@@ -74,14 +76,14 @@ export default function ProductGallery({
             <button
               onClick={handlePrev}
               className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:text-on-primary"
-              aria-label="Previous image"
+              aria-label={t('productDetail.previousImage')}
             >
               <span className="material-symbols-outlined text-[22px]">chevron_left</span>
             </button>
             <button
               onClick={handleNext}
               className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:text-on-primary"
-              aria-label="Next image"
+              aria-label={t('productDetail.nextImage')}
             >
               <span className="material-symbols-outlined text-[22px]">chevron_right</span>
             </button>
@@ -104,7 +106,7 @@ export default function ProductGallery({
             >
               <Image
                 src={img.image_url}
-                alt={`${productName} thumbnail ${idx + 1}`}
+                alt={t('productDetail.thumbnailAlt', { name: productName, number: idx + 1 })}
                 fill
                 sizes="96px"
                 className="object-cover"
@@ -123,7 +125,7 @@ export default function ProductGallery({
           <button
             onClick={() => setIsZoomOpen(false)}
             className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors z-10"
-            aria-label="Close zoom"
+            aria-label={t('productDetail.closeZoom')}
           >
             <span className="material-symbols-outlined text-2xl">close</span>
           </button>
@@ -146,12 +148,14 @@ export default function ProductGallery({
                 <button
                   onClick={handlePrev}
                   className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 text-white flex items-center justify-center hover:bg-white/40 transition-colors shadow-lg"
+                  aria-label={t('productDetail.previousImage')}
                 >
                   <span className="material-symbols-outlined text-3xl">chevron_left</span>
                 </button>
                 <button
                   onClick={handleNext}
                   className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 text-white flex items-center justify-center hover:bg-white/40 transition-colors shadow-lg"
+                  aria-label={t('productDetail.nextImage')}
                 >
                   <span className="material-symbols-outlined text-3xl">chevron_right</span>
                 </button>

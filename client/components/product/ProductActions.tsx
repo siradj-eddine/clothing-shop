@@ -34,7 +34,7 @@ export default function ProductActions({
 
   const handleAddToCart = async () => {
     if (sizes.length > 0 && !selectedSize) {
-      toast.error(t('productDetail.selectSizeError') || 'Please select a size');
+      toast.error(t('productDetail.selectSizeError'));
       return;
     }
 
@@ -48,7 +48,7 @@ export default function ProductActions({
 
   const handleBuyNow = async () => {
     if (sizes.length > 0 && !selectedSize) {
-      toast.error(t('productDetail.selectSizeError') || 'Please select a size');
+      toast.error(t('productDetail.selectSizeError'));
       return;
     }
 
@@ -68,7 +68,7 @@ export default function ProductActions({
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-xs uppercase tracking-wider font-bold text-on-surface">
-              {t('productDetail.selectSize') || 'Size'}:
+              {t('productDetail.selectSize')}:
               {selectedSize && (
                 <strong className="text-primary ml-1 normal-case">{selectedSize}</strong>
               )}
@@ -80,7 +80,7 @@ export default function ProductActions({
               className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
             >
               <span className="material-symbols-outlined text-[16px]">straighten</span>
-              {t('productDetail.sizeGuide') || 'Size Guide'}
+              {t('productDetail.sizeGuide')}
             </button>
           </div>
 
@@ -108,7 +108,7 @@ export default function ProductActions({
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-xs uppercase tracking-wider font-bold text-on-surface">
-              {t('productDetail.selectColor') || 'Color'}:
+              {t('productDetail.selectColor')}:
               {selectedColor && (
                 <strong className="text-primary ml-1 normal-case">{selectedColor}</strong>
               )}
@@ -138,20 +138,18 @@ export default function ProductActions({
       {isOutOfStock ? (
         <div className="p-3.5 bg-error/10 border border-error/20 rounded-2xl flex items-center gap-2.5 text-error">
           <span className="material-symbols-outlined text-[20px]">block</span>
-          <span className="text-xs font-bold">
-            {t('productDetail.outOfStock') || 'Currently Out of Stock'}
-          </span>
+          <span className="text-xs font-bold">{t('productDetail.outOfStock')}</span>
         </div>
       ) : isLowStock ? (
         <div className="p-3.5 bg-orange-50 border border-orange-200 rounded-2xl flex items-center gap-2.5 text-orange-700">
           <span className="material-symbols-outlined text-[20px]">warning</span>
-          <span className="text-xs font-bold">Only {stock} items left in stock — order soon!</span>
+          <span className="text-xs font-bold">{t('productDetail.onlyLeft', { count: stock })}</span>
         </div>
       ) : (
         <div className="p-3 bg-green-50 border border-green-200 rounded-2xl flex items-center gap-2.5 text-green-700">
           <span className="material-symbols-outlined text-[18px]">check_circle</span>
           <span className="text-xs font-semibold">
-            In Stock & Ready to Ship ({stock} available)
+            {t('productDetail.inStockReady', { count: stock })}
           </span>
         </div>
       )}
@@ -165,7 +163,7 @@ export default function ProductActions({
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             disabled={quantity <= 1 || isOutOfStock}
             className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-xl transition-colors disabled:opacity-30"
-            aria-label="Decrease quantity"
+            aria-label={t('productDetail.decreaseQuantity')}
           >
             <span className="material-symbols-outlined text-[20px]">remove</span>
           </button>
@@ -175,7 +173,7 @@ export default function ProductActions({
             onClick={() => setQuantity((q) => Math.min(maxAllowed, q + 1))}
             disabled={quantity >= maxAllowed || isOutOfStock}
             className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-xl transition-colors disabled:opacity-30"
-            aria-label="Increase quantity"
+            aria-label={t('productDetail.increaseQuantity')}
           >
             <span className="material-symbols-outlined text-[20px]">add</span>
           </button>
@@ -194,7 +192,7 @@ export default function ProductActions({
             ) : (
               <>
                 <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
-                Order Now
+                {t('productDetail.orderNow')}
               </>
             )}
           </button>
@@ -216,7 +214,7 @@ export default function ProductActions({
           ) : (
             <>
               <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
-              {t('productDetail.addToCart') || 'Add to Cart'}
+              {t('productDetail.addToCart')}
             </>
           )}
         </button>
@@ -227,24 +225,30 @@ export default function ProductActions({
         <div className="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2.5">
           <span className="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
           <div>
-            <p className="text-[11px] font-bold text-on-surface">58 Wilayas</p>
-            <p className="text-[10px] text-outline">Fast Doorstep Delivery</p>
+            <p className="text-[11px] font-bold text-on-surface">
+              {t('productDetail.trust.wilayas')}
+            </p>
+            <p className="text-[10px] text-outline">{t('productDetail.trust.wilayasText')}</p>
           </div>
         </div>
 
         <div className="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2.5">
           <span className="material-symbols-outlined text-primary text-[20px]">verified</span>
           <div>
-            <p className="text-[11px] font-bold text-on-surface">100% Quality</p>
-            <p className="text-[10px] text-outline">Premium Algerian Menswear</p>
+            <p className="text-[11px] font-bold text-on-surface">
+              {t('productDetail.trust.quality')}
+            </p>
+            <p className="text-[10px] text-outline">{t('productDetail.trust.qualityText')}</p>
           </div>
         </div>
 
         <div className="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2.5">
           <span className="material-symbols-outlined text-primary text-[20px]">sync</span>
           <div>
-            <p className="text-[11px] font-bold text-on-surface">Easy Returns</p>
-            <p className="text-[10px] text-outline">30-Day Hassle Free</p>
+            <p className="text-[11px] font-bold text-on-surface">
+              {t('productDetail.trust.returns')}
+            </p>
+            <p className="text-[10px] text-outline">{t('productDetail.trust.returnsText')}</p>
           </div>
         </div>
       </div>
@@ -264,7 +268,7 @@ export default function ProductActions({
                 <span className="material-symbols-outlined text-primary text-[22px]">
                   straighten
                 </span>
-                {t('sizeGuide.title') || 'Menswear Size Guide'}
+                {t('sizeGuide.title')}
               </h3>
               <button
                 onClick={() => setIsSizeGuideOpen(false)}
@@ -275,18 +279,17 @@ export default function ProductActions({
             </div>
 
             <p className="text-xs text-on-surface-variant mb-4">
-              All measurements are in centimeters (cm). If you are between sizes, we recommend
-              ordering the larger size.
+              {t('sizeGuide.measurementsNote')}
             </p>
 
             <div className="overflow-x-auto mb-6">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr className="bg-surface-container-low border-b border-outline-variant/40 text-on-surface font-bold">
-                    <th className="py-2.5 px-3">Size</th>
-                    <th className="py-2.5 px-3">Chest (cm)</th>
-                    <th className="py-2.5 px-3">Waist (cm)</th>
-                    <th className="py-2.5 px-3">Length (cm)</th>
+                    <th className="py-2.5 px-3">{t('sizeGuide.size')}</th>
+                    <th className="py-2.5 px-3">{t('sizeGuide.chestCm')}</th>
+                    <th className="py-2.5 px-3">{t('sizeGuide.waistCm')}</th>
+                    <th className="py-2.5 px-3">{t('sizeGuide.lengthCm')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/20 text-on-surface-variant">
@@ -328,7 +331,7 @@ export default function ProductActions({
               onClick={() => setIsSizeGuideOpen(false)}
               className="w-full py-3 bg-primary text-on-primary rounded-full font-label-md text-xs font-bold"
             >
-              Got it
+              {t('sizeGuide.gotIt')}
             </button>
           </div>
         </div>

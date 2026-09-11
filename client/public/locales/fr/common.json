@@ -28,7 +28,92 @@
     "newsletterTitle": "Rejoignez le club",
     "newsletterSubtitle": "Abonnez-vous pour recevoir les mises à jour, les offres exclusives et plus encore.",
     "newsletterPlaceholder": "Entrez votre adresse e-mail",
-    "newsletterButton": "S'abonner"
+    "newsletterButton": "S'abonner",
+    "newArrivals": "Nouveautés 2026",
+    "ourStory": "Notre histoire",
+    "wilayasCovered": "Wilayas desservies",
+    "happyCustomers": "Clients satisfaits",
+    "fastDeliveryStat": "Livraison rapide",
+    "handpicked": "Sélection de la saison",
+    "noProducts": "Aucun produit disponible pour le moment.",
+    "quickAdd": "Ajout rapide",
+    "addToCartAria": "Ajouter {{name}} au panier",
+    "addedToCart": "Ajouté au panier !",
+    "addToCartFailed": "Impossible d'ajouter au panier",
+    "ourPromise": "Notre promesse",
+    "consideredQuality": "Pensé du fil jusqu'à votre porte",
+    "fastDelivery": "Livraison rapide",
+    "fastDeliveryText": "Livraison gratuite pour toute commande de plus de 10 000 DZD. Livré dans les 58 wilayas en 24-72 h.",
+    "premiumQuality": "Qualité premium",
+    "premiumQualityText": "Des vêtements masculins authentiques, confectionnés dans les meilleures matières, faits pour durer bien au-delà de la saison.",
+    "easyReturns": "Retours faciles",
+    "easyReturnsText": "Une politique d'échange de 30 jours, sans question. Achetez en toute confiance.",
+    "shopByCategory": "Acheter par catégorie",
+    "findYourStyle": "Trouvez votre style",
+    "browseCollection": "Parcourez une collection soignée de vêtements masculins premium, organisée par catégorie.",
+    "customerReviews": "Avis clients",
+    "trustedAcrossAlgeria": "Porté et approuvé partout en Algérie",
+    "fromReviews": "sur {{count}} avis",
+    "algeria": "Algérie",
+    "questionsAnswered": "Vos questions, nos réponses",
+    "everythingYouNeed": "Tout ce qu'il faut savoir",
+    "commonQuestions": "Questions fréquentes sur les commandes, la livraison et les retours chez Brothers Shop Algérie.",
+    "aboutBrothersShop": "À propos de Brothers Shop",
+    "premiumForAlgeria": "Vêtements masculins premium, pensés pour l'Algérie",
+    "closingP1": "Brothers Shop est la destination en ligne de confiance en Algérie pour les vêtements masculins premium. Nous composons une collection moderne de <b>t-shirts, jeans, vestes, sweats à capuche et chaussures</b> issus de marques internationales et locales, conçue pour l'homme algérien contemporain.",
+    "closingP2": "Basés à Constantine et livrant dans tout le pays, nous avons servi plus de <b>10 000 clients</b> dans les 58 wilayas. Notre engagement envers la qualité, la rapidité de livraison et la satisfaction client a fait de nous l'une des boutiques de mode masculine les plus fiables d'Algérie.",
+    "closingP3": "Achetez en toute confiance : <b>paiement à la livraison</b>, retours gratuits, paiement sécurisé et assistance en arabe, français et anglais.",
+    "categories": {
+      "t-shirts": { "title": "T-shirts", "description": "Coton premium" },
+      "jeans": { "title": "Jeans", "description": "Coupe slim et classique" },
+      "jackets": { "title": "Vestes", "description": "Cuir et bomber" },
+      "hoodies": { "title": "Sweats à capuche", "description": "Confortables et stylés" },
+      "shoes": { "title": "Chaussures", "description": "Baskets et bottes" },
+      "accessories": { "title": "Accessoires", "description": "Montres, ceintures et plus" }
+    },
+    "reviews": {
+      "r1": {
+        "wilaya": "Alger",
+        "text": "T-shirt d'excellente qualité ! Le coton est vraiment premium et la coupe est parfaite. Livré à Alger en seulement 2 jours. Je commanderai à nouveau, sans hésiter.",
+        "product": "T-shirt en coton premium"
+      },
+      "r2": {
+        "wilaya": "Oran",
+        "text": "La veste est superbe — exactement comme sur la photo. Brothers Shop est désormais ma boutique de référence pour la mode masculine en Algérie.",
+        "product": "Blouson bomber en cuir"
+      },
+      "r3": {
+        "wilaya": "Constantine",
+        "text": "J'ai commandé un jean pour mon mari et un sweat pour mon frère. Tous les deux adorent la qualité. Le paiement à la livraison a rendu tout cela très simple.",
+        "product": "Jean coupe slim"
+      }
+    },
+    "faqs": {
+      "q1": {
+        "q": "Combien de temps prend la livraison en Algérie ?",
+        "a": "Les commandes sont livrées dans les 58 wilayas en 24 à 72 heures via nos partenaires de livraison. Alger, Oran, Constantine et les autres grandes villes reçoivent généralement les commandes en 24 à 48 heures. Les wilayas éloignées peuvent nécessiter jusqu'à 3 jours ouvrables."
+      },
+      "q2": {
+        "q": "Quels moyens de paiement acceptez-vous ?",
+        "a": "Nous acceptons le paiement à la livraison dans les 58 wilayas — l'option la plus répandue en Algérie. Vous payez lorsque votre commande arrive à votre porte. Aucun paiement à l'avance n'est requis."
+      },
+      "q3": {
+        "q": "Comment suivre ma commande ?",
+        "a": "Dès l'expédition de votre commande, vous recevrez un lien de suivi par SMS et par e-mail. Vous pouvez également consulter l'état de votre commande en temps réel en saisissant votre numéro de commande et votre e-mail sur notre page de suivi."
+      },
+      "q4": {
+        "q": "Quelle est votre politique de retour et d'échange ?",
+        "a": "Nous proposons une politique de retour de 30 jours, sans complication. Les articles doivent être non portés, non lavés et avec leurs étiquettes d'origine. Les échanges de taille sont gratuits — si vous commandez la mauvaise taille, nous vous envoyons la bonne sans frais de port supplémentaires."
+      },
+      "q5": {
+        "q": "Livrez-vous dans les 58 wilayas d'Algérie ?",
+        "a": "Oui, nous livrons dans chaque wilaya d'Algérie, y compris Adrar, Tindouf, Illizi et Tamanrasset. La livraison est gratuite pour toute commande de plus de 10 000 DZD."
+      },
+      "q6": {
+        "q": "Comment trouver la bonne taille ?",
+        "a": "Chaque page produit comprend un guide des tailles détaillé, avec les mesures en centimètres. Si vous hésitez entre deux tailles, nous vous recommandons de prendre la taille au-dessus. Notre service client se tient également à votre disposition pour vous conseiller."
+      }
+    }
   },
   "products": {
     "title": "Nouveautés",
@@ -82,8 +167,10 @@
     "outOfStock": "Rupture de stock",
     "inStock": "En stock",
     "units": "unités",
-    "onlyLeft": "Plus que {stock} en stock!",
+    "onlyLeft": "Plus que {{count}} articles en stock — commandez vite !",
+    "inStockReady": "En stock et prêt à expédier ({{count}} disponibles)",
     "addToCart": "Ajouter au panier",
+    "orderNow": "Commander maintenant",
     "productDetails": "Détails du produit",
     "shippingReturns": "Livraison et retours",
     "freeShipping": "Livraison gratuite pour les commandes de plus de 10 000 DZD",
@@ -93,7 +180,51 @@
     "machineWashable": "Lavable en machine",
     "sizeGuide": "Guide des tailles",
     "backToProducts": "Retour aux produits",
-    "selectSizeError": "Veuillez sélectionner une taille"
+    "selectSizeError": "Veuillez sélectionner une taille",
+    "soldOut": "Épuisé",
+    "menCollection": "Collection Homme",
+    "sku": "Réf. #{{id}}",
+    "price": "Prix",
+    "home": "Accueil",
+    "shop": "Boutique",
+    "decreaseQuantity": "Diminuer la quantité",
+    "increaseQuantity": "Augmenter la quantité",
+    "noImageAvailable": "Aucune image disponible",
+    "previousImage": "Image précédente",
+    "nextImage": "Image suivante",
+    "closeZoom": "Fermer le zoom",
+    "thumbnailAlt": "{{name}} miniature {{number}}",
+    "tabs": {
+      "features": "Caractéristiques",
+      "shipping": "Livraison",
+      "care": "Entretien"
+    },
+    "features": {
+      "f1": "Coupe ajustée premium conçue pour un confort moderne",
+      "f2": "Coutures très résistantes faites pour durer",
+      "f3": "Design original signé Brothers Shop"
+    },
+    "shippingTab": {
+      "deliveryLabel": "Livraison dans les 58 wilayas :",
+      "deliveryValue": "24 à 72 heures",
+      "freeShippingLabel": "Livraison gratuite :",
+      "freeShippingValue": "Commandes de plus de 10 000 DZD",
+      "returnsLabel": "Retours :",
+      "returnsValue": "Échange sous 30 jours"
+    },
+    "care": {
+      "c1": "Lavage en machine à froid (30 °C) avec des couleurs similaires",
+      "c2": "Ne pas utiliser d'eau de Javel ni de sèche-linge à haute température",
+      "c3": "Repasser sur l'envers à température moyenne si nécessaire"
+    },
+    "trust": {
+      "wilayas": "58 wilayas",
+      "wilayasText": "Livraison rapide à domicile",
+      "quality": "Qualité 100 %",
+      "qualityText": "Prêt-à-porter algérien premium",
+      "returns": "Retours faciles",
+      "returnsText": "30 jours sans souci"
+    }
   },
   "cart": {
     "title": "Panier",
@@ -101,34 +232,50 @@
     "remove": "Retirer",
     "clearCart": "Vider le panier",
     "emptyCart": "Votre panier est vide",
-    "emptyCartMessage": "Vous n'avez pas encore ajouté d'articles.",
-    "orderSummary": "Résumé de la commande",
+    "emptyCartMessage": "Il semble que vous n'ayez encore ajouté aucun article.",
+    "orderSummary": "Récapitulatif",
     "subtotal": "Sous-total",
     "shipping": "Livraison",
     "tax": "Taxe (8%)",
     "total": "Total",
-    "proceedToCheckout": "Passer à la caisse",
+    "proceedToCheckout": "Passer la commande",
     "secureCheckout": "Paiement sécurisé",
     "size": "Taille",
     "color": "Couleur",
     "quantity": "Quantité",
     "increaseQuantity": "Augmenter la quantité",
     "decreaseQuantity": "Diminuer la quantité",
-    "removeItem": "Retirer l’article",
+    "removeItem": "Retirer l'article",
     "itemCount": "{{count}} articles",
     "updateSuccess": "Quantité mise à jour",
     "updateFailed": "Impossible de mettre à jour la quantité",
     "removeSuccess": "Article retiré",
-    "removeFailed": "Impossible de retirer l’article",
+    "removeFailed": "Impossible de retirer l'article",
     "cleared": "Panier vidé",
     "clearFailed": "Impossible de vider le panier",
-    "confirmRemove": "Retirer « {{name}} » de votre panier ?",
+    "confirmRemove": "Retirer \"{{name}}\" de votre panier ?",
     "confirmClear": "Retirer tous les articles de votre panier ?",
     "cancel": "Annuler",
     "confirm": "Retirer",
     "onlyLeft": "Plus que {{count}} en stock",
-    "maxQuantity": "C’est tout notre stock disponible",
-    "outOfStock": "Rupture de stock"
+    "maxQuantity": "C'est tout ce que nous avons en stock",
+    "outOfStock": "Rupture de stock",
+    "addMoreItems": "Ajouter plus d'articles",
+    "freeShippingUnlocked": "🎉 Livraison gratuite débloquée !",
+    "addMoreForFreeShipping": "Ajoutez <bold>{{amount}}</bold> pour la livraison gratuite",
+    "itemTotal": "Total",
+    "price": "Prix",
+    "removeThisItem": "Retirer cet article ?",
+    "clearYourEntireCart": "Vider tout votre panier ?",
+    "calculatedAtCheckout": "Calculé lors du paiement",
+    "exclShipping": "Hors frais de livraison",
+    "item": "article",
+    "items": "articles",
+    "qty": "Qté",
+    "secureSafeCheckout": "Paiement 100 % sécurisé",
+    "fastDeliveryWilayas": "Livraison rapide dans les 58 wilayas",
+    "easyExchange": "Échange facile sous 30 jours",
+    "clearConfirmBody": "Cela retirera tous les articles de votre panier. Cette action est irréversible."
   },
   "checkout": {
     "title": "Caisse",
@@ -415,6 +562,11 @@
     "howToMeasure": "Comment mesurer",
     "chestGuide": "Mesurez autour de la partie la plus large de votre poitrine, en gardant le ruban à mesurer horizontal.",
     "waistGuide": "Mesurez autour de votre taille naturelle, en gardant le ruban confortablement lâche.",
-    "hipGuide": "Mesurez autour de la partie la plus large de vos hanches."
+    "hipGuide": "Mesurez autour de la partie la plus large de vos hanches.",
+    "measurementsNote": "Toutes les mesures sont en centimètres (cm). Si vous hésitez entre deux tailles, nous vous recommandons de prendre la plus grande.",
+    "chestCm": "Poitrine (cm)",
+    "waistCm": "Taille (cm)",
+    "lengthCm": "Longueur (cm)",
+    "gotIt": "J'ai compris"
   }
 }

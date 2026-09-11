@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import { getErrorMessage } from '@/lib/errors';
 import toast from 'react-hot-toast';
 
@@ -159,8 +159,10 @@ export default function CartPage() {
         >
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-gray-700">receipt_long</span>
-            <span className="font-semibold text-navy">Order Summary</span>
-            <span className="text-xs text-gray-500">({cart.total_items} items)</span>
+            <span className="font-semibold text-navy">{t('cart.orderSummary')}</span>
+            <span className="text-xs text-gray-500">
+              ({cart.total_items} {cart.total_items === 1 ? t('cart.item') : t('cart.items')})
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="font-bold text-navy">{formatDA(subtotal)}</span>
@@ -183,22 +185,22 @@ export default function CartPage() {
           <div className="px-4 pb-4 border-t border-gray-100 pt-4 bg-gray-50">
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-600">Subtotal</span>
+                <span className="text-gray-600">{t('cart.subtotal')}</span>
                 <span className="font-medium">{formatDA(subtotal)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Shipping</span>
-                <span className="text-gray-500 text-xs">Calculated at checkout</span>
+                <span className="text-gray-600">{t('cart.shipping')}</span>
+                <span className="text-gray-500 text-xs">{t('cart.calculatedAtCheckout')}</span>
               </div>
               <div className="border-t border-gray-200 pt-2 flex justify-between font-bold">
-                <span>Total</span>
+                <span>{t('cart.total')}</span>
                 <span className="text-navy">{formatDA(subtotal)}</span>
               </div>
             </div>
             <Link href="/checkout" className="block mt-4">
               <button className="w-full bg-navy text-ivory py-3.5 rounded-xl font-bold text-sm hover:bg-navy-light transition-colors shadow-lg flex items-center justify-center gap-2">
                 <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
-                Order Now
+                {t('productDetail.orderNow')}
               </button>
             </Link>
           </div>
@@ -209,16 +211,16 @@ export default function CartPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-6 md:mb-8">
           <div>
-            <h1 className="text-2xl md:text-4xl font-extrabold text-navy">Shopping Cart</h1>
+            <h1 className="text-2xl md:text-4xl font-extrabold text-navy">{t('cart.title')}</h1>
             <p className="text-sm text-gray-500 mt-1">
-              {cart.total_items} {cart.total_items === 1 ? 'item' : 'items'}
+              {cart.total_items} {cart.total_items === 1 ? t('cart.item') : t('cart.items')}
             </p>
           </div>
           <button
             onClick={openClearModal}
             className="text-sm text-red-500 hover:text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors font-medium"
           >
-            Clear Cart
+            {t('cart.clearCart')}
           </button>
         </div>
 
@@ -229,12 +231,13 @@ export default function CartPage() {
               <span className="material-symbols-outlined text-camel-dark">local_shipping</span>
               <span className="text-sm font-semibold text-navy">
                 {freeShippingLeft === 0 ? (
-                  <span className="text-green-600 font-bold">🎉 Free Shipping Unlocked!</span>
+                  <span className="text-green-600 font-bold">{t('cart.freeShippingUnlocked')}</span>
                 ) : (
-                  <>
-                    Add <span className="text-navy font-bold">{formatDA(freeShippingLeft)}</span>{' '}
-                    more for free shipping
-                  </>
+                  <Trans
+                    i18nKey="cart.addMoreForFreeShipping"
+                    values={{ amount: formatDA(freeShippingLeft) }}
+                    components={{ bold: <span className="text-navy font-bold" /> }}
+                  />
                 )}
               </span>
             </div>
@@ -360,7 +363,7 @@ export default function CartPage() {
                           </button>
                         </div>
                         <div className="text-right">
-                          <p className="text-xs text-gray-400">Total</p>
+                          <p className="text-xs text-gray-400">{t('cart.itemTotal')}</p>
                           <p className="font-bold text-navy">{formatDA(itemTotal)}</p>
                         </div>
                       </div>
@@ -375,7 +378,7 @@ export default function CartPage() {
               className="flex items-center gap-2 text-navy hover:text-camel-dark text-sm font-medium mt-2"
             >
               <span className="material-symbols-outlined text-xl">add_shopping_cart</span>
-              Add more items
+              {t('cart.addMoreItems')}
             </Link>
           </div>
 
@@ -383,7 +386,7 @@ export default function CartPage() {
           <div className="hidden lg:block lg:col-span-5">
             <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 sticky top-24">
               <h2 className="text-xl font-extrabold text-navy mb-4 pb-4 border-b border-gray-100">
-                Order Summary
+                {t('cart.orderSummary')}
               </h2>
 
               <div className="space-y-3 mb-4 max-h-[300px] overflow-y-auto">
@@ -415,7 +418,9 @@ export default function CartPage() {
                           {item.size && item.color && ' / '}
                           {item.color && `${item.color}`}
                         </p>
-                        <p className="text-xs text-gray-400">Qty: {item.quantity}</p>
+                        <p className="text-xs text-gray-400">
+                          {t('cart.qty')}: {item.quantity}
+                        </p>
                       </div>
                       <p className="text-sm font-semibold text-navy">{formatDA(itemTotal)}</p>
                     </div>
@@ -425,28 +430,28 @@ export default function CartPage() {
 
               <div className="space-y-2 pt-4 border-t border-gray-100">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Subtotal</span>
+                  <span className="text-gray-600">{t('cart.subtotal')}</span>
                   <span className="font-medium">{formatDA(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Shipping</span>
-                  <span className="text-gray-500 text-xs">Calculated at checkout</span>
+                  <span className="text-gray-600">{t('cart.shipping')}</span>
+                  <span className="text-gray-500 text-xs">{t('cart.calculatedAtCheckout')}</span>
                 </div>
               </div>
 
               <div className="border-t border-gray-200 mt-4 pt-4">
                 <div className="flex justify-between items-baseline mb-4">
-                  <span className="text-lg font-bold text-navy">Total</span>
+                  <span className="text-lg font-bold text-navy">{t('cart.total')}</span>
                   <div className="text-right">
                     <p className="text-2xl font-extrabold text-navy">{formatDA(subtotal)}</p>
-                    <p className="text-xs text-gray-400">Excl. shipping</p>
+                    <p className="text-xs text-gray-400">{t('cart.exclShipping')}</p>
                   </div>
                 </div>
 
                 <Link href="/checkout">
                   <button className="w-full py-4 bg-navy text-ivory font-bold rounded-2xl hover:bg-navy-light transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
                     <span className="material-symbols-outlined text-xl">shopping_bag</span>
-                    Order Now
+                    {t('productDetail.orderNow')}
                   </button>
                 </Link>
               </div>
@@ -457,17 +462,17 @@ export default function CartPage() {
                   <span className="material-symbols-outlined text-green-600 text-lg">
                     verified_user
                   </span>
-                  100% Secure & Safe Checkout
+                  {t('cart.secureSafeCheckout')}
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
                   <span className="material-symbols-outlined text-camel-dark text-lg">
                     local_shipping
                   </span>
-                  Fast Delivery to All 58 Wilayas
+                  {t('cart.fastDeliveryWilayas')}
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
                   <span className="material-symbols-outlined text-camel-dark text-lg">cached</span>
-                  30-Day Easy Exchange
+                  {t('cart.easyExchange')}
                 </div>
               </div>
             </div>
@@ -479,13 +484,13 @@ export default function CartPage() {
       <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 p-4 shadow-2xl z-20">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs text-gray-500">Total</p>
+            <p className="text-xs text-gray-500">{t('cart.total')}</p>
             <p className="text-xl font-extrabold text-navy">{formatDA(subtotal)}</p>
           </div>
           <Link href="/checkout" className="flex-1 max-w-xs">
             <button className="w-full py-3.5 bg-navy text-ivory font-bold rounded-2xl hover:bg-navy-light transition-colors shadow-xl flex items-center justify-center gap-2">
               <span className="material-symbols-outlined text-xl">shopping_bag</span>
-              Order Now
+              {t('productDetail.orderNow')}
             </button>
           </Link>
         </div>
@@ -501,12 +506,14 @@ export default function CartPage() {
               </span>
             </div>
             <h3 className="text-lg font-extrabold text-navy text-center mb-2">
-              {confirmModal.type === 'clear' ? 'Clear Your Entire Cart?' : 'Remove This Item?'}
+              {confirmModal.type === 'clear'
+                ? t('cart.clearYourEntireCart')
+                : t('cart.removeThisItem')}
             </h3>
             <p className="text-sm text-gray-500 text-center mb-6">
               {confirmModal.type === 'clear'
-                ? 'This will remove all items from your cart. This action cannot be undone.'
-                : `Remove "${confirmModal.itemName}" from your shopping cart?`}
+                ? t('cart.clearConfirmBody')
+                : t('cart.confirmRemove', { name: confirmModal.itemName })}
             </p>
             <div className="flex gap-3">
               <button
@@ -514,7 +521,7 @@ export default function CartPage() {
                 disabled={isDeleting}
                 className="flex-1 py-3 border border-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
-                Cancel
+                {t('cart.cancel')}
               </button>
               <button
                 onClick={handleConfirmDelete}
@@ -526,7 +533,7 @@ export default function CartPage() {
                 ) : (
                   <>
                     <span className="material-symbols-outlined text-lg">delete</span>
-                    Remove
+                    {t('cart.confirm')}
                   </>
                 )}
               </button>
