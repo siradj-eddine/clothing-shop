@@ -638,89 +638,88 @@ export default function ProductsClient() {
                       maxTilt={10}
                       glareStrength={0.16}
                     >
-                    <div
-                      className="group relative flex flex-col bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/30 hover:border-primary/40 hover:shadow-xl transition-all duration-300"
-                    >
-                      {/* Image Container */}
-                      <div className="relative w-full aspect-[3/4] bg-surface-container-low overflow-hidden">
-                        <Link href={`/product/${product.slug}`} className="block w-full h-full">
-                          {product.main_image_url ? (
-                            <Image
-                              src={product.main_image_url}
-                              alt={product.name}
-                              fill
-                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-outline">
-                              <span className="material-symbols-outlined text-4xl">
-                                image_not_supported
-                              </span>
-                            </div>
-                          )}
-                        </Link>
-
-                        {/* Badges */}
-                        <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
-                          {isSoldOut ? (
-                            <span className="px-2.5 py-1 bg-error text-on-error text-[11px] font-bold rounded-full shadow-sm">
-                              {t('products.soldOut') || 'Sold Out'}
-                            </span>
-                          ) : isLowStock ? (
-                            <span className="px-2.5 py-1 bg-orange-600 text-white text-[11px] font-bold rounded-full shadow-sm">
-                              {t('products.lowStock') || 'Low Stock'}
-                            </span>
-                          ) : null}
-                        </div>
-
-                        {/* Quick Add Button Overlay */}
-                        <div className="absolute bottom-3 inset-x-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                          <button
-                            onClick={() => handleQuickAddToCart(product)}
-                            disabled={isSoldOut}
-                            className={`w-full py-2.5 px-4 rounded-2xl font-label-md text-xs font-bold shadow-lg flex items-center justify-center gap-1.5 transition-all ${
-                              isSoldOut
-                                ? 'bg-surface-container-low text-outline cursor-not-allowed'
-                                : 'bg-primary hover:bg-primary/95 text-on-primary active:scale-95'
-                            }`}
-                          >
-                            <span className="material-symbols-outlined text-[18px]">
-                              shopping_bag
-                            </span>
-                            {isSoldOut ? 'Out of stock' : 'Quick Add'}
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Info Container */}
-                      <div className="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                          {product.category_name && (
-                            <span className="text-[11px] uppercase tracking-wider text-outline font-semibold block mb-1">
-                              {product.category_name}
-                            </span>
-                          )}
-                          <Link href={`/product/${product.slug}`}>
-                            <h3 className="font-title-lg text-sm sm:text-base font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-1">
-                              {product.name}
-                            </h3>
+                      <div className="group relative flex flex-col bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/30 hover:border-primary/40 hover:shadow-xl transition-all duration-300">
+                        {/* Image Container */}
+                        <div className="relative w-full aspect-[3/4] bg-surface-container-low overflow-hidden">
+                          <Link href={`/product/${product.slug}`} className="block w-full h-full">
+                            {product.main_image_url ? (
+                              <Image
+                                src={product.main_image_url}
+                                alt={product.name}
+                                fill
+                                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-outline">
+                                <span className="material-symbols-outlined text-4xl">
+                                  image_not_supported
+                                </span>
+                              </div>
+                            )}
                           </Link>
+
+                          {/* Badges */}
+                          <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
+                            {isSoldOut ? (
+                              <span className="px-2.5 py-1 bg-error text-on-error text-[11px] font-bold rounded-full shadow-sm">
+                                {t('products.soldOut') || 'Sold Out'}
+                              </span>
+                            ) : isLowStock ? (
+                              <span className="px-2.5 py-1 bg-orange-600 text-white text-[11px] font-bold rounded-full shadow-sm">
+                                {t('products.lowStock') || 'Low Stock'}
+                              </span>
+                            ) : null}
+                          </div>
+
+                          {/* Quick Add Button Overlay */}
+                          <div className="absolute bottom-3 inset-x-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            <button
+                              onClick={() => handleQuickAddToCart(product)}
+                              disabled={isSoldOut}
+                              className={`w-full py-2.5 px-4 rounded-2xl font-label-md text-xs font-bold shadow-lg flex items-center justify-center gap-1.5 transition-all ${
+                                isSoldOut
+                                  ? 'bg-surface-container-low text-outline cursor-not-allowed'
+                                  : 'bg-primary hover:bg-primary/95 text-on-primary active:scale-95'
+                              }`}
+                            >
+                              <span className="material-symbols-outlined text-[18px]">
+                                shopping_bag
+                              </span>
+                              {isSoldOut ? 'Out of stock' : 'Quick Add'}
+                            </button>
+                          </div>
                         </div>
 
-                        <div className="flex items-baseline justify-between mt-3 pt-2 border-t border-outline-variant/20">
-                          <span className="font-headline-sm text-base sm:text-lg font-black text-primary">
-                            {formatDA(product.price)}
-                          </span>
+                        {/* Info Container */}
+                        <div className="p-4 flex-1 flex flex-col justify-between">
+                          <div>
+                            {product.category_name && (
+                              <span className="text-[11px] uppercase tracking-wider text-outline font-semibold block mb-1">
+                                {product.category_name}
+                              </span>
+                            )}
+                            <Link href={`/product/${product.slug}`}>
+                              <h3 className="font-title-lg text-sm sm:text-base font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-1">
+                                {product.name}
+                              </h3>
+                            </Link>
+                          </div>
 
-                          {product.sizes && product.sizes.length > 0 && (
-                            <span className="text-[11px] text-outline font-medium">
-                              {product.sizes.length} {product.sizes.length === 1 ? 'size' : 'sizes'}
+                          <div className="flex items-baseline justify-between mt-3 pt-2 border-t border-outline-variant/20">
+                            <span className="font-headline-sm text-base sm:text-lg font-black text-primary">
+                              {formatDA(product.price)}
                             </span>
-                          )}
+
+                            {product.sizes && product.sizes.length > 0 && (
+                              <span className="text-[11px] text-outline font-medium">
+                                {product.sizes.length}{' '}
+                                {product.sizes.length === 1 ? 'size' : 'sizes'}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
-                    </div>
                     </ThreeDTilt>
                   );
                 })}
