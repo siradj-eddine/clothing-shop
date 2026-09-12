@@ -7,6 +7,7 @@ import { useCart } from '@/context/CartContext';
 import { useTranslation, Trans } from 'react-i18next';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import ThreeDTilt from '@/components/common/ThreeDTilt';
 
 interface HomeClientProps {
   initialProducts: Product[];
@@ -151,14 +152,19 @@ export default function Home({ initialProducts }: HomeClientProps) {
         ) : (
           <div className="grid grid-cols-2 border-l border-t border-outline md:grid-cols-3 lg:grid-cols-4">
             {featuredProducts.map((product) => (
-              <div
+              <ThreeDTilt
                 key={product.id}
-                className="group relative border-b border-r border-outline bg-white transition-colors hover:border-camel"
+                className="rounded-2xl"
+                maxTilt={10}
+                glareStrength={0.14}
               >
-                <Link
-                  href={`/product/${product.slug}`}
-                  className="relative block aspect-[3/4] overflow-hidden bg-sand"
+                <div
+                  className="group relative border-b border-r border-outline bg-white rounded-2xl transition-colors hover:border-camel"
                 >
+                  <Link
+                    href={`/product/${product.slug}`}
+                    className="relative block aspect-[3/4] overflow-hidden bg-sand rounded-2xl"
+                  >
                   {product.main_image_url ? (
                     <Image
                       src={product.main_image_url}
@@ -212,7 +218,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
                       </button>
                     </div>
                   )}
-                </Link>
+                  </Link>
+                </div>
+              </ThreeDTilt>
 
                 <div className="p-4 sm:p-5">
                   <Link href={`/product/${product.slug}`}>
@@ -333,11 +341,16 @@ export default function Home({ initialProducts }: HomeClientProps) {
           {categories.map((cat) => {
             const title = t(`homepage.categories.${cat.slug}.title`);
             return (
-              <Link
+              <ThreeDTilt
                 key={cat.slug}
-                href={`/product?category=${cat.slug}`}
-                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                className="rounded-xl overflow-hidden"
+                maxTilt={10}
+                glareStrength={0.16}
               >
+                <Link
+                  href={`/product?category=${cat.slug}`}
+                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                >
                 <Image
                   src={cat.image}
                   alt={`${title} - Brothers Shop Algeria`}
@@ -355,7 +368,8 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                   <span className="material-symbols-outlined text-lg text-navy">arrow_forward</span>
                 </div>
-              </Link>
+                </Link>
+              </ThreeDTilt>
             );
           })}
         </div>

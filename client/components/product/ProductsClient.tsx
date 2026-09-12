@@ -7,6 +7,7 @@ import { productsApi } from '@/lib/api';
 import { useCart } from '@/context/CartContext';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
+import ThreeDTilt from '@/components/common/ThreeDTilt';
 
 interface Product {
   id: number;
@@ -631,8 +632,13 @@ export default function ProductsClient() {
                   const isLowStock = product.stock > 0 && product.stock <= 5;
 
                   return (
-                    <div
+                    <ThreeDTilt
                       key={product.id}
+                      className="rounded-3xl overflow-hidden"
+                      maxTilt={10}
+                      glareStrength={0.16}
+                    >
+                    <div
                       className="group relative flex flex-col bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/30 hover:border-primary/40 hover:shadow-xl transition-all duration-300"
                     >
                       {/* Image Container */}
@@ -715,6 +721,7 @@ export default function ProductsClient() {
                         </div>
                       </div>
                     </div>
+                    </ThreeDTilt>
                   );
                 })}
               </div>

@@ -148,6 +148,33 @@ body {
   transition: transform 300ms ease-in-out;
 }
 
+/* ---- 3D Tilt (best-effort, no WebGL) ---- */
+.three-d-tilt {
+  position: relative;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.tilt-glint {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glint-x, 50%) var(--glint-y, 50%),
+    rgba(var(--glint-rgb, 198, 156, 109), var(--glint-alpha, 0.22)) 0%,
+    rgba(var(--glint-rgb, 198, 156, 109), 0.0) 55%
+  );
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+  mix-blend-mode: soft-light;
+}
+
+.three-d-tilt:focus-visible {
+  outline: 2px solid rgba(198, 156, 109, 0.7);
+  outline-offset: 3px;
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -157,5 +184,13 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .three-d-tilt {
+    transform: none !important;
+  }
+
+  .tilt-glint {
+    opacity: 0 !important;
   }
 }
