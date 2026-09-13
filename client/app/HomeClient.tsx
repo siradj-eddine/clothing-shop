@@ -58,7 +58,6 @@ export default function Home({ initialProducts }: HomeClientProps) {
     <div className="min-h-screen bg-ivory text-navy">
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy text-ivory">
-        {/* Soft, static warm glow — no scattered motion */}
         <div
           aria-hidden
           className="pointer-events-none absolute -top-40 right-[-12%] h-[440px] w-[440px] rounded-full bg-camel/10 blur-3xl"
@@ -101,7 +100,6 @@ export default function Home({ initialProducts }: HomeClientProps) {
             </Link>
           </div>
 
-          {/* Trust signals — hairline separated, not boxed */}
           <dl className="mx-auto mt-14 flex max-w-lg items-center justify-center divide-x divide-ivory/15">
             <div className="px-6 text-center sm:px-8">
               <dd className="font-serif text-3xl text-ivory md:text-4xl">58</dd>
@@ -158,100 +156,97 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 maxTilt={10}
                 glareStrength={0.14}
               >
-                <div
-                  className="group relative border-b border-r border-outline bg-white rounded-2xl transition-colors hover:border-camel"
-                >
+                <div className="group relative border-b border-r border-outline bg-white rounded-2xl transition-colors hover:border-camel">
                   <Link
                     href={`/product/${product.slug}`}
-                    className="relative block aspect-[3/4] overflow-hidden bg-sand rounded-2xl"
+                    className="relative block aspect-[3/4] overflow-hidden bg-sand rounded-t-2xl"
                   >
-                  {product.main_image_url ? (
-                    <Image
-                      src={product.main_image_url}
-                      alt={product.name}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-camel/40">
-                      <span className="material-symbols-outlined text-5xl">
-                        image_not_supported
-                      </span>
+                    {product.main_image_url ? (
+                      <Image
+                        src={product.main_image_url}
+                        alt={product.name}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-camel/40">
+                        <span className="material-symbols-outlined text-5xl">
+                          image_not_supported
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Badge */}
+                    <div className="absolute left-3 top-3">
+                      {product.stock === 0 ? (
+                        <span className="rounded-sm bg-navy px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ivory sm:text-xs">
+                          {t('products.soldOut') || 'Sold Out'}
+                        </span>
+                      ) : product.stock < 10 ? (
+                        <span className="rounded-sm bg-camel px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-navy sm:text-xs">
+                          {t('products.lowStock') || 'Low Stock'}
+                        </span>
+                      ) : null}
                     </div>
-                  )}
 
-                  {/* Badge */}
-                  <div className="absolute left-3 top-3">
-                    {product.stock === 0 ? (
-                      <span className="rounded-sm bg-navy px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ivory sm:text-xs">
-                        {t('products.soldOut') || 'Sold Out'}
-                      </span>
-                    ) : product.stock < 10 ? (
-                      <span className="rounded-sm bg-camel px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-navy sm:text-xs">
-                        {t('products.lowStock') || 'Low Stock'}
-                      </span>
-                    ) : null}
-                  </div>
+                    {/* Quick add overlay */}
+                    {product.stock > 0 && (
+                      <div className="absolute inset-x-0 bottom-0 z-20 translate-y-0 opacity-100 transition-all duration-300 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleQuickAdd(product);
+                          }}
+                          disabled={addingId === product.id}
+                          className="flex w-full items-center justify-center gap-2 bg-navy py-3.5 px-4 text-xs font-semibold uppercase tracking-wide text-ivory transition-all hover:bg-navy-light active:scale-[0.98] sm:text-sm"
+                        >
+                          {addingId === product.id ? (
+                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-ivory border-t-transparent" />
+                          ) : (
+                            <>
+                              <span className="material-symbols-outlined text-[16px] sm:text-[18px]">
+                                shopping_bag
+                              </span>
+                              <span className="hidden sm:inline">{t('homepage.quickAdd')}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
+                  </Link>
 
-                  {/* Quick add overlay */}
-                  {product.stock > 0 && (
-                    <div className="absolute inset-x-0 bottom-0 z-20 translate-y-0 opacity-100 transition-all duration-300 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+                  <div className="p-4 sm:p-5">
+                    <Link href={`/product/${product.slug}`}>
+                      <h3 className="mb-1 line-clamp-1 text-sm font-semibold text-navy transition-colors hover:text-camel-dark sm:text-base">
+                        {product.name}
+                      </h3>
+                    </Link>
+                    {product.category_name && (
+                      <p className="mb-2 text-[11px] font-medium text-muted sm:text-xs">
+                        {product.category_name}
+                      </p>
+                    )}
+                    <div className="mt-2 flex items-center justify-between sm:mt-3">
+                      <span className="text-base font-semibold text-navy sm:text-lg">
+                        {formatDA(product.price)}
+                      </span>
                       <button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleQuickAdd(product);
-                        }}
-                        disabled={addingId === product.id}
-                        className="flex w-full items-center justify-center gap-2 bg-navy py-3.5 px-4 text-xs font-semibold uppercase tracking-wide text-ivory transition-all hover:bg-navy-light active:scale-[0.98] sm:text-sm"
+                        onClick={() => handleQuickAdd(product)}
+                        disabled={product.stock === 0 || addingId === product.id}
+                        aria-label={t('homepage.addToCartAria', { name: product.name })}
+                        className={`rounded-md p-2 transition-all sm:hidden ${
+                          product.stock === 0
+                            ? 'bg-sand text-muted'
+                            : 'bg-navy text-ivory active:scale-95'
+                        }`}
                       >
-                        {addingId === product.id ? (
-                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-ivory border-t-transparent" />
-                        ) : (
-                          <>
-                            <span className="material-symbols-outlined text-[16px] sm:text-[18px]">
-                              shopping_bag
-                            </span>
-                            <span className="hidden sm:inline">{t('homepage.quickAdd')}</span>
-                          </>
-                        )}
+                        <span className="material-symbols-outlined text-[18px]">add</span>
                       </button>
                     </div>
-                  )}
-                  </Link>
-                </div>
-              </ThreeDTilt>
-
-                <div className="p-4 sm:p-5">
-                  <Link href={`/product/${product.slug}`}>
-                    <h3 className="mb-1 line-clamp-1 text-sm font-semibold text-navy transition-colors hover:text-camel-dark sm:text-base">
-                      {product.name}
-                    </h3>
-                  </Link>
-                  {product.category_name && (
-                    <p className="mb-2 text-[11px] font-medium text-muted sm:text-xs">
-                      {product.category_name}
-                    </p>
-                  )}
-                  <div className="mt-2 flex items-center justify-between sm:mt-3">
-                    <span className="text-base font-semibold text-navy sm:text-lg">
-                      {formatDA(product.price)}
-                    </span>
-                    <button
-                      onClick={() => handleQuickAdd(product)}
-                      disabled={product.stock === 0 || addingId === product.id}
-                      aria-label={t('homepage.addToCartAria', { name: product.name })}
-                      className={`rounded-md p-2 transition-all sm:hidden ${
-                        product.stock === 0
-                          ? 'bg-sand text-muted'
-                          : 'bg-navy text-ivory active:scale-95'
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-[18px]">add</span>
-                    </button>
                   </div>
                 </div>
-              </div>
+              </ThreeDTilt>
             ))}
           </div>
         )}
@@ -349,25 +344,27 @@ export default function Home({ initialProducts }: HomeClientProps) {
               >
                 <Link
                   href={`/product?category=${cat.slug}`}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
                 >
-                <Image
-                  src={cat.image}
-                  alt={`${title} - Brothers Shop Algeria`}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4 text-ivory md:p-6">
-                  <h3 className="font-serif text-lg font-semibold md:text-2xl">{title}</h3>
-                  <p className="text-xs text-ivory/80 md:text-sm">
-                    {t(`homepage.categories.${cat.slug}.description`)}
-                  </p>
-                </div>
-                <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                  <span className="material-symbols-outlined text-lg text-navy">arrow_forward</span>
-                </div>
+                  <Image
+                    src={cat.image}
+                    alt={`${title} - Brothers Shop Algeria`}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-ivory md:p-6">
+                    <h3 className="font-serif text-lg font-semibold md:text-2xl">{title}</h3>
+                    <p className="text-xs text-ivory/80 md:text-sm">
+                      {t(`homepage.categories.${cat.slug}.description`)}
+                    </p>
+                  </div>
+                  <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                    <span className="material-symbols-outlined text-lg text-navy">
+                      arrow_forward
+                    </span>
+                  </div>
                 </Link>
               </ThreeDTilt>
             );
@@ -486,7 +483,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </div>
       </section>
 
-      {/* Closing / SEO — dark bookend */}
+      {/* Closing / SEO */}
       <section className="bg-navy text-ivory">
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-20">
           <span className="inline-flex items-center gap-3 text-sm font-medium text-camel">
