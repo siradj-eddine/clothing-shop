@@ -8,6 +8,7 @@ import { useCart } from '@/context/CartContext';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import ThreeDTilt from '@/components/common/ThreeDTilt';
+import { Reveal, StaggerGrid } from '@/components/motion';
 
 interface Product {
   id: number;
@@ -207,7 +208,7 @@ export default function ProductsClient() {
       <div className="bg-gradient-to-r from-primary/10 via-surface-variant/30 to-primary/5 border-b border-outline-variant/30">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-xl">
+            <Reveal className="max-w-xl">
               <span className="text-xs uppercase tracking-widest font-bold text-primary mb-2 block">
                 Brothers Shop Collection
               </span>
@@ -218,7 +219,7 @@ export default function ProductsClient() {
                 {t('products.subtitle') ||
                   'Explore our latest arrivals crafted with unmatched comfort, durability, and modern style.'}
               </p>
-            </div>
+            </Reveal>
 
             {/* Search Box in Header */}
             <div className="w-full md:w-80">
@@ -626,7 +627,10 @@ export default function ProductsClient() {
               </div>
             ) : (
               /* Product Cards Grid */
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-4 md:gap-6">
+              <StaggerGrid
+                key={`${currentPage}-${selectedCategory}-${sortBy}-${searchQuery}`}
+                className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-4 md:gap-6"
+              >
                 {products.map((product) => {
                   const isSoldOut = product.stock <= 0;
                   const isLowStock = product.stock > 0 && product.stock <= 5;
@@ -723,7 +727,7 @@ export default function ProductsClient() {
                     </ThreeDTilt>
                   );
                 })}
-              </div>
+              </StaggerGrid>
             )}
 
             {/* Pagination Controls */}

@@ -8,6 +8,7 @@ import { useTranslation, Trans } from 'react-i18next';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import ThreeDTilt from '@/components/common/ThreeDTilt';
+import { HeroMotion, Reveal, StaggerGrid } from '@/components/motion';
 
 interface HomeClientProps {
   initialProducts: Product[];
@@ -68,58 +69,60 @@ export default function Home({ initialProducts }: HomeClientProps) {
         />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 py-24 md:py-36 text-center">
-          <span className="inline-flex items-center gap-3 text-sm font-medium text-camel">
-            <span className="h-px w-8 bg-camel" />
-            {t('homepage.newArrivals')}
-          </span>
+          <HeroMotion>
+            <span className="inline-flex items-center gap-3 text-sm font-medium text-camel">
+              <span className="h-px w-8 bg-camel" />
+              {t('homepage.newArrivals')}
+            </span>
 
-          <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ivory sm:text-6xl md:text-7xl">
-            {t('hero.title') || 'Menswear, tailored for everyday'}
-          </h1>
+            <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ivory sm:text-6xl md:text-7xl">
+              {t('hero.title') || 'Menswear, tailored for everyday'}
+            </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ivory/70 md:text-lg">
-            {t('hero.subtitle') ||
-              'Premium essentials cut from considered fabrics — modern shapes for the way you actually dress, delivered across Algeria.'}
-          </p>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ivory/70 md:text-lg">
+              {t('hero.subtitle') ||
+                'Premium essentials cut from considered fabrics — modern shapes for the way you actually dress, delivered across Algeria.'}
+            </p>
 
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
-            <Link
-              href="/product"
-              className="group inline-flex items-center justify-center gap-2 rounded-md bg-camel px-8 py-4 font-semibold text-navy transition-colors hover:bg-camel-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-camel focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-            >
-              {t('hero.button') || 'Shop the collection'}
-              <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-0.5">
-                arrow_forward
-              </span>
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex items-center justify-center rounded-md border border-ivory/25 px-8 py-4 font-semibold text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory/50 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-            >
-              {t('homepage.ourStory')}
-            </Link>
-          </div>
-
-          <dl className="mx-auto mt-14 flex max-w-lg items-center justify-center divide-x divide-ivory/15">
-            <div className="px-6 text-center sm:px-8">
-              <dd className="font-serif text-3xl text-ivory md:text-4xl">58</dd>
-              <dt className="mt-1 text-xs text-ivory/50">{t('homepage.wilayasCovered')}</dt>
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link
+                href="/product"
+                className="group inline-flex items-center justify-center gap-2 rounded-md bg-camel px-8 py-4 font-semibold text-navy transition-colors hover:bg-camel-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-camel focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              >
+                {t('hero.button') || 'Shop the collection'}
+                <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-0.5">
+                  arrow_forward
+                </span>
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center justify-center rounded-md border border-ivory/25 px-8 py-4 font-semibold text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory/50 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              >
+                {t('homepage.ourStory')}
+              </Link>
             </div>
-            <div className="px-6 text-center sm:px-8">
-              <dd className="font-serif text-3xl text-ivory md:text-4xl">10K+</dd>
-              <dt className="mt-1 text-xs text-ivory/50">{t('homepage.happyCustomers')}</dt>
-            </div>
-            <div className="px-6 text-center sm:px-8">
-              <dd className="font-serif text-3xl text-ivory md:text-4xl">24h</dd>
-              <dt className="mt-1 text-xs text-ivory/50">{t('homepage.fastDeliveryStat')}</dt>
-            </div>
-          </dl>
+
+            <dl className="mx-auto mt-14 flex max-w-lg items-center justify-center divide-x divide-ivory/15">
+              <div className="px-6 text-center sm:px-8">
+                <dd className="font-serif text-3xl text-ivory md:text-4xl">58</dd>
+                <dt className="mt-1 text-xs text-ivory/50">{t('homepage.wilayasCovered')}</dt>
+              </div>
+              <div className="px-6 text-center sm:px-8">
+                <dd className="font-serif text-3xl text-ivory md:text-4xl">10K+</dd>
+                <dt className="mt-1 text-xs text-ivory/50">{t('homepage.happyCustomers')}</dt>
+              </div>
+              <div className="px-6 text-center sm:px-8">
+                <dd className="font-serif text-3xl text-ivory md:text-4xl">24h</dd>
+                <dt className="mt-1 text-xs text-ivory/50">{t('homepage.fastDeliveryStat')}</dt>
+              </div>
+            </dl>
+          </HeroMotion>
         </div>
       </section>
 
       {/* Featured Products */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-14">
+        <Reveal className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-14">
           <div>
             <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
               <span className="h-px w-8 bg-camel" />
@@ -138,7 +141,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               arrow_forward
             </span>
           </Link>
-        </div>
+        </Reveal>
 
         {featuredProducts.length === 0 ? (
           <div className="rounded-lg border border-outline bg-white py-16 text-center">
@@ -148,7 +151,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <p className="text-sm font-medium text-muted">{t('homepage.noProducts')}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 border-l border-t border-outline md:grid-cols-3 lg:grid-cols-4">
+          <StaggerGrid className="grid grid-cols-2 border-l border-t border-outline md:grid-cols-3 lg:grid-cols-4">
             {featuredProducts.map((product) => (
               <ThreeDTilt
                 key={product.id}
@@ -248,7 +251,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 </div>
               </ThreeDTilt>
             ))}
-          </div>
+          </StaggerGrid>
         )}
 
         <div className="mt-10 text-center sm:hidden">
@@ -265,7 +268,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
       {/* Why shop with us */}
       <section className="bg-sand">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-          <div className="mb-10 max-w-2xl md:mb-14">
+          <Reveal className="mb-10 max-w-2xl md:mb-14">
             <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
               <span className="h-px w-8 bg-camel" />
               {t('homepage.ourPromise')}
@@ -273,9 +276,12 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
               {t('homepage.consideredQuality')}
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-outline bg-white sm:grid-cols-2 md:grid-cols-3">
+          <Reveal
+            delay={0.1}
+            className="grid grid-cols-1 overflow-hidden rounded-lg border border-outline bg-white sm:grid-cols-2 md:grid-cols-3"
+          >
             <div className="border-b border-outline p-8 sm:border-r md:p-10 md:border-b-0">
               <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
                 <span className="material-symbols-outlined text-[28px] text-camel">
@@ -313,13 +319,13 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 {t('homepage.easyReturnsText')}
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Shop by category */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-        <div className="mb-10 max-w-2xl md:mb-14">
+        <Reveal className="mb-10 max-w-2xl md:mb-14">
           <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
             <span className="h-px w-8 bg-camel" />
             {t('homepage.shopByCategory')}
@@ -330,9 +336,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
           <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
             {t('homepage.browseCollection')}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+        <StaggerGrid className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
           {categories.map((cat) => {
             const title = t(`homepage.categories.${cat.slug}.title`);
             return (
@@ -369,13 +375,13 @@ export default function Home({ initialProducts }: HomeClientProps) {
               </ThreeDTilt>
             );
           })}
-        </div>
+        </StaggerGrid>
       </section>
 
       {/* Customer reviews */}
       <section className="bg-sand">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-          <div className="mb-10 max-w-2xl md:mb-14">
+          <Reveal className="mb-10 max-w-2xl md:mb-14">
             <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
               <span className="h-px w-8 bg-camel" />
               {t('homepage.customerReviews')}
@@ -399,9 +405,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 {t('homepage.fromReviews', { count: reviews.length })}
               </span>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          <Reveal delay={0.1} className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
             {reviews.map((review) => (
               <figure
                 key={review.id}
@@ -442,13 +448,13 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 </p>
               </figure>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-24">
-        <div className="mb-10 max-w-2xl md:mb-14">
+        <Reveal className="mb-10 max-w-2xl md:mb-14">
           <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
             <span className="h-px w-8 bg-camel" />
             {t('homepage.questionsAnswered')}
@@ -459,9 +465,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
           <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
             {t('homepage.commonQuestions')}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="space-y-3">
+        <Reveal delay={0.1} className="space-y-3">
           {faqIds.map((id) => (
             <details
               key={id}
@@ -480,12 +486,12 @@ export default function Home({ initialProducts }: HomeClientProps) {
               </div>
             </details>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       {/* Closing / SEO */}
       <section className="bg-navy text-ivory">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-20">
+        <Reveal className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-20">
           <span className="inline-flex items-center gap-3 text-sm font-medium text-camel">
             <span className="h-px w-8 bg-camel" />
             {t('homepage.aboutBrothersShop')}
@@ -513,7 +519,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               />
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
