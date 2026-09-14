@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion, useInView } from 'framer-motion';
+import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { motionTokens } from './tokens';
 
@@ -8,8 +9,6 @@ interface SectionTypographyRevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
-  /** Stagger between each word. Default 0.03s. */
-  wordStagger?: number;
 }
 
 /**
@@ -21,10 +20,10 @@ export function SectionTypographyReveal({
   children,
   className,
   delay = 0,
-  wordStagger = 0.04,
 }: SectionTypographyRevealProps) {
   const prefersReducedMotion = useReducedMotion();
-  const ref = useInView({ once: true, margin: '-40px' });
+  const refEl = useRef(null);
+  const inView = useInView(refEl, { once: true, amount: 0.3 });
 
   // If children are simple text, wrap in spans; otherwise pass through
   if (prefersReducedMotion) {
@@ -33,9 +32,10 @@ export function SectionTypographyReveal({
 
   return (
     <motion.div
+      ref={refEl}
       className={className}
       initial={{ opacity: 0 }}
-      animate={ref ? { opacity: 1 } : { opacity: 0 }}
+      animate={inView ? { opacity: 1 } : { opacity: 0 }}
       transition={{ duration: motionTokens.duration, ease: motionTokens.ease, delay }}
     >
       {children}
@@ -57,7 +57,8 @@ export function WordStaggerHeading({
   delay?: number;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const ref = useInView({ once: true, margin: '-40px' });
+  const refEl = useRef(null);
+  const inView = useInView(refEl, { once: true, amount: 0.2 });
   const words = children.split(' ');
 
   if (prefersReducedMotion) {
@@ -65,14 +66,14 @@ export function WordStaggerHeading({
   }
 
   return (
-    <span className={className}>
+    <span ref={refEl} className={className}>
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
           className="inline-block"
           initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
           animate={
-            ref
+            inView
               ? { opacity: 1, y: 0, filter: 'blur(0px)' }
               : { opacity: 0, y: 20, filter: 'blur(4px)' }
           }
@@ -107,7 +108,8 @@ export function LetterStaggerHeading({
   stagger?: number;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const ref = useInView({ once: true, margin: '-40px' });
+  const refEl = useRef(null);
+  const inView = useInView(refEl, { once: true, amount: 0.2 });
 
   if (prefersReducedMotion) {
     return <span className={className}>{children}</span>;
@@ -116,14 +118,14 @@ export function LetterStaggerHeading({
   const chars = children.split('');
 
   return (
-    <span className={className}>
+    <span ref={refEl} className={className}>
       {chars.map((char, i) => (
         <motion.span
           key={`${char}-${i}`}
           className="inline-block"
           initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
           animate={
-            ref
+            inView
               ? { opacity: 1, y: 0, filter: 'blur(0px)' }
               : { opacity: 0, y: 30, filter: 'blur(6px)' }
           }
@@ -158,7 +160,8 @@ export function CinematicCategoryCard({
   delay?: number;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const ref = useInView({ once: true, margin: '-40px' });
+  const refEl = useRef(null);
+  const inView = useInView(refEl, { once: true, amount: 0.2 });
 
   // Alternate slide direction: even = left, odd = right
   const slideX = index % 2 === 0 ? -60 : 60;
@@ -169,9 +172,10 @@ export function CinematicCategoryCard({
 
   return (
     <motion.div
+      ref={refEl}
       className={className}
       initial={{ opacity: 0, x: slideX, scale: 0.9 }}
-      animate={ref ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: slideX, scale: 0.9 }}
+      animate={inView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: slideX, scale: 0.9 }}
       transition={{
         duration: 0.7,
         ease: [0.22, 1, 0.36, 1],
