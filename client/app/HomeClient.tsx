@@ -8,7 +8,22 @@ import { useTranslation, Trans } from 'react-i18next';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import ThreeDTilt from '@/components/common/ThreeDTilt';
-import { HeroMotion, Reveal, StaggerGrid } from '@/components/motion';
+import { motion } from 'framer-motion';
+import { Reveal } from '@/components/motion/Reveal';
+import { StaggerGrid } from '@/components/motion/StaggerGrid';
+import {
+  CinematicHeroMotion,
+  BreathingCTA,
+  CountUp,
+  FloatingParticles,
+  ScrollMorphDivider,
+  ScrollSwoosh,
+  WordStaggerHeading,
+  LetterStaggerHeading,
+  CinematicCategoryCard,
+  ShineSweep,
+} from '@/components/motion';
+import { motionTokens } from '@/components/motion/tokens';
 
 interface HomeClientProps {
   initialProducts: Product[];
@@ -57,8 +72,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
 
   return (
     <div className="min-h-screen bg-ivory text-navy">
-      {/* Hero */}
+      {/* Hero — cinematic with floating particles */}
       <section className="relative overflow-hidden bg-navy text-ivory">
+        {/* Ambient blur orbs */}
         <div
           aria-hidden
           className="pointer-events-none absolute -top-40 right-[-12%] h-[440px] w-[440px] rounded-full bg-camel/10 blur-3xl"
@@ -68,60 +84,93 @@ export default function Home({ initialProducts }: HomeClientProps) {
           className="pointer-events-none absolute bottom-[-25%] left-[-12%] h-[400px] w-[400px] rounded-full bg-navy-light/50 blur-3xl"
         />
 
+        {/* Floating fabric particles — GPU-accelerated, subtle */}
+        <FloatingParticles count={20} color="198,156,109" minSize={2} maxSize={5} mouseReactive />
+
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 py-24 md:py-36 text-center">
-          <HeroMotion>
+          <CinematicHeroMotion baseDelay={0.1}>
             <span className="inline-flex items-center gap-3 text-sm font-medium text-camel">
               <span className="h-px w-8 bg-camel" />
               {t('homepage.newArrivals')}
             </span>
 
+            {/* Letter-stagger title — each letter animates individually */}
             <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ivory sm:text-6xl md:text-7xl">
-              {t('hero.title') || 'Menswear, tailored for everyday'}
+              <LetterStaggerHeading>{t('hero.title') || 'Menswear, tailored for everyday'}</LetterStaggerHeading>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ivory/70 md:text-lg">
+            {/* Word-stagger subtitle */}
+            <motion.p
+              className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ivory/70 md:text-lg"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: motionTokens.ease, delay: 0.5 }}
+            >
               {t('hero.subtitle') ||
                 'Premium essentials cut from considered fabrics — modern shapes for the way you actually dress, delivered across Algeria.'}
-            </p>
+            </motion.p>
 
+            {/* Breathing CTAs */}
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
-              <Link
-                href="/product"
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-camel px-8 py-4 font-semibold text-navy transition-colors hover:bg-camel-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-camel focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              <BreathingCTA delay={0.7}>
+                <Link
+                  href="/product"
+                  className="group inline-flex items-center justify-center gap-2 rounded-md bg-camel px-8 py-4 font-semibold text-navy transition-colors hover:bg-camel-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-camel focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                >
+                  {t('hero.button') || 'Shop the collection'}
+                  <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-0.5">
+                    arrow_forward
+                  </span>
+                </Link>
+              </BreathingCTA>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: motionTokens.ease, delay: 0.65 }}
               >
-                {t('hero.button') || 'Shop the collection'}
-                <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-0.5">
-                  arrow_forward
-                </span>
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center rounded-md border border-ivory/25 px-8 py-4 font-semibold text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory/50 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-              >
-                {t('homepage.ourStory')}
-              </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center justify-center rounded-md border border-ivory/25 px-8 py-4 font-semibold text-ivory transition-colors hover:bg-ivory/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory/50 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                >
+                  {t('homepage.ourStory')}
+                </Link>
+              </motion.div>
             </div>
 
-            <dl className="mx-auto mt-14 flex max-w-lg items-center justify-center divide-x divide-ivory/15">
+            {/* Counting stats with scroll-triggered animation */}
+            <motion.div
+              className="mx-auto mt-14 flex max-w-lg items-center justify-center divide-x divide-ivory/15"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, ease: motionTokens.ease, delay: 0.9 }}
+            >
               <div className="px-6 text-center sm:px-8">
-                <dd className="font-serif text-3xl text-ivory md:text-4xl">58</dd>
+                <dd className="font-serif text-3xl text-ivory md:text-4xl">
+                  <CountUp value={58} suffix="" />
+                </dd>
                 <dt className="mt-1 text-xs text-ivory/50">{t('homepage.wilayasCovered')}</dt>
               </div>
               <div className="px-6 text-center sm:px-8">
-                <dd className="font-serif text-3xl text-ivory md:text-4xl">10K+</dd>
+                <dd className="font-serif text-3xl text-ivory md:text-4xl">
+                  <CountUp value="10" suffix="K+" />
+                </dd>
                 <dt className="mt-1 text-xs text-ivory/50">{t('homepage.happyCustomers')}</dt>
               </div>
               <div className="px-6 text-center sm:px-8">
                 <dd className="font-serif text-3xl text-ivory md:text-4xl">24h</dd>
                 <dt className="mt-1 text-xs text-ivory/50">{t('homepage.fastDeliveryStat')}</dt>
               </div>
-            </dl>
-          </HeroMotion>
+            </motion.div>
+          </CinematicHeroMotion>
         </div>
       </section>
 
+      {/* Scroll swoosh divider after hero */}
+      <ScrollSwoosh />
+
       {/* Featured Products */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+        {/* Word-stagger heading */}
         <Reveal className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-14">
           <div>
             <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
@@ -129,7 +178,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               {t('homepage.handpicked')}
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
-              {t('homepage.featuredProducts') || 'Featured pieces'}
+              <WordStaggerHeading>{t('homepage.featuredProducts') || 'Featured pieces'}</WordStaggerHeading>
             </h2>
           </div>
           <Link
@@ -156,8 +205,8 @@ export default function Home({ initialProducts }: HomeClientProps) {
               <ThreeDTilt
                 key={product.id}
                 className="rounded-2xl"
-                maxTilt={10}
-                glareStrength={0.14}
+                maxTilt={12}
+                glareStrength={0.16}
               >
                 <div className="group relative border-b border-r border-outline bg-white rounded-2xl transition-colors hover:border-camel">
                   <Link
@@ -179,6 +228,11 @@ export default function Home({ initialProducts }: HomeClientProps) {
                         </span>
                       </div>
                     )}
+
+                    {/* Shine sweep overlay on hover */}
+                    <ShineSweep>
+                      <div className="absolute inset-0 pointer-events-none rounded-t-2xl" />
+                    </ShineSweep>
 
                     {/* Badge */}
                     <div className="absolute left-3 top-3">
@@ -205,7 +259,13 @@ export default function Home({ initialProducts }: HomeClientProps) {
                           className="flex w-full items-center justify-center gap-2 bg-navy py-3.5 px-4 text-xs font-semibold uppercase tracking-wide text-ivory transition-all hover:bg-navy-light active:scale-[0.98] sm:text-sm"
                         >
                           {addingId === product.id ? (
-                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-ivory border-t-transparent" />
+                            <motion.span
+                              initial={{ rotate: -90, scale: 0 }}
+                              animate={{ rotate: 0, scale: 1 }}
+                              transition={{ duration: 0.3, ease: 'backOut' }}
+                            >
+                              <span className="h-4 w-4 animate-spin rounded-full border-2 border-ivory border-t-transparent" />
+                            </motion.span>
                           ) : (
                             <>
                               <span className="material-symbols-outlined text-[16px] sm:text-[18px]">
@@ -265,6 +325,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </div>
       </section>
 
+      {/* Scroll morph divider */}
+      <ScrollMorphDivider />
+
       {/* Why shop with us */}
       <section className="bg-sand">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
@@ -274,7 +337,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               {t('homepage.ourPromise')}
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
-              {t('homepage.consideredQuality')}
+              <WordStaggerHeading>{t('homepage.consideredQuality')}</WordStaggerHeading>
             </h2>
           </Reveal>
 
@@ -282,48 +345,41 @@ export default function Home({ initialProducts }: HomeClientProps) {
             delay={0.1}
             className="grid grid-cols-1 overflow-hidden rounded-lg border border-outline bg-white sm:grid-cols-2 md:grid-cols-3"
           >
-            <div className="border-b border-outline p-8 sm:border-r md:p-10 md:border-b-0">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
-                <span className="material-symbols-outlined text-[28px] text-camel">
-                  local_shipping
-                </span>
-              </div>
-              <h3 className="mb-3 font-serif text-xl font-semibold text-navy">
-                {t('homepage.fastDelivery')}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted md:text-base">
-                {t('homepage.fastDeliveryText')}
-              </p>
-            </div>
-
-            <div className="border-b border-outline p-8 md:border-r md:p-10 md:border-b-0">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
-                <span className="material-symbols-outlined text-[28px] text-camel">verified</span>
-              </div>
-              <h3 className="mb-3 font-serif text-xl font-semibold text-navy">
-                {t('homepage.premiumQuality')}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted md:text-base">
-                {t('homepage.premiumQualityText')}
-              </p>
-            </div>
-
-            <div className="p-8 sm:col-span-2 md:col-span-1 md:p-10">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
-                <span className="material-symbols-outlined text-[28px] text-camel">cached</span>
-              </div>
-              <h3 className="mb-3 font-serif text-xl font-semibold text-navy">
-                {t('homepage.easyReturns')}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted md:text-base">
-                {t('homepage.easyReturnsText')}
-              </p>
-            </div>
+            {[
+              { icon: 'local_shipping', title: 'fastDelivery', text: 'fastDeliveryText' },
+              { icon: 'verified', title: 'premiumQuality', text: 'premiumQualityText' },
+              { icon: 'cached', title: 'easyReturns', text: 'easyReturnsText' },
+            ].map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                className="border-b border-outline p-8 sm:border-r md:p-10 md:border-b-0"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, ease: motionTokens.ease, delay: 0.15 + index * 0.1 }}
+                whileHover={{ scale: 1.02, y: -2 }}
+              >
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-navy">
+                  <span className="material-symbols-outlined text-[28px] text-camel">
+                    {feature.icon}
+                  </span>
+                </div>
+                <h3 className="mb-3 font-serif text-xl font-semibold text-navy">
+                  {t(`homepage.${feature.title}`)}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted md:text-base">
+                  {t(`homepage.${feature.text}`)}
+                </p>
+              </motion.div>
+            ))}
           </Reveal>
         </div>
       </section>
 
-      {/* Shop by category */}
+      {/* Scroll swoosh divider */}
+      <ScrollSwoosh />
+
+      {/* Shop by category — cinematic cards */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
         <Reveal className="mb-10 max-w-2xl md:mb-14">
           <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
@@ -331,7 +387,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             {t('homepage.shopByCategory')}
           </span>
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
-            {t('homepage.findYourStyle')}
+            <WordStaggerHeading>{t('homepage.findYourStyle')}</WordStaggerHeading>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
             {t('homepage.browseCollection')}
@@ -339,46 +395,50 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </Reveal>
 
         <StaggerGrid className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {categories.map((cat) => {
+          {categories.map((cat, index) => {
             const title = t(`homepage.categories.${cat.slug}.title`);
             return (
-              <ThreeDTilt
-                key={cat.slug}
-                className="rounded-xl overflow-hidden"
-                maxTilt={10}
-                glareStrength={0.16}
-              >
-                <Link
-                  href={`/product?category=${cat.slug}`}
-                  className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
+              <CinematicCategoryCard key={cat.slug} index={index} delay={0.2}>
+                <ThreeDTilt
+                  className="rounded-xl overflow-hidden"
+                  maxTilt={10}
+                  glareStrength={0.16}
                 >
-                  <Image
-                    src={cat.image}
-                    alt={`${title} - Brothers Shop Algeria`}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4 text-ivory md:p-6">
-                    <h3 className="font-serif text-lg font-semibold md:text-2xl">{title}</h3>
-                    <p className="text-xs text-ivory/80 md:text-sm">
-                      {t(`homepage.categories.${cat.slug}.description`)}
-                    </p>
-                  </div>
-                  <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                    <span className="material-symbols-outlined text-lg text-navy">
-                      arrow_forward
-                    </span>
-                  </div>
-                </Link>
-              </ThreeDTilt>
+                  <Link
+                    href={`/product?category=${cat.slug}`}
+                    className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                  >
+                    <Image
+                      src={cat.image}
+                      alt={`${title} - Brothers Shop Algeria`}
+                      fill
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-4 text-ivory md:p-6">
+                      <h3 className="font-serif text-lg font-semibold md:text-2xl">{title}</h3>
+                      <p className="text-xs text-ivory/80 md:text-sm">
+                        {t(`homepage.categories.${cat.slug}.description`)}
+                      </p>
+                    </div>
+                    <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                      <span className="material-symbols-outlined text-lg text-navy">
+                        arrow_forward
+                      </span>
+                    </div>
+                  </Link>
+                </ThreeDTilt>
+              </CinematicCategoryCard>
             );
           })}
         </StaggerGrid>
       </section>
 
-      {/* Customer reviews */}
+      {/* Scroll morph divider */}
+      <ScrollMorphDivider />
+
+      {/* Customer reviews — staggered with hover lift */}
       <section className="bg-sand">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
           <Reveal className="mb-10 max-w-2xl md:mb-14">
@@ -387,7 +447,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               {t('homepage.customerReviews')}
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
-              {t('homepage.trustedAcrossAlgeria')}
+              <WordStaggerHeading>{t('homepage.trustedAcrossAlgeria')}</WordStaggerHeading>
             </h2>
             <div className="mt-4 flex items-center gap-2">
               <div className="flex">
@@ -408,10 +468,15 @@ export default function Home({ initialProducts }: HomeClientProps) {
           </Reveal>
 
           <Reveal delay={0.1} className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-            {reviews.map((review) => (
-              <figure
+            {reviews.map((review, index) => (
+              <motion.figure
                 key={review.id}
                 className="flex flex-col rounded-xl border border-outline bg-white p-6 md:p-8"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, ease: motionTokens.ease, delay: 0.15 + index * 0.15 }}
+                whileHover={{ y: -4, boxShadow: '0 12px 32px rgba(0,0,0,0.08)' }}
               >
                 <div className="mb-4 flex items-center gap-4">
                   <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-full">
@@ -446,7 +511,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
                 <p className="mt-auto text-xs font-semibold text-camel-dark">
                   — {t(`homepage.reviews.${review.id}.product`)}
                 </p>
-              </figure>
+              </motion.figure>
             ))}
           </Reveal>
         </div>
@@ -460,7 +525,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             {t('homepage.questionsAnswered')}
           </span>
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
-            {t('homepage.everythingYouNeed')}
+            <WordStaggerHeading>{t('homepage.everythingYouNeed')}</WordStaggerHeading>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
             {t('homepage.commonQuestions')}
@@ -468,10 +533,15 @@ export default function Home({ initialProducts }: HomeClientProps) {
         </Reveal>
 
         <Reveal delay={0.1} className="space-y-3">
-          {faqIds.map((id) => (
-            <details
+          {faqIds.map((id, index) => (
+            <motion.details
               key={id}
               className="group rounded-lg border border-outline bg-white transition-colors open:border-camel/60"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-20px' }}
+              transition={{ duration: 0.5, ease: motionTokens.ease, delay: 0.1 + index * 0.08 }}
+              whileHover={{ borderColor: 'rgba(198,156,109,0.3)' }}
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 md:p-6">
                 <h3 className="flex-1 text-sm font-semibold text-navy md:text-base">
@@ -484,10 +554,13 @@ export default function Home({ initialProducts }: HomeClientProps) {
               <div className="px-4 pb-4 text-sm leading-relaxed text-muted md:px-6 md:pb-6 md:text-base">
                 {t(`homepage.faqs.${id}.a`)}
               </div>
-            </details>
+            </motion.details>
           ))}
         </Reveal>
       </section>
+
+      {/* Scroll morph divider before closing section */}
+      <ScrollMorphDivider />
 
       {/* Closing / SEO */}
       <section className="bg-navy text-ivory">
@@ -497,7 +570,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             {t('homepage.aboutBrothersShop')}
           </span>
           <h2 className="mt-4 font-serif text-2xl font-semibold tracking-tight md:text-4xl">
-            {t('homepage.premiumForAlgeria')}
+            <WordStaggerHeading>{t('homepage.premiumForAlgeria')}</WordStaggerHeading>
           </h2>
           <div className="mt-6 space-y-4 text-sm leading-relaxed text-ivory/70 md:text-base">
             <p>
