@@ -171,11 +171,7 @@ export function CinematicCategoryCard({
     <motion.div
       className={className}
       initial={{ opacity: 0, x: slideX, scale: 0.9 }}
-      animate={
-        ref
-          ? { opacity: 1, x: 0, scale: 1 }
-          : { opacity: 0, x: slideX, scale: 0.9 }
-      }
+      animate={ref ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: slideX, scale: 0.9 }}
       transition={{
         duration: 0.7,
         ease: [0.22, 1, 0.36, 1],

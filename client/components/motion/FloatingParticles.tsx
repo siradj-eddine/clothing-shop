@@ -141,7 +141,7 @@ export default function FloatingParticles({
           className="absolute will-change-transform"
           initial={false}
           animate={{
-            scale: [1, 1 + (Math.sin(p.id * 1.7) * 0.2), 1],
+            scale: [1, 1 + Math.sin(p.id * 1.7) * 0.2, 1],
           }}
           transition={{
             duration: driftSpeed + p.id * 0.5,

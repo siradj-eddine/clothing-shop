@@ -42,7 +42,11 @@ export function CinematicHeroMotion({
         return (
           <motion.div
             key={isValidElement(child) && child.key !== null ? child.key : index}
-            initial={{ opacity: 0, y: motionTokens.y * (index < 3 ? 1 : 0.5), scale: index === 0 ? 0.95 : 1 }}
+            initial={{
+              opacity: 0,
+              y: motionTokens.y * (index < 3 ? 1 : 0.5),
+              scale: index === 0 ? 0.95 : 1,
+            }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{
               duration: motionTokens.duration + (index === 0 ? 0.2 : 0),
@@ -51,13 +55,7 @@ export function CinematicHeroMotion({
             }}
           >
             {/* Subtle scroll-driven parallax drift for non-title children */}
-            {index > 0 ? (
-              <ScrollDrift factor={0.03 + index * 0.02}>
-                {child}
-              </ScrollDrift>
-            ) : (
-              child
-            )}
+            {index > 0 ? <ScrollDrift factor={0.03 + index * 0.02}>{child}</ScrollDrift> : child}
           </motion.div>
         );
       })}
@@ -75,11 +73,7 @@ function ScrollDrift({ children, factor = 0.03 }: ScrollDriftProps) {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 1000], [0, factor * 1000]);
 
-  return (
-    <motion.div style={{ y }}>
-      {children}
-    </motion.div>
-  );
+  return <motion.div style={{ y }}>{children}</motion.div>;
 }
 
 /**
@@ -137,7 +131,12 @@ export function CountUp({
   const numValue = typeof value === 'string' ? parseInt(value.replace(/[^0-9]/g, ''), 10) : value;
 
   if (prefersReducedMotion || isNaN(numValue)) {
-    return <span className={className}>{value}{suffix}</span>;
+    return (
+      <span className={className}>
+        {value}
+        {suffix}
+      </span>
+    );
   }
 
   return (
@@ -156,8 +155,18 @@ function CountAnimated({ target, suffix }: { target: number; suffix?: string }) 
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
-    return <>{target.toLocaleString()}{suffix}</>;
+    return (
+      <>
+        {target.toLocaleString()}
+        {suffix}
+      </>
+    );
   }
 
-  return <span>{target.toLocaleString()}{suffix}</span>;
+  return (
+    <span>
+      {target.toLocaleString()}
+      {suffix}
+    </span>
+  );
 }

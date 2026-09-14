@@ -12,8 +12,10 @@ export function ScrollMorphDivider({ color = '198, 156, 109' }: { color?: string
   const { scrollY } = useScroll();
 
   // Two SVG path shapes: gentle wave -> dramatic curve
-  const gentleWave = 'M0,60 C40,60 60,20 100,40 C140,60 160,20 200,40 C240,60 260,20 300,40 C340,60 360,30 400,40 C440,50 460,40 500,40 L500,80 L0,80 Z';
-  const dramaticCurve = 'M0,40 C80,80 120,10 200,60 C280,110 320,10 400,50 C440,70 460,30 500,40 L500,80 L0,80 Z';
+  const gentleWave =
+    'M0,60 C40,60 60,20 100,40 C140,60 160,20 200,40 C240,60 260,20 300,40 C340,60 360,30 400,40 C440,50 460,40 500,40 L500,80 L0,80 Z';
+  const dramaticCurve =
+    'M0,40 C80,80 120,10 200,60 C280,110 320,10 400,50 C440,70 460,30 500,40 L500,80 L0,80 Z';
 
   // Only morph after the section starts scrolling into view
   const morphProgress = useTransform(scrollY, [0, 600], [0, 1]);
@@ -28,21 +30,14 @@ export function ScrollMorphDivider({ color = '198, 156, 109' }: { color?: string
   const opacity = useTransform(scrollY, [0, 100], [1, 0], { clamp: false });
 
   return (
-    <motion.div
-      style={{ opacity }}
-      className="w-full overflow-hidden leading-none"
-    >
+    <motion.div style={{ opacity }} className="w-full overflow-hidden leading-none">
       <svg
         viewBox="0 0 500 80"
         preserveAspectRatio="none"
         className="w-full h-8 md:h-12"
         aria-hidden="true"
       >
-        <motion.path
-          d={pathD}
-          fill={`rgba(${color}, 0.08)`}
-          style={{ willChange: 'd' }}
-        />
+        <motion.path d={pathD} fill={`rgba(${color}, 0.08)`} style={{ willChange: 'd' }} />
         <motion.path
           d={pathD}
           fill={`rgba(${color}, 0.04)`}
@@ -76,12 +71,12 @@ export function ScrollSwoosh({ color = '198, 156, 109' }: { color?: string }) {
       className="w-full overflow-hidden flex items-center justify-center my-2"
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 400 20"
-        className="w-full max-w-md h-5"
-      >
+      <svg viewBox="0 0 400 20" className="w-full max-w-md h-5">
         <motion.line
-          x1="0" y1="10" x2="400" y2="10"
+          x1="0"
+          y1="10"
+          x2="400"
+          y2="10"
           stroke={`rgba(${color}, 0.15)`}
           strokeWidth="1"
           strokeDasharray={pathLength}
@@ -93,7 +88,9 @@ export function ScrollSwoosh({ color = '198, 156, 109' }: { color?: string }) {
         />
         {/* Small decorative dot at the end */}
         <motion.circle
-          cx="400" cy="10" r="3"
+          cx="400"
+          cy="10"
+          r="3"
           fill={`rgba(${color}, 0.3)`}
           animate={{ scale: [1, 1.3, 1] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
