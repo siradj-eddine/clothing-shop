@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 interface Particle {
@@ -55,9 +55,7 @@ export default function FloatingParticles({
   const rafRef = useRef<number | null>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
 
-  if (prefersReducedMotion) return null;
-
-  // Initialize particles
+  // Initialize particles (always called unconditionally)
   useEffect(() => {
     const newParticles: Particle[] = Array.from({ length: count }, (_, i) => ({
       id: i,
@@ -75,50 +73,46 @@ export default function FloatingParticles({
     setParticles(newParticles);
   }, [count, color, minSize, maxSize]);
 
-  // Mouse tracking
+  // Mouse tracking (always called unconditionally)
   useEffect(() => {
-    if (!mouseReactive || !containerRef.current) return;
-
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = containerRef.current!.getBoundingClientRect();
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (!rect) return;
       mouseRef.current = {
         x: (e.clientX - rect.left) / rect.width,
         y: (e.clientY - rect.top) / rect.height,
       };
     };
-
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseReactive]);
+  }, []);
 
-  // Animation loop using requestAnimationFrame for smooth drift
+  // Animation loop (always called unconditionally)
   useEffect(() => {
     if (particles.length === 0) return;
-
     const animate = () => {
       setParticles((prev) =>
         prev.map((p) => {
-          const mouseInfluence = mouseReactive ? 0.0008 : 0;
-          const newX = p.x + p.driftX * 0.01 + (mouseRef.current.x - 0.5) * mouseInfluence;
-          const newY = p.y + p.driftY * 0.01 + (mouseRef.current.y - 0.5) * mouseInfluence;
+          const newX = p.x + p.driftX * 0.01 + (mouseRef.current.x - 0.5) * 0.0008;
+          const newY = p.y + p.driftY * 0.01 + (mouseRef.current.y - 0.5) * 0.0008;
           const newRotation = p.rotation + p.rotationSpeed * 0.1;
-
-          // Wrap around
-          const wrappedX = ((newX % 100) + 100) % 100;
-          const wrappedY = ((newY % 100) + 100) % 100;
-
-          return { ...p, x: wrappedX, y: wrappedY, rotation: newRotation };
+          return {
+            ...p,
+            x: ((newX % 100) + 100) % 100,
+            y: ((newY % 100) + 100) % 100,
+            rotation: newRotation,
+          };
         })
       );
       rafRef.current = requestAnimationFrame(animate);
     };
-
     rafRef.current = requestAnimationFrame(animate);
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [particles.length, mouseReactive]);
+  }, [particles.length]);
 
+  if (prefersReducedMotion) return null;
   if (particles.length === 0) return null;
 
   return (
@@ -141,7 +135,7 @@ export default function FloatingParticles({
           className="absolute will-change-transform"
           initial={false}
           animate={{
-            scale: [1, 1 + (Math.sin(p.id * 1.7) * 0.2), 1],
+            scale: [1, 1 + Math.sin(p.id * 1.7) * 0.2, 1],
           }}
           transition={{
             duration: driftSpeed + p.id * 0.5,

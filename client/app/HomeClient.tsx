@@ -96,7 +96,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
 
             {/* Letter-stagger title — each letter animates individually */}
             <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ivory sm:text-6xl md:text-7xl">
-              <LetterStaggerHeading>{t('hero.title') || 'Menswear, tailored for everyday'}</LetterStaggerHeading>
+              <LetterStaggerHeading>
+                {t('hero.title') || 'Menswear, tailored for everyday'}
+              </LetterStaggerHeading>
             </h1>
 
             {/* Word-stagger subtitle */}
@@ -178,7 +180,9 @@ export default function Home({ initialProducts }: HomeClientProps) {
               {t('homepage.handpicked')}
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
-              <WordStaggerHeading>{t('homepage.featuredProducts') || 'Featured pieces'}</WordStaggerHeading>
+              <WordStaggerHeading>
+                {t('homepage.featuredProducts') || 'Featured pieces'}
+              </WordStaggerHeading>
             </h2>
           </div>
           <Link
