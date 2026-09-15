@@ -94,7 +94,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             </span>
 
             {/* Letter-stagger title — each letter animates individually */}
-            <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ivory sm:text-6xl md:text-7xl">
+            <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-normal text-ivory sm:text-6xl md:text-7xl">
               <LetterStaggerHeading>
                 {t('hero.title') || 'Menswear, tailored for everyday'}
               </LetterStaggerHeading>
@@ -178,7 +178,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               <span className="h-px w-8 bg-camel" />
               {t('homepage.handpicked')}
             </span>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-normal text-navy md:text-5xl">
               <WordStaggerHeading>
                 {t('homepage.featuredProducts') || 'Featured pieces'}
               </WordStaggerHeading>
@@ -339,7 +339,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               <span className="h-px w-8 bg-camel" />
               {t('homepage.ourPromise')}
             </span>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-normal text-navy md:text-5xl">
               <WordStaggerHeading>{t('homepage.consideredQuality')}</WordStaggerHeading>
             </h2>
           </Reveal>
@@ -389,7 +389,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <span className="h-px w-8 bg-camel" />
             {t('homepage.shopByCategory')}
           </span>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-normal text-navy md:text-5xl">
             <WordStaggerHeading>{t('homepage.findYourStyle')}</WordStaggerHeading>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
@@ -493,7 +493,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
               <span className="h-px w-8 bg-camel" />
               {t('homepage.customerReviews')}
             </span>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-normal text-navy md:text-5xl">
               <WordStaggerHeading>{t('homepage.trustedAcrossAlgeria')}</WordStaggerHeading>
             </h2>
             <div className="mt-4 flex items-center gap-2">
@@ -571,7 +571,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <span className="h-px w-8 bg-camel" />
             {t('homepage.questionsAnswered')}
           </span>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy md:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-normal text-navy md:text-5xl">
             <WordStaggerHeading>{t('homepage.everythingYouNeed')}</WordStaggerHeading>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
@@ -616,7 +616,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
             <span className="h-px w-8 bg-camel" />
             {t('homepage.aboutBrothersShop')}
           </span>
-          <h2 className="mt-4 font-serif text-2xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="mt-4 font-serif text-2xl font-semibold tracking-normal md:text-4xl">
             <WordStaggerHeading>{t('homepage.premiumForAlgeria')}</WordStaggerHeading>
           </h2>
           <div className="mt-6 space-y-4 text-sm leading-relaxed text-ivory/70 md:text-base">

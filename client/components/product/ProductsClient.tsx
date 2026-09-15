@@ -212,7 +212,7 @@ export default function ProductsClient() {
               <span className="text-xs uppercase tracking-widest font-bold text-primary mb-2 block">
                 Brothers Shop Collection
               </span>
-              <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface font-extrabold tracking-tight mb-2">
+              <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface font-extrabold tracking-normal mb-2">
                 {t('products.title') || 'Premium Menswear'}
               </h1>
               <p className="font-body-md text-on-surface-variant text-sm md:text-base">
