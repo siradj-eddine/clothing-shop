@@ -20,7 +20,6 @@ import {
   ScrollSwoosh,
   WordStaggerHeading,
   LetterStaggerHeading,
-  CinematicCategoryCard,
   ShineSweep,
 } from '@/components/motion';
 import { motionTokens } from '@/components/motion/tokens';
@@ -54,12 +53,12 @@ export default function Home({ initialProducts }: HomeClientProps) {
   };
 
   const categories = [
-    { slug: 't-shirts', image: '/categories/t-shirts.jpg' },
-    { slug: 'jeans', image: '/categories/jeans.jpg' },
-    { slug: 'jackets', image: '/categories/jackets.jpg' },
-    { slug: 'hoodies', image: '/categories/hoodies.jpg' },
-    { slug: 'shoes', image: '/categories/shoes.jpg' },
-    { slug: 'accessories', image: '/categories/accessories.jpg' },
+    { slug: 't-shirts', image: '/categories/t-shirts.svg', label: 'T-Shirts' },
+    { slug: 'jeans', image: '/categories/jeans.svg', label: 'Jeans' },
+    { slug: 'jackets', image: '/categories/jackets.svg', label: 'Jackets' },
+    { slug: 'hoodies', image: '/categories/hoodies.svg', label: 'Hoodies' },
+    { slug: 'shoes', image: '/categories/shoes.svg', label: 'Shoes' },
+    { slug: 'accessories', image: '/categories/accessories.svg', label: 'Accessories' },
   ];
 
   const reviews = [
@@ -383,7 +382,7 @@ export default function Home({ initialProducts }: HomeClientProps) {
       {/* Scroll swoosh divider */}
       <ScrollSwoosh />
 
-      {/* Shop by category — cinematic cards */}
+      {/* Shop by category — editorial masonry layout */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
         <Reveal className="mb-10 max-w-2xl md:mb-14">
           <span className="inline-flex items-center gap-3 text-sm font-medium text-camel-dark">
@@ -398,45 +397,89 @@ export default function Home({ initialProducts }: HomeClientProps) {
           </p>
         </Reveal>
 
-        <StaggerGrid className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {categories.map((cat, index) => {
-            const title = t(`homepage.categories.${cat.slug}.title`);
-            return (
-              <CinematicCategoryCard key={cat.slug} index={index} delay={0.2}>
-                <ThreeDTilt
-                  className="rounded-xl overflow-hidden"
-                  maxTilt={10}
-                  glareStrength={0.16}
-                >
-                  <Link
-                    href={`/product?category=${cat.slug}`}
-                    className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-outline shadow-sm transition-shadow duration-300 hover:shadow-xl"
-                  >
-                    <Image
-                      src={cat.image}
-                      alt={`${title} - Brothers Shop Algeria`}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 text-ivory md:p-6">
-                      <h3 className="font-serif text-lg font-semibold md:text-2xl">{title}</h3>
-                      <p className="text-xs text-ivory/80 md:text-sm">
-                        {t(`homepage.categories.${cat.slug}.description`)}
-                      </p>
-                    </div>
-                    <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                      <span className="material-symbols-outlined text-lg text-navy">
-                        arrow_forward
-                      </span>
-                    </div>
-                  </Link>
-                </ThreeDTilt>
-              </CinematicCategoryCard>
-            );
-          })}
-        </StaggerGrid>
+        {/* Mixed-height editorial grid */}
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          {/* Featured large card — first category spans 2 cols, 2 rows */}
+          {categories[0] && (
+            <motion.div
+              key={categories[0].slug}
+              className="relative col-span-2 row-span-2 overflow-hidden rounded-2xl md:rounded-3xl"
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ scale: 1.01 }}
+            >
+              <Link
+                href={`/product?category=${categories[0].slug}`}
+                className="group block relative h-full min-h-[320px] md:min-h-[480px]"
+              >
+                <Image
+                  src={categories[0].image}
+                  alt={categories[0].label}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-900 group-hover:scale-108"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-navy/10" />
+                <div className="absolute inset-0 bg-gradient-to-r from-navy/60 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+                  <span className="inline-block rounded-full bg-camel/20 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-camel mb-3">
+                    {t('homepage.featured')}
+                  </span>
+                  <h3 className="font-serif text-2xl font-semibold text-ivory md:text-4xl lg:text-5xl">
+                    {categories[0].label}
+                  </h3>
+                  <p className="mt-2 text-sm text-ivory/80 md:text-base md:max-w-md">
+                    {t(`homepage.categories.${categories[0].slug}.description`)}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-camel text-sm font-semibold transition-transform group-hover:translate-x-1">
+                    {t('homepage.explore')}
+                    <span className="material-symbols-outlined text-lg">arrow_forward</span>
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
+          )}
+
+          {/* Remaining categories — 2x3 stacked grid */}
+          {categories.slice(1).map((cat, i) => (
+            <motion.div
+              key={cat.slug}
+              className="relative overflow-hidden rounded-xl md:rounded-2xl"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.3 + i * 0.1 }}
+              whileHover={{ scale: 1.02 }}
+            >
+              <Link
+                href={`/product?category=${cat.slug}`}
+                className="group block relative aspect-square md:aspect-[3/4]"
+              >
+                <Image
+                  src={cat.image}
+                  alt={cat.label}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                  <h3 className="font-serif text-base font-semibold text-ivory md:text-xl">
+                    {cat.label}
+                  </h3>
+                  <p className="text-[11px] text-ivory/70 md:text-xs">
+                    {t(`homepage.categories.${cat.slug}.description`)}
+                  </p>
+                </div>
+                <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-ivory/90 opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 group-hover:scale-110">
+                  <span className="material-symbols-outlined text-sm text-navy">arrow_forward</span>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       {/* Scroll morph divider */}
