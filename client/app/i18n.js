@@ -12,8 +12,8 @@ const resources = {
 
 i18n.use(initReactI18next).init({
   resources,
-  lng: 'en',
-  fallbackLng: 'en',
+  lng: (typeof window !== 'undefined' && localStorage.getItem('language')) || 'en',
+  fallbackLng: ['en', 'ar', 'fr'],
   interpolation: {
     escapeValue: false,
   },

@@ -8,6 +8,7 @@ import { useCart } from '@/context/CartContext';
 import { productsApi } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
+import { Category } from '@/lib/types';
 
 export default function Header() {
   const { t } = useTranslation();
@@ -16,7 +17,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isShopDropdownOpen, setIsShopDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [headerHeight, setHeaderHeight] = useState(96);
   const [isCategoriesExpanded, setIsCategoriesExpanded] = useState(false);
 
@@ -86,9 +87,6 @@ export default function Header() {
   };
 
   const toggleShopDropdown = () => {
-    if (!isShopDropdownOpen) {
-      productsApi.getCategories().then(setCategories).catch(console.error);
-    }
     setIsShopDropdownOpen(!isShopDropdownOpen);
   };
 

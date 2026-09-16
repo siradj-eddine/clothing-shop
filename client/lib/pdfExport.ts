@@ -27,7 +27,7 @@ export const exportOrderToPDF = async (order: any, orderItems: any[]) => {
     <html>
     <head>
       <meta charset="UTF-8">
-      <title>Order #${order.id} - Brother's Clothing Shop</title>
+      <title>Order #${order.id} - Brothers Shop</title>
       <style>
         body {
           font-family: 'Arial', sans-serif;
@@ -107,7 +107,7 @@ export const exportOrderToPDF = async (order: any, orderItems: any[]) => {
     </head>
     <body>
       <div class="header">
-        <div class="logo">👕 Brother's Clothing Shop</div>
+        <div class="logo">👕 Brothers Shop</div>
         <p>Constantine, Nouvelle Ville, Algeria</p>
         <p>Email: siradjboulemaiz@gmail.com | Tel: 0782268236</p>
       </div>

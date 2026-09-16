@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import ThreeDTilt from '@/components/common/ThreeDTilt';
 import { Reveal, StaggerGrid } from '@/components/motion';
+import { Category } from '@/lib/types';
 
 interface Product {
   id: number;
@@ -25,13 +26,6 @@ interface Product {
   category_name?: string;
   category?: number;
   created_at?: string;
-}
-
-interface Category {
-  id: number;
-  name: string;
-  slug: string;
-  product_count?: number;
 }
 
 const AVAILABLE_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];

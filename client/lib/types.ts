@@ -2,6 +2,7 @@ export interface Category {
   id: number;
   name: string;
   slug: string;
+  product_count?: number;
 }
 
 export interface ProductImage {
@@ -90,10 +91,4 @@ export interface ProductsResponse {
   next: string | null;
   previous: string | null;
   results: Product[];
-}
-export interface Category {
-  id: number;
-  name: string;
-  slug: string;
-  product_count?: number;
 }

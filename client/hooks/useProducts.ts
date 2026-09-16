@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMemo } from '@tanstack/react-query';
 import { productsApi } from '@/lib/api';
 
 export const productKeys = {
@@ -17,8 +17,19 @@ export const useProducts = (filters?: {
   size?: string;
   ordering?: string;
 }) => {
+  const stableFilters = useMemo(
+    () => ({
+      page: filters?.page,
+      page_size: filters?.page_size,
+      search: filters?.search,
+      size: filters?.size,
+      ordering: filters?.ordering,
+    }),
+    [filters?.page, filters?.page_size, filters?.search, filters?.size, filters?.ordering]
+  );
+
   return useQuery({
-    queryKey: productKeys.list(filters || {}),
+    queryKey: productKeys.list(stableFilters),
     queryFn: () => productsApi.getAll(filters),
     staleTime: 5 * 60 * 1000,
   });

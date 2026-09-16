@@ -7,6 +7,7 @@ import { useCart } from '@/context/CartContext';
 import { ordersApi } from '@/lib/api';
 import { wilayas, getShippingCost } from '@/lib/wilayas';
 import { useTranslation } from 'react-i18next';
+import { getErrorMessage } from '@/lib/errors';
 import toast from 'react-hot-toast';
 
 export default function CheckoutPage() {
@@ -82,7 +83,7 @@ export default function CheckoutPage() {
       router.push(`/order-confirmation/${order.id}`);
     } catch (error: any) {
       console.error('Checkout error:', error);
-      toast.error(error.response?.data?.message || 'Failed to place order. Please try again.');
+      toast.error(getErrorMessage(error, 'Failed to place order. Please try again.'));
       setLoading(false);
     }
   };

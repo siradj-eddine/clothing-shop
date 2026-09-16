@@ -21,7 +21,7 @@ const SITE_URL = 'https://clothing-shop-livid.vercel.app';
 
 // Default locale for SSR; client RTLProvider updates document direction after hydration
 const locale: 'en' | 'ar' | 'fr' = 'en';
-const isRTL = false;
+const isRTL = locale === 'ar';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

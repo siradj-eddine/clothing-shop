@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { cartApi } from '@/lib/api';
+import { getErrorMessage } from '@/lib/errors';
 import toast from 'react-hot-toast';
 
 export const cartKeys = {
@@ -35,7 +36,7 @@ export const useAddToCart = () => {
       toast.success('Added to cart!');
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.error || 'Failed to add to cart');
+      toast.error(getErrorMessage(error, 'Failed to add to cart'));
     },
   });
 };
