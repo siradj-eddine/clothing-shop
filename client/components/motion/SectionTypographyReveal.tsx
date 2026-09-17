@@ -70,7 +70,7 @@ export function WordStaggerHeading({
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
-          className="inline-block"
+          className="inline-block whitespace-pre"
           initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
           animate={
             inView
@@ -84,7 +84,7 @@ export function WordStaggerHeading({
           }}
         >
           {word}
-          {i < words.length - 1 && ' '}
+          {i < words.length - 1 ? '\u00A0' : ''}
         </motion.span>
       ))}
     </span>
@@ -134,9 +134,8 @@ export function LetterStaggerHeading({
             ease: [0.22, 1, 0.36, 1],
             delay: delay + i * stagger,
           }}
-          style={{ display: 'inline-block' }}
         >
-          {char === ' ' ? ' ' : char}
+          {char === ' ' ? '\u00A0' : char}
         </motion.span>
       ))}
     </span>
