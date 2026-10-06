@@ -8,8 +8,9 @@ from django_filters.rest_framework import DjangoFilterBackend
 from django.shortcuts import get_object_or_404
 from django.core.cache import cache
 from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
+from functools import wraps
+import hashlib
 from threading import Thread
 from .filters import ProductFilter
 from .models import Product, Category, ProductImage
@@ -67,11 +68,12 @@ class CacheManager:
 
     @staticmethod
     def invalidate_all():
-        """Bump both version counters in the background.
+        """Bump both version counters.
 
-        This is O(1) and runs in a daemon thread, so the HTTP response
-        returns immediately. Any cached response keyed on the old
-        version is now unreachable and will be evicted by Redis.
+        This is O(1) and runs synchronously so the version bump is
+        guaranteed to be visible before the HTTP response is sent.
+        Any cached response keyed on the old version is now
+        unreachable and will be evicted by Redis.
         """
         _bump_version(CATEGORY_VERSION_KEY)
         _bump_version(PRODUCT_VERSION_KEY)
@@ -88,26 +90,50 @@ class ProductPagination(PageNumberPagination):
 # ==========================================================
 # VERSIONED CACHE DECORATOR
 # ==========================================================
-# cache_page alone is not enough: a single bump_version call orphans
-# every cached response, but the cache_page decorator builds its key
-# from the URL only, so it would happily reuse the stale entry. We
-# mix the version counter into the cache key so the bump immediately
-# forces a cache miss for the next request.
+# Django's `cache_page` does not accept a `key_func` argument, so we
+# cannot inject the version counter through it. Instead we implement
+# our own lightweight caching decorator that:
+#   1. Reads the live version counter on EVERY request
+#   2. Builds a cache key from (version_key, version, method, path, query)
+#   3. Returns the cached response if present, otherwise calls the view
+#      and stores the JSON body.
+#
+# This gives us exactly the invalidation behaviour we want: bumping
+# the version counter immediately forces a cache miss for every view
+# that uses that counter, without touching Redis keyspaces.
 
 def _versioned_cache(timeout: int, version_key: str):
-    """Cache a view's response, keyed on a version counter.
-
-    Equivalent to `cache_page(timeout)` but includes the live value of
-    `version_key` in the cache key on every request. Bumping that
-    version counter immediately invalidates every cached response.
-    """
+    """Cache a view's JSON response, keyed on a version counter."""
     def decorator(view_func):
-        def make_key(request, *args, **kwargs):
-            # Read the version on every request — this is what makes
-            # the bump actually invalidate the cache.
-            from django.utils.cache import patch_cache_control
-            return f'versioned:{version_key}:v{_get_version(version_key)}:{request.path}:{request.GET.urlencode()}'
-        return method_decorator(cache_page(timeout, key_func=make_key))(view_func)
+        @wraps(view_func)
+        def wrapper(self, request, *args, **kwargs):
+            version = _get_version(version_key)
+
+            key_parts = [
+                f"versioned:{version_key}:v{version}",
+                request.method,
+                request.path,
+                request.GET.urlencode(),
+            ]
+            cache_key = "cache:" + hashlib.md5(
+                "|".join(filter(None, key_parts)).encode()
+            ).hexdigest()
+
+            cached = cache.get(cache_key)
+            if cached is not None:
+                return Response(cached)
+
+            response = view_func(self, request, *args, **kwargs)
+
+            # Only cache successful JSON responses
+            if response.status_code == 200 and hasattr(response, "data"):
+                try:
+                    cache.set(cache_key, response.data, timeout)
+                except Exception as e:
+                    print(f"Cache set error: {e}")
+
+            return response
+        return wrapper
     return decorator
 
 
@@ -132,6 +158,7 @@ class ProductListView(generics.ListAPIView):
     @_versioned_cache(60 * 3, PRODUCT_VERSION_KEY)
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)
+
 
 class ProductDetailView(generics.RetrieveAPIView):
     """Get single product by slug - CACHED"""
@@ -160,6 +187,7 @@ class CategoryListView(generics.ListAPIView):
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)
 
+
 class CategoryDetailView(generics.RetrieveAPIView):
     """Get category details with products - CACHED"""
     queryset = Category.objects.all().prefetch_related('products')
@@ -180,10 +208,11 @@ class ProductCreateView(generics.CreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
-    
+
     def perform_create(self, serializer):
         serializer.save()
         CacheManager.invalidate_all()
+
 
 class ProductUpdateView(generics.UpdateAPIView):
     """Update a product (Admin only)"""
@@ -191,17 +220,18 @@ class ProductUpdateView(generics.UpdateAPIView):
     serializer_class = ProductSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
     lookup_field = 'slug'
-    
+
     def perform_update(self, serializer):
         serializer.save()
         CacheManager.invalidate_all()
+
 
 class ProductDeleteView(generics.DestroyAPIView):
     """Delete a product (Admin only)"""
     queryset = Product.objects.all()
     permission_classes = [IsAuthenticated, IsAdminUser]
     lookup_field = 'slug'
-    
+
     def perform_destroy(self, instance):
         instance.delete()
         CacheManager.invalidate_all()
@@ -215,12 +245,13 @@ class ProductImageUploadView(generics.CreateAPIView):
     serializer_class = ProductImageSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
     parser_classes = [MultiPartParser, FormParser]
-    
+
     def perform_create(self, serializer):
         product_id = self.request.data.get('product')
         product = get_object_or_404(Product, id=product_id)
         serializer.save(product=product)
         CacheManager.invalidate_all()
+
 
 class ProductImageView(generics.RetrieveUpdateDestroyAPIView):
     """Get, update, or delete a product image (Admin only)"""
@@ -228,31 +259,32 @@ class ProductImageView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = ProductImageSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
     lookup_field = 'id'
-    
+
     def perform_update(self, serializer):
         serializer.save()
         CacheManager.invalidate_all()
-    
+
     def perform_destroy(self, instance):
         instance.delete()
         CacheManager.invalidate_all()
 
+
 class SetMainImageView(APIView):
     """Set an image as the main product image (Admin only)"""
     permission_classes = [IsAuthenticated, IsAdminUser]
-    
+
     def post(self, request, image_id):
         image = get_object_or_404(ProductImage, id=image_id)
-        
+
         # Remove main flag from all images of this product
         image.product.images.all().update(is_main=False)
-        
+
         # Set this image as main
         image.is_main = True
         image.save()
-        
+
         CacheManager.invalidate_all()
-        
+
         serializer = ProductImageSerializer(image)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -265,10 +297,11 @@ class CategoryCreateView(generics.CreateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategoryCreateUpdateSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
-    
+
     def perform_create(self, serializer):
         serializer.save()
         CacheManager.invalidate_all()
+
 
 class CategoryUpdateView(generics.UpdateAPIView):
     """Update a category (Admin only)"""
@@ -276,18 +309,19 @@ class CategoryUpdateView(generics.UpdateAPIView):
     serializer_class = CategoryCreateUpdateSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
     lookup_field = 'slug'
-    
+
     def perform_update(self, serializer):
         serializer.save()
         CacheManager.invalidate_all()
-        
+
+
 class CategoryDeleteView(generics.DestroyAPIView):
     """Delete a category (Admin only)"""
     queryset = Category.objects.all()
     serializer_class = CategoryCreateUpdateSerializer
     permission_classes = [IsAuthenticated, IsAdminUser]
     lookup_field = 'slug'
-    
+
     def perform_destroy(self, instance):
         instance.delete()
         CacheManager.invalidate_all()
