@@ -3,6 +3,7 @@
 
 import { Suspense, useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import Script from 'next/script';
 
 declare global {
   interface Window {
@@ -20,38 +21,43 @@ function GoogleAnalyticsTracker() {
   useEffect(() => {
     if (!GA_MEASUREMENT_ID) return;
     const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
-    window.gtag('config', GA_MEASUREMENT_ID, {
-      page_path: url,
-    });
+    // Safety check for gtag initialization
+    if (typeof window.gtag === 'function') {
+      window.gtag('config', GA_MEASUREMENT_ID, {
+        page_path: url,
+      });
+    }
   }, [pathname, searchParams]);
 
   return null;
 }
 
 export default function GoogleAnalytics() {
-  useEffect(() => {
-    if (!GA_MEASUREMENT_ID) return;
-
-    const script = document.createElement('script');
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-    script.async = true;
-    document.head.appendChild(script);
-
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: any[]) {
-      window.dataLayer.push(args);
-    };
-    window.gtag('js', new Date());
-    window.gtag('config', GA_MEASUREMENT_ID);
-
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
+  if (!GA_MEASUREMENT_ID) return null;
 
   return (
-    <Suspense fallback={null}>
-      <GoogleAnalyticsTracker />
-    </Suspense>
+    <>
+      <Script
+        strategy="afterInteractive"
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+      />
+      <Script
+        id="google-analytics"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}', {
+              page_path: window.location.pathname,
+            });
+          `,
+        }}
+      />
+      <Suspense fallback={null}>
+        <GoogleAnalyticsTracker />
+      </Suspense>
+    </>
   );
 }

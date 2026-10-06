@@ -115,14 +115,14 @@ export const viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'}>
+    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className={`${inter.variable} ${jost.variable} ${fraunces.variable} font-sans`}>
+      <body className={`${inter.variable} ${jost.variable} ${fraunces.variable} font-sans`} suppressHydrationWarning>
         <GoogleAnalytics />
         <RTLProvider initialLocale={locale}>
           <I18nProvider>
