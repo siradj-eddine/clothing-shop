@@ -122,7 +122,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className={`${inter.variable} ${jost.variable} ${fraunces.variable} font-sans`} suppressHydrationWarning>
+      <body
+        className={`${inter.variable} ${jost.variable} ${fraunces.variable} font-sans`}
+        suppressHydrationWarning
+      >
         <GoogleAnalytics />
         <RTLProvider initialLocale={locale}>
           <I18nProvider>
