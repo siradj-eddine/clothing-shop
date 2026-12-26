@@ -219,6 +219,13 @@ export default function Header() {
             >
               {t('nav.contactUs')}
             </Link>
+            <Link
+              href="/track"
+              className="text-navy hover:text-camel-dark transition-colors duration-200 font-medium uppercase tracking-wide text-sm whitespace-nowrap flex items-center gap-1"
+            >
+              <span className="material-symbols-outlined text-[16px]">local_shipping</span>
+              Track Order
+            </Link>
           </nav>
 
           {/* Right Actions: Language, Search, Wishlist, Cart */}
@@ -360,6 +367,16 @@ export default function Header() {
                   contact_support
                 </span>
                 <span className="font-medium">{t('nav.contactUs')}</span>
+              </button>
+
+              <button
+                onClick={() => handleMobileNavClick('/track')}
+                className="flex items-center gap-3 w-full px-5 py-3.5 text-gray-800 hover:bg-gray-50 transition-colors"
+              >
+                <span className="material-symbols-outlined text-[22px] text-navy">
+                  local_shipping
+                </span>
+                <span className="font-medium">Track Order</span>
               </button>
             </nav>
           </div>

@@ -55,6 +55,7 @@ export const productsApi = {
     slug: string;
     description: string;
     price: number;
+    promo_price?: number | null;
     category: number | null;
     stock: number;
     sizes: string[];
@@ -71,6 +72,7 @@ export const productsApi = {
       name: string;
       description: string;
       price: number;
+      promo_price: number | null;
       category: number;
       stock: number;
       sizes: string[];

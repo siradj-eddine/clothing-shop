@@ -19,6 +19,7 @@ export interface Product {
   slug: string;
   description: string;
   price: string;
+  promo_price?: string | null;
   category: number;
   category_name: string;
   stock: number;
