@@ -214,6 +214,10 @@ export const ordersApi = {
     const response = await axiosInstance.get(url);
     return response.data;
   },
+  track: async (token: string): Promise<Order> => {
+    const response = await axiosInstance.get(`/orders/track/?token=${encodeURIComponent(token)}`);
+    return response.data;
+  },
 };
 
 export const authApi = {

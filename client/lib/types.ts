@@ -72,6 +72,7 @@ export interface Order {
   shipping_cost?: string;
   total: string;
   status: string;
+  tracking_token?: string;
   items: OrderItem[];
   created_at: string;
 }

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ordersApi } from '@/lib/api';
 import { Order } from '@/lib/types';
 import { useTranslation } from 'react-i18next';
+import toast from 'react-hot-toast';
 
 export default function OrderConfirmationPage() {
   const { t } = useTranslation();
@@ -13,6 +14,7 @@ export default function OrderConfirmationPage() {
   const router = useRouter();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (id) {
@@ -30,6 +32,14 @@ export default function OrderConfirmationPage() {
 
   const formatDA = (amount: number): string => {
     return `${Math.round(amount)} DZD`;
+  };
+
+  const handleCopyToken = (token?: string) => {
+    if (!token) return;
+    navigator.clipboard.writeText(token);
+    setCopied(true);
+    toast.success(t('orderTracking.copied') || 'Copied to clipboard!');
+    setTimeout(() => setCopied(false), 3000);
   };
 
   if (loading) {
@@ -69,8 +79,37 @@ export default function OrderConfirmationPage() {
           </p>
         </div>
 
+        {/* Prominent Tracking Code Card */}
+        {order.tracking_token && (
+          <div className="w-full bg-primary/5 rounded-xl border border-primary/20 p-6 mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-semibold text-primary uppercase tracking-wider block mb-1">
+                {t('orderConfirmation.trackingCode')}
+              </span>
+              <code className="text-sm md:text-base font-mono font-bold text-on-surface bg-surface px-3 py-1.5 rounded border border-outline-variant/30 block">
+                {order.tracking_token}
+              </code>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => handleCopyToken(order.tracking_token)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-surface text-on-surface border border-outline-variant rounded-xl hover:bg-surface-container text-sm font-medium transition-all shadow-sm"
+              >
+                <span className="material-symbols-outlined text-lg">content_copy</span>
+                {copied ? t('orderConfirmation.copied') : t('orderConfirmation.copyCode')}
+              </button>
+              <Link href={`/track?token=${order.tracking_token}`}>
+                <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary rounded-xl hover:bg-primary-container text-sm font-medium transition-all shadow-sm">
+                  <span className="material-symbols-outlined text-lg">local_shipping</span>
+                  {t('orderConfirmation.trackOrderPage')}
+                </button>
+              </Link>
+            </div>
+          </div>
+        )}
+
         {/* Order Details Card */}
-        <div className="w-full bg-surface-container-lowest rounded-xl shadow-sm mt-12 overflow-hidden border border-outline-variant/30">
+        <div className="w-full bg-surface-container-lowest rounded-xl shadow-sm mt-8 overflow-hidden border border-outline-variant/30">
           <div className="p-8 md:p-10">
             <h2 className="font-title-lg text-title-lg text-on-surface mb-8">
               {t('orderConfirmation.orderSummary')}
@@ -125,10 +164,13 @@ export default function OrderConfirmationPage() {
 
           {/* Footer Action */}
           <div className="bg-surface-container-low px-8 py-6 flex justify-between items-center border-t border-outline-variant/20">
-            <div className="flex items-center gap-3 text-secondary">
+            <Link
+              href="/track"
+              className="flex items-center gap-2 text-primary font-medium hover:underline text-sm"
+            >
               <span className="material-symbols-outlined text-[20px]">local_shipping</span>
-              <span className="font-body-md text-body-md">{t('orderConfirmation.trackOrder')}</span>
-            </div>
+              <span>{t('orderConfirmation.trackOrder')}</span>
+            </Link>
             <Link href="/product">
               <button className="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-full hover:bg-primary-container transition-all">
                 {t('orderConfirmation.continueShopping')}
