@@ -5,7 +5,7 @@ from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 
-from .models import Order, OrderItem
+from .models import Order, OrderItem, Coupon
 from .serializers import OrderSerializer, OrderCreateSerializer
 from .email_service import send_order_confirmation_email, send_order_status_email
 from .shipping import FREE_SHIPPING_THRESHOLD, resolve_shipping_cost
@@ -87,6 +87,11 @@ class OrderDetailView(generics.RetrieveUpdateDestroyAPIView):
         self.perform_update(serializer)
 
         if new_status and new_status != old_status:
+            if new_status == 'paid' and not instance.coupon_code:
+                code = f"VIP10-{instance.tracking_token.hex[:6].upper()}"
+                instance.coupon_code = code
+                instance.save(update_fields=['coupon_code'])
+                Coupon.objects.get_or_create(code=code, defaults={'discount_percent': 10, 'is_active': True})
             try:
                 send_order_status_email(instance, old_status, new_status)
             except Exception as e:

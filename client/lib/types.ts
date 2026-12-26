@@ -74,6 +74,8 @@ export interface Order {
   total: string;
   status: string;
   tracking_token?: string;
+  coupon_code?: string;
+  welcome_message?: string;
   items: OrderItem[];
   created_at: string;
 }

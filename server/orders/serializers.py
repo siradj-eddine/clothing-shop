@@ -13,7 +13,8 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = [
             'id', 'customer_name', 'customer_email', 'customer_phone',
-            'shipping_address', 'tracking_token', 'subtotal', 'shipping_cost', 'total',
+            'shipping_address', 'tracking_token', 'coupon_code', 'welcome_message',
+            'subtotal', 'shipping_cost', 'total',
             'status', 'items', 'created_at'
         ]
 

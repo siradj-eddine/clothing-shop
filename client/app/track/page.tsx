@@ -167,6 +167,27 @@ function TrackOrderContent() {
               </div>
             )}
 
+            {/* Coupon Code Section (if paid / available) */}
+            {order.coupon_code && (
+              <div className="px-6 py-4 bg-emerald-50 border-b border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>
+                  <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider block">
+                    🎁 Your 10% Off Next Order Coupon
+                  </span>
+                  <code className="text-base font-mono font-bold text-emerald-900 bg-white px-3 py-1 rounded border border-emerald-300 mt-1 inline-block">
+                    {order.coupon_code}
+                  </code>
+                </div>
+                <button
+                  onClick={() => handleCopyToken(order.coupon_code)}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-white text-emerald-900 border border-emerald-300 rounded-lg hover:bg-emerald-100 text-xs font-medium transition-all"
+                >
+                  <span className="material-symbols-outlined text-base">content_copy</span>
+                  {copied ? t('orderTracking.copied') : t('orderTracking.copyCode')}
+                </button>
+              </div>
+            )}
+
             {/* Content Body */}
             <div className="p-6 md:p-8 space-y-8">
               {/* Items List */}
