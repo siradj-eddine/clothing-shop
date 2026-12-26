@@ -10,12 +10,24 @@ import RTLProvider from '@/components/RTLProvider';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const jost = Jost({ subsets: ['latin'], variable: '--font-jost' });
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+  adjustFontFallback: false,
+});
+const jost = Jost({
+  subsets: ['latin'],
+  variable: '--font-jost',
+  display: 'swap',
+  adjustFontFallback: false,
+});
 const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-fraunces',
   weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  adjustFontFallback: false,
 });
 
 const SITE_URL = 'https://clothing-shop-livid.vercel.app';

@@ -4,11 +4,13 @@ const baseUrl = 'https://clothing-shop-livid.vercel.app';
 
 async function getProducts(page: number = 1, pageSize: number = 100): Promise<any[]> {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/products/?page=${page}&page_size=${pageSize}`
-    );
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://clothing-shop-api.onrender.com';
+    const res = await fetch(`${apiUrl}/api/products/?page=${page}&page_size=${pageSize}`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return [];
     const data = await res.json();
-    return data.results || [];
+    return data.results || data || [];
   } catch {
     return [];
   }
