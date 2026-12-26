@@ -1,4 +1,5 @@
 from django.db import models
+import uuid
 
 class Order(models.Model):
     STATUS_CHOICES = [
@@ -7,12 +8,13 @@ class Order(models.Model):
     ('delivered', 'Delivered'),
     ('cancelled', 'Cancelled'),
 ]
-    
+
     # Customer info
     customer_name = models.CharField(max_length=200, db_index=True)
     customer_email = models.EmailField(db_index=True)
     customer_phone = models.CharField(max_length=20, blank=True)
     shipping_address = models.TextField()
+    tracking_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False, db_index=True)
     
     # Order details
     subtotal = models.DecimalField(max_digits=10, decimal_places=2, default=0)

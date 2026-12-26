@@ -24,6 +24,27 @@ class OrderListView(generics.ListAPIView):
     permission_classes = [IsAuthenticated, IsAdminUser]
 
 
+class OrderTrackView(generics.RetrieveAPIView):
+    """
+    GET -> track order by tracking_token (query param ?token=... or URL path /track/<token>/)
+    """
+    serializer_class = OrderSerializer
+    permission_classes = [AllowAny]
+    queryset = Order.objects.all()
+    lookup_field = 'tracking_token'
+
+    def get_object(self):
+        token = self.request.query_params.get('token') or self.kwargs.get('token')
+        if not token:
+            from rest_framework.exceptions import NotFound
+            raise NotFound("Tracking token not provided.")
+        try:
+            return Order.objects.get(tracking_token=token)
+        except (Order.DoesNotExist, ValueError, TypeError):
+            from rest_framework.exceptions import NotFound
+            raise NotFound("Order not found.")
+
+
 class OrderDetailView(generics.RetrieveUpdateDestroyAPIView):
     """
     GET              -> a customer can read their own order by passing a
