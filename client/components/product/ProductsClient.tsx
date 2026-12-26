@@ -5,28 +5,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { productsApi } from '@/lib/api';
 import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
+import QuickViewModal from '@/components/product/QuickViewModal';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import ThreeDTilt from '@/components/common/ThreeDTilt';
 import { Reveal, StaggerGrid } from '@/components/motion';
-import { Category } from '@/lib/types';
-
-interface Product {
-  id: number;
-  name: string;
-  slug: string;
-  description: string;
-  price: string;
-  stock: number;
-  sizes: string[];
-  colors: string[];
-  is_active: boolean;
-  images: any[];
-  main_image_url: string;
-  category_name?: string;
-  category?: number;
-  created_at?: string;
-}
+import { Category, Product } from '@/lib/types';
 
 const AVAILABLE_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
 
@@ -47,7 +32,7 @@ const PAGE_SIZE = 12;
 
 export default function ProductsClient() {
   const { t } = useTranslation();
-  const { addToCart } = useCart();
+  const { addToWishlist, isInWishlist } = useWishlist();
 
   // State
   const [products, setProducts] = useState<Product[]>([]);
@@ -66,10 +51,8 @@ export default function ProductsClient() {
   const [currentPage, setCurrentPage] = useState(1);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  // Quick size picker modal for cards
-  const [quickPickProduct, setQuickPickProduct] = useState<Product | null>(null);
-  const [quickSize, setQuickSize] = useState('');
-  const [quickColor, setQuickColor] = useState('');
+  // Quick view modal for cards
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   // Fetch data
   const fetchProducts = useCallback(async () => {
@@ -176,24 +159,7 @@ export default function ProductsClient() {
   };
 
   const handleQuickAddToCart = (product: Product) => {
-    // If product has sizes, open quick picker
-    if (product.sizes && product.sizes.length > 0) {
-      setQuickPickProduct(product);
-      setQuickSize(product.sizes[0] || '');
-      setQuickColor(product.colors?.[0] || '');
-    } else {
-      addToCart(product.id, 1, '', product.colors?.[0] || '');
-    }
-  };
-
-  const handleConfirmQuickAdd = () => {
-    if (!quickPickProduct) return;
-    if (quickPickProduct.sizes?.length && !quickSize) {
-      toast.error('Please select a size');
-      return;
-    }
-    addToCart(quickPickProduct.id, 1, quickSize, quickColor);
-    setQuickPickProduct(null);
+    setQuickViewProduct(product);
   };
 
   return (
@@ -670,21 +636,49 @@ export default function ProductsClient() {
                             ) : null}
                           </div>
 
-                          {/* Quick Add Button Overlay */}
-                          <div className="absolute bottom-3 inset-x-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                          {/* Wishlist Heart Button */}
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              addToWishlist(product as any);
+                            }}
+                            className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-all duration-200 z-10 ${
+                              isInWishlist(product.id)
+                                ? 'bg-primary text-on-primary scale-110'
+                                : 'bg-white/90 hover:bg-white text-gray-700 hover:scale-110'
+                            }`}
+                            aria-label="Wishlist"
+                          >
+                            <span className="material-symbols-outlined text-[18px]">
+                              {isInWishlist(product.id) ? 'favorite' : 'favorite_border'}
+                            </span>
+                          </button>
+
+                          {/* Quick Actions Button Overlay */}
+                          <div className="absolute bottom-3 inset-x-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 flex gap-2">
+                            <button
+                              onClick={() => setQuickViewProduct(product)}
+                              className="flex-1 py-2.5 px-3 bg-surface-container-lowest text-on-surface hover:bg-surface border border-outline-variant/50 rounded-2xl font-label-md text-xs font-bold shadow-lg flex items-center justify-center gap-1 transition-all"
+                            >
+                              <span className="material-symbols-outlined text-[16px]">
+                                visibility
+                              </span>
+                              View
+                            </button>
                             <button
                               onClick={() => handleQuickAddToCart(product)}
                               disabled={isSoldOut}
-                              className={`w-full py-2.5 px-4 rounded-2xl font-label-md text-xs font-bold shadow-lg flex items-center justify-center gap-1.5 transition-all ${
+                              className={`flex-1 py-2.5 px-3 rounded-2xl font-label-md text-xs font-bold shadow-lg flex items-center justify-center gap-1 transition-all ${
                                 isSoldOut
                                   ? 'bg-surface-container-low text-outline cursor-not-allowed'
                                   : 'bg-primary hover:bg-primary/95 text-on-primary active:scale-95'
                               }`}
                             >
-                              <span className="material-symbols-outlined text-[18px]">
+                              <span className="material-symbols-outlined text-[16px]">
                                 shopping_bag
                               </span>
-                              {isSoldOut ? 'Out of stock' : 'Quick Add'}
+                              {isSoldOut ? 'Out' : 'Add'}
                             </button>
                           </div>
                         </div>
@@ -964,100 +958,11 @@ export default function ProductsClient() {
         </div>
       )}
 
-      {/* Quick Size / Color Picker Modal */}
-      {quickPickProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-surface-container-lowest max-w-sm w-full rounded-3xl p-6 shadow-2xl border border-outline-variant/40 animate-scaleUp">
-            <div className="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
-              <h3 className="font-headline-sm text-base font-bold text-on-surface">
-                Select Options
-              </h3>
-              <button
-                onClick={() => setQuickPickProduct(null)}
-                className="text-outline hover:text-on-surface"
-              >
-                <span className="material-symbols-outlined text-[20px]">close</span>
-              </button>
-            </div>
-
-            <div className="flex items-center gap-3 mb-5">
-              {quickPickProduct.main_image_url && (
-                <Image
-                  src={quickPickProduct.main_image_url}
-                  alt={quickPickProduct.name}
-                  width={56}
-                  height={64}
-                  className="w-14 h-16 object-cover rounded-xl bg-surface-container-low"
-                />
-              )}
-              <div>
-                <h4 className="font-title-lg text-sm font-bold text-on-surface line-clamp-1">
-                  {quickPickProduct.name}
-                </h4>
-                <p className="text-xs font-bold text-primary mt-0.5">
-                  {formatDA(quickPickProduct.price)}
-                </p>
-              </div>
-            </div>
-
-            {/* Size Options */}
-            {quickPickProduct.sizes && quickPickProduct.sizes.length > 0 && (
-              <div className="mb-4">
-                <label className="text-xs font-bold text-outline uppercase tracking-wider block mb-2">
-                  Select Size
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {quickPickProduct.sizes.map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => setQuickSize(s)}
-                      className={`min-w-[38px] h-9 px-2 rounded-xl text-xs font-bold transition-all ${
-                        quickSize === s
-                          ? 'bg-primary text-on-primary shadow-sm'
-                          : 'bg-surface-container-low text-on-surface border border-outline-variant/40'
-                      }`}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Color Options */}
-            {quickPickProduct.colors && quickPickProduct.colors.length > 0 && (
-              <div className="mb-6">
-                <label className="text-xs font-bold text-outline uppercase tracking-wider block mb-2">
-                  Select Color
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {quickPickProduct.colors.map((c) => (
-                    <button
-                      key={c}
-                      onClick={() => setQuickColor(c)}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                        quickColor === c
-                          ? 'bg-on-surface text-surface shadow-sm'
-                          : 'bg-surface-container-low text-on-surface border border-outline-variant/40'
-                      }`}
-                    >
-                      {c}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <button
-              onClick={handleConfirmQuickAdd}
-              className="w-full py-3 bg-primary hover:bg-primary/90 text-on-primary rounded-full font-label-md text-xs font-bold shadow-md transition-all flex items-center justify-center gap-2"
-            >
-              <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
-              Add to Cart
-            </button>
-          </div>
-        </div>
-      )}
+      <QuickViewModal
+        product={quickViewProduct}
+        isOpen={!!quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </div>
   );
 }

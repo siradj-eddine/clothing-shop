@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
 import { productsApi } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -13,6 +14,7 @@ import { Category } from '@/lib/types';
 export default function Header() {
   const { t } = useTranslation();
   const { totalItems } = useCart();
+  const { totalWishlistItems } = useWishlist();
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isShopDropdownOpen, setIsShopDropdownOpen] = useState(false);
@@ -221,6 +223,19 @@ export default function Header() {
           {/* Right Icons */}
           <div className="flex items-center space-x-1 md:space-x-4">
             <LanguageSwitcher />
+
+            <Link
+              href="/wishlist"
+              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-navy hover:text-camel-dark hover:bg-gray-100 transition-all duration-200"
+              aria-label={`Wishlist with ${totalWishlistItems} items`}
+            >
+              <span className="material-symbols-outlined text-[26px]">favorite</span>
+              {totalWishlistItems > 0 && (
+                <span className="absolute top-0 right-0 bg-primary text-on-primary text-[11px] font-bold min-w-[20px] h-[20px] flex items-center justify-center px-1 rounded-full">
+                  {totalWishlistItems > 99 ? '99+' : totalWishlistItems}
+                </span>
+              )}
+            </Link>
 
             <Link
               href="/cart"

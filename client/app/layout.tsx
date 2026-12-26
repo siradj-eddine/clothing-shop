@@ -1,6 +1,7 @@
 import { Inter, Jost, Fraunces } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import { CartProvider } from '@/context/CartContext';
+import { WishlistProvider } from '@/context/WishlistContext';
 import QueryProvider from '@/providers/QueryProvider';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
@@ -131,10 +132,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <I18nProvider>
             <QueryProvider>
               <CartProvider>
-                <Header />
-                <main className="min-h-screen">{children}</main>
-                <Footer />
-                <Toaster position="top-right" />
+                <WishlistProvider>
+                  <Header />
+                  <main className="min-h-screen">{children}</main>
+                  <Footer />
+                  <Toaster position="top-right" />
+                </WishlistProvider>
               </CartProvider>
             </QueryProvider>
           </I18nProvider>

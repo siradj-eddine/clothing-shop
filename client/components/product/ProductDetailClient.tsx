@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import ProductGallery from '@/components/product/ProductGallery';
 import ProductActions from '@/components/product/ProductActions';
+import RecentlyViewed, { recordRecentlyViewed } from '@/components/product/RecentlyViewed';
 
 interface ProductImage {
   id: number;
@@ -44,6 +45,12 @@ export default function ProductDetailClient({
 }: ProductDetailClientProps) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'details' | 'shipping' | 'care'>('details');
+
+  useEffect(() => {
+    if (product) {
+      recordRecentlyViewed(product as any);
+    }
+  }, [product]);
 
   const formatDA = (amount: number | string): string => {
     const num = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -259,6 +266,8 @@ export default function ProductDetailClient({
           </button>
         </div>
       </div>
+
+      <RecentlyViewed currentProductId={product.id} />
     </div>
   );
 }
