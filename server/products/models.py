@@ -19,6 +19,7 @@ class Product(models.Model):
     slug = models.SlugField(unique=True, db_index=True)
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2, db_index=True)
+    promo_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, db_index=True)
     
     # Relationships
     category = models.ForeignKey(
@@ -48,14 +49,27 @@ class Product(models.Model):
         indexes = [
             models.Index(fields=['slug']),
             models.Index(fields=['price']),
+            models.Index(fields=['promo_price']),
             models.Index(fields=['stock']),
             models.Index(fields=['is_active']),
             models.Index(fields=['created_at']),
             models.Index(fields=['category', 'is_active']),
             models.Index(fields=['is_active', 'price']),
+            models.Index(fields=['is_active', 'promo_price']),
             models.Index(fields=['is_active', 'created_at']),
         ]
-    
+
+    def clean(self):
+        super().clean()
+        if self.promo_price is not None and self.price is not None:
+            if self.promo_price >= self.price:
+                from django.core.exceptions import ValidationError
+                raise ValidationError({'promo_price': 'Promotional price must be less than the regular price.'})
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.name
 

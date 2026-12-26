@@ -240,45 +240,14 @@ AXES_LOCKOUT_PARAMETERS = ['ip_address']
 # Behind Render's proxy the real client IP is in X-Forwarded-For.
 AXES_IPWARE_META_PRECEDENCE_ORDER = ('HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR')
 
-# Redis Configuration
-# Redis Configuration - Make it optional
-REDIS_HOST = os.getenv('REDIS_HOST', None)
-REDIS_PORT = os.getenv('REDIS_PORT', '6379')
-
-# Only use Redis if REDIS_HOST is set (not on Render free tier)
-if REDIS_HOST:
-    CACHES = {
-        'default': {
-            'BACKEND': 'django_redis.cache.RedisCache',
-            'LOCATION': f'redis://{REDIS_HOST}:{REDIS_PORT}/1',
-            'OPTIONS': {
-                'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-                'CONNECTION_POOL_CLASS': 'redis.BlockingConnectionPool',
-                'CONNECTION_POOL_CLASS_KWARGS': {
-                    'max_connections': 50,
-                    'timeout': 20,
-                },
-                # Never let a cache outage take the site down: throttling hits
-                # the cache on every request, so a Redis blip would otherwise
-                # turn into a 500 for all traffic.
-                'IGNORE_EXCEPTIONS': True,
-            },
-            'KEY_PREFIX': 'brother_clothing',
-            'TIMEOUT': 300,
-            'VERSION': 1,
-        }
+# Cache Configuration (Local Memory Cache)
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'unique-snowflake',
+        'TIMEOUT': 300,
     }
-else:
-    # Use local memory cache (works without Redis)
-    CACHES = {
-        'default': {
-            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-            'LOCATION': 'unique-snowflake',
-        }
-    }
-
-# Log ignored cache errors instead of failing the request (see IGNORE_EXCEPTIONS).
-DJANGO_REDIS_LOG_IGNORED_EXCEPTIONS = True
+}
 
 
 # JWT Blacklist

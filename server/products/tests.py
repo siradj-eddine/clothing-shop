@@ -84,3 +84,38 @@ class ProductFilterTests(TestCase):
         self.assertIn('Graphic Tee', names)
         self.assertIn('Winter Jacket', names)
         self.assertNotIn('Out of Stock Tee', names)
+
+    def test_promo_price_field_and_serialization(self):
+        promo_product = Product.objects.create(
+            name='Promo Tee',
+            slug='promo-tee',
+            description='On sale',
+            price=Decimal('3000.00'),
+            promo_price=Decimal('2200.00'),
+            category=self.cat_tshirt,
+            stock=10,
+            is_active=True,
+        )
+        res = self.client.get(f'/api/products/')
+        self.assertEqual(res.status_code, 200)
+        found = False
+        for item in res.data['results']:
+            if item['slug'] == 'promo-tee':
+                found = True
+                self.assertEqual(Decimal(str(item['price'])), Decimal('3000.00'))
+                self.assertEqual(Decimal(str(item['promo_price'])), Decimal('2200.00'))
+        self.assertTrue(found)
+
+    def test_promo_price_validation(self):
+        from django.core.exceptions import ValidationError
+        with self.assertRaises(ValidationError):
+            p = Product(
+                name='Invalid Promo',
+                slug='invalid-promo',
+                description='Invalid',
+                price=Decimal('2000.00'),
+                promo_price=Decimal('2500.00'), # Higher than price
+                category=self.cat_tshirt,
+                stock=5,
+            )
+            p.full_clean()

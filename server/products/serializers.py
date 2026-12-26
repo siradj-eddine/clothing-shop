@@ -21,12 +21,19 @@ class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
         fields = [
-            'id', 'name', 'slug', 'description', 'price',
+            'id', 'name', 'slug', 'description', 'price', 'promo_price',
             'category', 'category_name', 'stock', 'sizes', 'colors',
             'is_active', 'images', 'main_image_url',
             'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']
+
+    def validate(self, attrs):
+        price = attrs.get('price', self.instance.price if self.instance else None)
+        promo_price = attrs.get('promo_price', self.instance.promo_price if self.instance else None)
+        if promo_price is not None and price is not None and promo_price >= price:
+            raise serializers.ValidationError({'promo_price': 'Promotional price must be less than the regular price.'})
+        return attrs
     
     def get_main_image_url(self, obj):
         main_image = obj.images.filter(is_main=True).first()

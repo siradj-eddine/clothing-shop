@@ -24,21 +24,21 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ['id', 'thumbnail', 'name', 'price', 'stock', 'is_active', 'created_at']
+    list_display = ['id', 'thumbnail', 'name', 'price', 'promo_price', 'stock', 'is_active', 'created_at']
     list_filter = ['category', 'is_active', 'created_at']  # Removed 'size'
     search_fields = ['name', 'slug', 'description']
     prepopulated_fields = {'slug': ('name',)}
-    list_editable = ['price', 'stock', 'is_active']
+    list_editable = ['price', 'promo_price', 'stock', 'is_active']
     list_per_page = 20
     date_hierarchy = 'created_at'
     save_on_top = True
-    
+
     fieldsets = (
         ('Basic Information', {
             'fields': ('name', 'slug', 'description', 'category')
         }),
         ('Pricing & Inventory', {
-            'fields': ('price', 'stock', 'sizes', 'colors')
+            'fields': ('price', 'promo_price', 'stock', 'sizes', 'colors')
         }),
         ('Images', {
             'fields': ('images_preview',),
