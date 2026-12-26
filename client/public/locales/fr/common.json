@@ -224,6 +224,18 @@
       "qualityText": "Prêt-à-porter algérien premium",
       "returns": "Retours faciles",
       "returnsText": "30 jours sans souci"
+    },
+    "landing": {
+      "rating": "4.9 / 5.0 (Plus de 142 commandes vérifiées en Algérie)",
+      "reviewText": "\"Coton de qualité incroyable et livraison ultra rapide. La taille est parfaite !\"",
+      "reviewer": "Karim B. — Acheteur vérifié",
+      "faqTitle": "Questions Fréquentes",
+      "q1": "Quel est le délai de livraison dans les 58 wilayas ?",
+      "a1": "Nous expédions via des transporteurs de confiance avec une livraison à domicile en 24-72h dans toute l'Algérie.",
+      "q2": "Dois-je payer en ligne à l'avance ?",
+      "a2": "Non ! Nous proposons le Paiement à la Livraison (COD). Payez en toute sécurité à réception de votre colis.",
+      "q3": "Que faire si la taille ne convient pas ?",
+      "a3": "Nous offrons une politique d'échange sans souci sous 30 jours. Contactez le support pour échanger facilement."
     }
   },
   "cart": {

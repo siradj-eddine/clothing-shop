@@ -224,6 +224,18 @@
       "qualityText": "Premium Algerian Menswear",
       "returns": "Easy Returns",
       "returnsText": "30-Day Hassle Free"
+    },
+    "landing": {
+      "rating": "4.9 / 5.0 (142+ Verified Orders across Algeria)",
+      "reviewText": "\"Amazing quality cotton and super fast delivery. Fits perfectly!\"",
+      "reviewer": "Karim B. — Verified Buyer",
+      "faqTitle": "Frequently Asked Questions",
+      "q1": "How fast is delivery across 58 wilayas?",
+      "a1": "We ship via trusted couriers with 24-72h door delivery across all 58 wilayas of Algeria.",
+      "q2": "Do I need to pay online in advance?",
+      "a2": "No! We offer Cash on Delivery (COD). Pay securely only when your order arrives at your door.",
+      "q3": "What if the size or color doesn't fit?",
+      "a3": "We offer a 30-day hassle-free exchange policy. Contact support or exchange easily."
     }
   },
   "cart": {

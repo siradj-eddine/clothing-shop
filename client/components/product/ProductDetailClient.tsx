@@ -21,6 +21,7 @@ interface Product {
   slug: string;
   description: string;
   price: string;
+  promo_price: string | null;
   stock: number;
   sizes: string[];
   colors: string[];
@@ -57,6 +58,18 @@ export default function ProductDetailClient({
     return isNaN(num) ? '0 DZD' : `${Math.round(num).toLocaleString()} DZD`;
   };
 
+  const hasPromo =
+    product.promo_price !== null &&
+    product.promo_price !== undefined &&
+    parseFloat(product.promo_price) > 0 &&
+    parseFloat(product.promo_price) < parseFloat(product.price);
+
+  const discountPercent = hasPromo
+    ? Math.round((1 - parseFloat(product.promo_price!) / parseFloat(product.price)) * 100)
+    : 0;
+
+  const displayPrice = hasPromo ? product.promo_price! : product.price;
+
   return (
     <div className="min-h-screen bg-sand pb-32 lg:pb-16">
       {/* Breadcrumb Bar - Mobile Simplified */}
@@ -85,7 +98,7 @@ export default function ProductDetailClient({
         </div>
       </div>
 
-      {/* Main Product Container */}
+      {/* Main Product Landing Container */}
       <div className="max-w-7xl mx-auto px-4 py-4 md:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           {/* Left Column: Image Gallery */}
@@ -93,12 +106,12 @@ export default function ProductDetailClient({
             <ProductGallery images={allImages} productName={product.name} />
           </div>
 
-          {/* Right Column: Product Info & Purchase Form */}
+          {/* Right Column: Product Info & Purchase Form (Landing Page Layout) */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-24 space-y-5">
               {/* Header Info */}
               <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
-                {/* Category Pill */}
+                {/* Category Pill & SKU */}
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="text-[10px] uppercase tracking-wider font-bold text-navy bg-sand px-2.5 py-1 rounded-full">
                     {product.category_name || t('productDetail.menCollection')}
@@ -108,23 +121,46 @@ export default function ProductDetailClient({
                   </span>
                 </div>
 
+                {/* Social Proof Rating Banner */}
+                <div className="flex items-center gap-2 mb-3 bg-amber-50 border border-amber-200/60 p-2.5 rounded-xl">
+                  <div className="flex text-amber-500 text-sm">★★★★★</div>
+                  <span className="text-xs font-bold text-amber-900">
+                    {t('productDetail.landing.rating')}
+                  </span>
+                </div>
+
                 {/* Product Title */}
                 <h1 className="text-2xl md:text-3xl font-extrabold text-navy mb-3 leading-tight">
                   {product.name}
                 </h1>
 
-                {/* Price & Stock */}
-                <div className="flex items-baseline gap-3 mb-4 pb-4 border-b border-gray-100">
-                  <span className="text-2xl md:text-3xl font-extrabold text-navy">
-                    {formatDA(product.price)}
-                  </span>
+                {/* Price, Promo Badge & Stock */}
+                <div className="flex items-baseline gap-3 mb-4 pb-4 border-b border-gray-100 flex-wrap">
+                  {hasPromo ? (
+                    <>
+                      <span className="text-2xl md:text-3xl font-extrabold text-red-600">
+                        {formatDA(product.promo_price!)}
+                      </span>
+                      <span className="text-lg md:text-xl text-gray-400 line-through font-semibold">
+                        {formatDA(product.price)}
+                      </span>
+                      <span className="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full border border-red-200">
+                        SAVE {discountPercent}%
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-2xl md:text-3xl font-extrabold text-navy">
+                      {formatDA(product.price)}
+                    </span>
+                  )}
+
                   {product.stock > 0 ? (
-                    <span className="text-[10px] md:text-xs font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full border border-green-200 flex items-center gap-1">
+                    <span className="text-[10px] md:text-xs font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full border border-green-200 flex items-center gap-1 ml-auto">
                       <span className="w-1.5 h-1.5 rounded-full bg-green-600 animate-pulse" />
                       {t('productDetail.inStock')}
                     </span>
                   ) : (
-                    <span className="text-[10px] md:text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded-full border border-red-200">
+                    <span className="text-[10px] md:text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded-full border border-red-200 ml-auto">
                       {t('productDetail.soldOut')}
                     </span>
                   )}
@@ -132,8 +168,24 @@ export default function ProductDetailClient({
 
                 {/* Description */}
                 {product.description && (
-                  <p className="text-sm text-gray-600 leading-relaxed">{product.description}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                    {product.description}
+                  </p>
                 )}
+
+                {/* Verified Testimonial Quote */}
+                <div className="bg-gradient-to-br from-sand/60 to-sand p-3.5 rounded-xl border border-gray-200/60 shadow-sm">
+                  <div className="flex items-center gap-1.5 mb-1 text-amber-500 text-xs">
+                    <span>★★★★★</span>
+                    <span className="text-gray-500 font-medium text-[11px]">Verified Buyer</span>
+                  </div>
+                  <p className="text-xs text-navy italic font-medium mb-1">
+                    {t('productDetail.landing.reviewText')}
+                  </p>
+                  <p className="text-[11px] font-bold text-gray-500">
+                    — {t('productDetail.landing.reviewer')}
+                  </p>
+                </div>
               </div>
 
               {/* Actions Form */}
@@ -238,6 +290,36 @@ export default function ProductDetailClient({
                   )}
                 </div>
               </div>
+
+              {/* FAQ Accordion Section */}
+              <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
+                <h3 className="font-bold text-sm text-navy mb-4 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-camel text-lg">help</span>
+                  {t('productDetail.landing.faqTitle')}
+                </h3>
+                <div className="space-y-3">
+                  {[
+                    { q: t('productDetail.landing.q1'), a: t('productDetail.landing.a1') },
+                    { q: t('productDetail.landing.q2'), a: t('productDetail.landing.a2') },
+                    { q: t('productDetail.landing.q3'), a: t('productDetail.landing.a3') },
+                  ].map((faq, index) => (
+                    <details
+                      key={index}
+                      className="group bg-sand/40 p-3 rounded-xl border border-gray-200/50"
+                    >
+                      <summary className="font-bold text-xs text-navy cursor-pointer flex items-center justify-between">
+                        {faq.q}
+                        <span className="material-symbols-outlined text-sm text-gray-400 group-open:rotate-180 transition-transform">
+                          expand_more
+                        </span>
+                      </summary>
+                      <p className="text-xs text-gray-600 mt-2 pt-2 border-t border-gray-200/40 leading-relaxed">
+                        {faq.a}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -248,7 +330,12 @@ export default function ProductDetailClient({
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xs text-gray-500">{t('productDetail.price')}</p>
-            <p className="text-xl font-extrabold text-navy">{formatDA(product.price)}</p>
+            <div className="flex items-baseline gap-2">
+              <p className="text-xl font-extrabold text-navy">{formatDA(displayPrice)}</p>
+              {hasPromo && (
+                <p className="text-xs text-gray-400 line-through">{formatDA(product.price)}</p>
+              )}
+            </div>
           </div>
           <button
             onClick={() => {

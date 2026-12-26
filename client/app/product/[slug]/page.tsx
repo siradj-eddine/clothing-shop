@@ -18,6 +18,7 @@ interface Product {
   slug: string;
   description: string;
   price: string;
+  promo_price: string | null;
   stock: number;
   sizes: string[];
   colors: string[];
