@@ -119,50 +119,51 @@ export default function Header() {
         </div>
 
         {/* Main Header */}
-        <div className="flex justify-between items-center h-16 px-4 md:px-8 max-w-7xl mx-auto">
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden min-w-[44px] min-h-[44px] p-2 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 flex items-center justify-center"
-            aria-label="Menu"
-            aria-expanded={isMenuOpen}
-          >
-            <span className="relative w-6 h-6 flex flex-col items-center justify-center">
-              <span
-                className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? 'rotate-45 translate-y-0' : 'translate-y-[-6px]'
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-current my-0.5 transition-all duration-300 ${
-                  isMenuOpen ? 'opacity-0' : 'opacity-100'
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? '-rotate-45 translate-y-0' : 'translate-y-[6px]'
-                }`}
-              />
-            </span>
-          </button>
+        <div className="flex items-center justify-between h-20 px-4 md:px-8 max-w-7xl mx-auto gap-4">
+          {/* Left: Mobile Menu Button & Logo */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden min-w-[40px] min-h-[40px] p-2 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 flex items-center justify-center"
+              aria-label="Menu"
+              aria-expanded={isMenuOpen}
+            >
+              <span className="relative w-6 h-6 flex flex-col items-center justify-center">
+                <span
+                  className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
+                    isMenuOpen ? 'rotate-45 translate-y-0' : 'translate-y-[-6px]'
+                  }`}
+                />
+                <span
+                  className={`block w-6 h-0.5 bg-current my-0.5 transition-all duration-300 ${
+                    isMenuOpen ? 'opacity-0' : 'opacity-100'
+                  }`}
+                />
+                <span
+                  className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
+                    isMenuOpen ? '-rotate-45 translate-y-0' : 'translate-y-[6px]'
+                  }`}
+                />
+              </span>
+            </button>
 
-          {/* Logo */}
-          <Link href={'/'} className="flex-shrink-0">
-            <Image
-              src="/logo.png"
-              alt="Brothers Shop"
-              width={120}
-              height={40}
-              className="h-10 w-auto drop-shadow-md"
-            />
-          </Link>
+            <Link href={'/'} className="flex-shrink-0">
+              <Image
+                src="/logo.png"
+                alt="Brothers Shop"
+                width={120}
+                height={40}
+                className="h-10 w-auto drop-shadow-md"
+              />
+            </Link>
+          </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
             <div className="relative" ref={shopDropdownRef}>
               <button
                 onClick={toggleShopDropdown}
-                className="flex items-center gap-1 text-navy hover:text-camel-dark transition-colors duration-200 font-medium uppercase tracking-wide text-sm"
+                className="flex items-center gap-1 text-navy hover:text-camel-dark transition-colors duration-200 font-medium uppercase tracking-wide text-sm whitespace-nowrap"
               >
                 {t('nav.shopAll')}
                 <svg
@@ -181,11 +182,11 @@ export default function Header() {
               </button>
 
               {isShopDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg border border-gray-200 overflow-hidden z-[200]">
+                <div className="absolute top-full left-0 mt-2 w-64 bg-white shadow-xl border border-gray-200 rounded-xl overflow-hidden z-[200]">
                   <div className="py-2">
                     <Link
                       href="/product"
-                      className="block px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors uppercase tracking-wider"
+                      className="block px-4 py-3 text-sm text-gray-800 hover:bg-gray-50 transition-colors uppercase tracking-wider font-medium"
                       onClick={() => setIsShopDropdownOpen(false)}
                     >
                       {t('products.allProducts')}
@@ -208,30 +209,30 @@ export default function Header() {
 
             <Link
               href="/about"
-              className="text-navy hover:text-camel-dark transition-colors duration-200 font-medium uppercase tracking-wide text-sm"
+              className="text-navy hover:text-camel-dark transition-colors duration-200 font-medium uppercase tracking-wide text-sm whitespace-nowrap"
             >
               {t('nav.aboutUs')}
             </Link>
             <Link
               href="/contact"
-              className="text-navy hover:text-camel-dark transition-colors duration-200 font-medium uppercase tracking-wide text-sm"
+              className="text-navy hover:text-camel-dark transition-colors duration-200 font-medium uppercase tracking-wide text-sm whitespace-nowrap"
             >
               {t('nav.contactUs')}
             </Link>
           </nav>
 
-          {/* Right Icons */}
-          <div className="flex items-center space-x-1 md:space-x-4">
+          {/* Right Actions: Language, Search, Wishlist, Cart */}
+          <div className="flex items-center space-x-2 md:space-x-4 shrink-0">
             <LanguageSwitcher />
 
             <Link
               href="/wishlist"
-              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-navy hover:text-camel-dark hover:bg-gray-100 transition-all duration-200"
+              className="relative min-w-[40px] min-h-[40px] flex items-center justify-center text-navy hover:text-camel-dark hover:bg-gray-100 rounded-full transition-all duration-200"
               aria-label={`Wishlist with ${totalWishlistItems} items`}
             >
-              <span className="material-symbols-outlined text-[26px]">favorite</span>
+              <span className="material-symbols-outlined text-[24px]">favorite</span>
               {totalWishlistItems > 0 && (
-                <span className="absolute top-0 right-0 bg-primary text-on-primary text-[11px] font-bold min-w-[20px] h-[20px] flex items-center justify-center px-1 rounded-full">
+                <span className="absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-bold min-w-[18px] h-[18px] flex items-center justify-center px-1 rounded-full shadow-sm">
                   {totalWishlistItems > 99 ? '99+' : totalWishlistItems}
                 </span>
               )}
@@ -239,12 +240,12 @@ export default function Header() {
 
             <Link
               href="/cart"
-              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-navy hover:text-camel-dark hover:bg-gray-100 transition-all duration-200"
+              className="relative min-w-[40px] min-h-[40px] flex items-center justify-center text-navy hover:text-camel-dark hover:bg-gray-100 rounded-full transition-all duration-200"
               aria-label={`Shopping cart with ${totalItems} items`}
             >
-              <span className="material-symbols-outlined text-[26px]">shopping_cart</span>
+              <span className="material-symbols-outlined text-[24px]">shopping_cart</span>
               {totalItems > 0 && (
-                <span className="absolute top-0 right-0 bg-camel text-navy text-[11px] font-bold min-w-[20px] h-[20px] flex items-center justify-center px-1">
+                <span className="absolute -top-1 -right-1 bg-camel text-navy text-[10px] font-bold min-w-[18px] h-[18px] flex items-center justify-center px-1 rounded-full shadow-sm">
                   {totalItems > 99 ? '99+' : totalItems}
                 </span>
               )}
