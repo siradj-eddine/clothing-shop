@@ -559,3 +559,8 @@ client/CLAUDE.md
 
 # Kubernetes Secrets
 k8s/secrets.yaml
+
+# Strix runs, load tests, and Claude directory
+strix_runs/
+load-tests/
+.claude/
