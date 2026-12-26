@@ -3,11 +3,13 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { ordersApi } from '@/lib/api';
 import { wilayas, getShippingCost } from '@/lib/wilayas';
 import { useTranslation } from 'react-i18next';
 import { getErrorMessage } from '@/lib/errors';
+import { Order } from '@/lib/types';
 import toast from 'react-hot-toast';
 
 export default function CheckoutPage() {
@@ -16,6 +18,8 @@ export default function CheckoutPage() {
   const { cart, clearCart } = useCart();
   const [loading, setLoading] = useState(false);
   const [selectedWilaya, setSelectedWilaya] = useState<number>(25);
+  const [successOrder, setSuccessOrder] = useState<Order | null>(null);
+  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     customer_name: '',
     customer_email: '',
@@ -80,7 +84,8 @@ export default function CheckoutPage() {
       if (typeof window !== 'undefined') {
         sessionStorage.setItem(`order_email_${order.id}`, formData.customer_email);
       }
-      router.push(`/order-confirmation/${order.id}`);
+      setSuccessOrder(order);
+      setLoading(false);
     } catch (error: any) {
       console.error('Checkout error:', error);
       toast.error(getErrorMessage(error, 'Failed to place order. Please try again.'));
@@ -365,6 +370,68 @@ export default function CheckoutPage() {
           </button>
         </div>
       </div>
+
+      {/* Order Success Modal with Tracking Token */}
+      {successOrder && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border border-gray-100 text-center relative overflow-hidden">
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
+              <span className="material-symbols-outlined text-4xl">check_circle</span>
+            </div>
+
+            <h3 className="text-2xl font-bold text-navy mb-2">Order Placed Successfully! 🎉</h3>
+            <p className="text-gray-600 text-sm mb-6">
+              Thank you for your order,{' '}
+              <strong className="text-navy">{successOrder.customer_name}</strong>! Your order #
+              {successOrder.id} has been received.
+            </p>
+
+            <div className="bg-navy/5 rounded-2xl p-4 mb-6 text-left border border-navy/10">
+              <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1">
+                Your Order Tracking Code:
+              </label>
+              <div className="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-gray-200">
+                <code className="text-sm font-mono font-bold text-navy break-all">
+                  {successOrder.tracking_token}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (successOrder.tracking_token) {
+                      navigator.clipboard.writeText(successOrder.tracking_token);
+                      setCopied(true);
+                      toast.success('Tracking code copied to clipboard!');
+                      setTimeout(() => setCopied(false), 3000);
+                    }
+                  }}
+                  className="px-3 py-1.5 bg-navy text-white text-xs font-semibold rounded-lg hover:bg-navy-light transition-colors shrink-0"
+                >
+                  {copied ? 'Copied!' : 'Copy Code'}
+                </button>
+              </div>
+              <p className="text-xs text-gray-500 mt-2">
+                Save this code or click below to track your order anytime.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href={`/track?token=${successOrder.tracking_token}`}
+                className="flex-1 py-3.5 bg-navy text-white font-bold rounded-xl hover:bg-navy-light transition-colors text-sm flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-lg">local_shipping</span>
+                Track Order Now
+              </Link>
+              <Link
+                href={`/order-confirmation/${successOrder.id}`}
+                className="py-3.5 px-6 bg-gray-100 text-navy font-bold rounded-xl hover:bg-gray-200 transition-colors text-sm"
+              >
+                View Details
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
