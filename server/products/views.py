@@ -36,22 +36,18 @@ PRODUCT_VERSION_KEY = 'prod:version'
 
 
 def _bump_version(key: str):
-    """Atomically increment a version counter — synchronous.
-
-    This is O(1): a single Redis INCR. Unlike `cache.clear()` (which
-    SCANs the entire keyspace and can take 5-10+ seconds on the Render
-    free tier), this is sub-millisecond. We do it synchronously so the
-    version bump is guaranteed to be visible before the HTTP response
-    is sent — no race with the next request.
-    """
+    """Increment a version counter safely across all cache backends (including LocMemCache)."""
     try:
-        # `incr` creates the key with value 1 if missing
         cache.incr(key)
-    except ValueError:
-        # Key didn't exist — set it to 1
-        cache.set(key, 1)
-    except Exception as e:
-        print(f"Cache version bump error: {e}")
+    except Exception:
+        try:
+            val = cache.get(key)
+            if val is None:
+                cache.set(key, 1)
+            else:
+                cache.set(key, int(val) + 1)
+        except Exception as e:
+            print(f"Cache version bump error: {e}")
 
 
 def _get_version(key: str) -> int:
