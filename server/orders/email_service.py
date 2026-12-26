@@ -19,7 +19,7 @@ def send_order_confirmation_email(order, order_items):
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[order.customer_email],
             html_message=html_content,
-            fail_silently=False,
+            fail_silently=True,
         )
         logger.info("Confirmation email sent for order %s", order.id)
         return True
@@ -38,7 +38,7 @@ def send_order_status_email(order, old_status, new_status):
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[order.customer_email],
             html_message=html_content,
-            fail_silently=False,
+            fail_silently=True,
         )
         logger.info("Status email sent for order %s (%s -> %s)", order.id, old_status, new_status)
         return True
